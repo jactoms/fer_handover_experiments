@@ -1,0 +1,13 @@
+# fer_hand_faults: the tracker-fault injector (tests only). Topics are set by the launch files.
+hand_faults:
+  ros__parameters:
+    input_topic: /hand_sim/pose        # clean measurements (the simulated hand)
+    output_topic: /hand_noisy/pose     # the faulty tracker's measurements
+    position_noise: 0.001          # m, per axis (white)
+    orientation_noise: 0.0087      # rad, per axis (0.5 deg)
+    dropout_rate: 0.0              # 1/s
+    dropout_duration: 0.3          # s
+    outlier_rate: 0.0              # 1/s
+    outlier_size: 0.10             # m
+    outlier_angle: 0.5             # rad
+    seed: 0
