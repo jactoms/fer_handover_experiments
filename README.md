@@ -19,12 +19,15 @@ fer_hand_sim ──/hand_sim/pose──► fer_hand_faults ──/hand_noisy/pos
 ## Build
 
 A second workspace on top of the fer_ros2 workspace, in the fer_ros2 dev container (image
-`fer_ros2/ros:jazzy_x86_64`). Mount or clone this repository into the container, e.g. at
-`~/exp_ws` (`ros2_ws/src` inside), then:
+`fer_ros2/ros:jazzy_x86_64`). The container mounts fer_ros2's `data/` folder (git-ignored there)
+as `~/data`, so a clone there is visible inside:
 
 ```bash
+# host, once (git pull there after changes)
+git clone <this repository> ~/A_MT_new/fer_ros2/data/fer_handover_experiments
+# dev container
 source ~/ros2_ws/install/setup.bash          # the fer_ros2 workspace
-cd ~/exp_ws/ros2_ws
+cd ~/data/fer_handover_experiments/ros2_ws
 bash ../build.sh                             # checks the load, then a capped colcon build
 source install/setup.bash
 ros2 launch fer_handover_demo handover_demo.launch.py log_level:=info
