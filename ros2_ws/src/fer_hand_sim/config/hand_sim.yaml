@@ -1,0 +1,33 @@
+# fer_hand_sim: the simulated hand. Positions in metres, in frame_id (the robot's base).
+# Lists must be floats (write 0.0, not 0), or the parameter type check fails.
+fer_hand_sim:
+  ros__parameters:
+    frame_id: base                # as a calibrated tracker reports
+    publish_rate_hz: 100.0
+    hand_size: [0.10, 0.08, 0.03] # m, the block shown in RViz (long side along x)
+    hand_color: [0.95, 0.75, 0.6, 1.0]  # r, g, b, a
+    motion: sine                  # static | sine | random | scenario; /hand_sim/target
+                                  # overrides it. sine/random: smoke tests, not a baseline
+    # Handover height: the gripper, 10 cm above the hand, stays in the /motion/follow
+    # workspace of fer_moveit (z <= 0.50).
+    start_position: [0.45, 0.0, 0.35]
+    sine_amplitude: [0.1, 0.25, 0.04] # sine: +- around start_position
+    sine_frequency: 0.08              # sine: Hz (peak hand speed ~0.14 m/s)
+    sine_rotation_amplitude: [0.0, 0.0, 0.0] # sine: turn +- this rotation vector (rad, world
+                                      # frame), in phase; e.g. [0.5, 0.0, 0.0]: +-29 deg about x
+    # random: waypoints within random_center +- random_range, around the robot (x -0.45..0.55,
+    # y -0.55..0.55, z 0.31..0.39), but never through it: the hand centre stays more than
+    # random_keepout_radius from the base axis, paths included. Outside the Follow workspace of
+    # fer_moveit the gripper holds.
+    random_center: [0.05, 0.0, 0.35]
+    random_range: [0.5, 0.55, 0.04]
+    random_keepout_radius: 0.3
+    random_speed: 0.1                 # random: m/s
+    random_seed: 0                    # random: same seed, same path
+    # scenario: a literature-based hand scenario (fer_hand_sim/scenario): a name in
+    # share/fer_hand_sim/scenarios (e.g. N1_reach_present) or a
+    # path; drawn once with seed (same seed, same motion). autostart false: the scenario's t = 0
+    # is the next /hand_sim/start (the test driver sends it with the robot goal).
+    scenario_file: ''
+    seed: 0
+    autostart: true
