@@ -59,11 +59,14 @@ class HandoverDemo(Node):
         rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
         return future.result()
 
-    def send(self, client, goal, what, timeout=120.0):
+    def on_feedback(self, _msg):
+        self.streaming = True
+
+    def send(self, client, goal, what, timeout=120.0, feedback=None):
         """Send until accepted: the motion server offers its actions before it is ready."""
         t0 = time.monotonic()
         while rclpy.ok() and time.monotonic() - t0 < timeout:
-            handle = self.wait(client.send_goal_async(goal), 30)
+            handle = self.wait(client.send_goal_async(goal, feedback_callback=feedback), 30)
             if handle is not None and handle.accepted:
                 return handle
             if time.monotonic() - t0 < 2.5:
@@ -104,7 +107,9 @@ class HandoverDemo(Node):
         goal.offset.z = self.offset_z
         t_follow = time.monotonic()
         while True:
-            handle = self.send(self.follow, goal, 'Follow', timeout=30.0)
+            self.streaming = False
+            handle = self.send(self.follow, goal, 'Follow', timeout=30.0,
+                               feedback=self.on_feedback)
             if handle is None:
                 self.get_logger().error('Follow goal not accepted')
                 return
@@ -125,6 +130,14 @@ class HandoverDemo(Node):
             t1 = time.monotonic()
             while time.monotonic() - t1 < 1.0:
                 rclpy.spin_once(self, timeout_sec=0.1)
+        # Start the hand only once Follow streams (its first feedback): on the first goal of a
+        # launch the motion server builds Servo first, which can take seconds.
+        t_wait = time.monotonic()
+        while rclpy.ok() and not self.streaming and not result.done() \
+                and time.monotonic() - t_wait < 30.0:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        self.get_logger().info(
+            f'handover {k}: Follow streams ({time.monotonic() - t_wait:.2f} s after the check)')
         self.start_pub.publish(Empty())
         t_start = self.now()
         self.get_logger().info(f'handover {k}: following the hand (scenario started)')
