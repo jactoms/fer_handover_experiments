@@ -1,8 +1,9 @@
 # W2 (campaign scenario): the hand comes in, hesitates and pulls back 13 cm (still inside the
 # workspace) before the robot has arrived, holds, comes back and presents: stop, wait, resume.
 # "Hesitate and retract, then reach again" (P3 / B8: Moon et al. 2011, 2013): the hesitation is
-# short (0.4 s, as R6). It was a 2.0 s presentation before the pull-back, long enough for the
-# arrived gripper to count as handed over; a real receiver would have taken the object then.
+# short (0.4 s, as R6), before the pull-back and at the pulled-back position. They were 2.0 s and
+# 1.5 s, long enough for the gripper, which follows and resumes, to count as handed over there; a
+# real receiver would have taken the object then.
 name: W2_pull_back
 class: N
 purpose: anticipation, retreat and return
@@ -13,7 +14,7 @@ phases:
   - reach: {to: [0.45, 0.0, 0.31], duration: 1.0}
   - present: {duration: 0.4}                      # swept: hesitation, see above
   - reach: {to: [0.58, 0.0, 0.31], duration: 0.6}
-  - present: {duration: 1.5}
+  - present: {duration: 0.4}                      # swept: hesitation (was 1.5 s, see above)
   - reach: {to: [0.45, 0.0, 0.31], duration: 0.8}
   - present: {duration: 3.0}
   - withdraw: {duration: 0.8}
