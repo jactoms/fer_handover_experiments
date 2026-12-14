@@ -48,6 +48,9 @@ while read -r SCEN EXTRA; do
     echo "$TAG: $(tail -1 "$OUT/logs/$TAG.probe")"
     kill -INT -- -"$PGID" 2>/dev/null; sleep 8
     kill -KILL -- -"$PGID" 2>/dev/null; sleep 2
+    # Fast DDS leaves its shared-memory files behind when a run is killed; in a container
+    # used only for the campaign, CLEAN_SHM=1 removes them (a full /dev/shm breaks later runs)
+    [ "${CLEAN_SHM:-0}" = 1 ] && rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_* 2>/dev/null
   done
 done < "$LIST"
 echo "campaign $NAME finished"
