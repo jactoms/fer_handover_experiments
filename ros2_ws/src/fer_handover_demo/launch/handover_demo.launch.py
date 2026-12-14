@@ -26,7 +26,8 @@ release_source: auto (success sends the release signal) or manual (ros2 topic pu
 /handover/release std_msgs/msg/Header "{frame_id: manual}"). follow_ahead_band: fer_moveit
 follow_feedforward_ahead_band in m (0 = off). workspace and follow_ahead_band are applied to a
 temporary copy of fer_moveit's motion server parameters; an explicit motion_server_params_file is
-used as it is.
+used as it is. faults_params_file: parameters of the fault injector on top of its defaults (noise
+only), e.g. dropout_rate and outlier_rate; logged as NON-DEFAULT.
 
 One clock: every node here (hand, estimator, target, success detector, driver) runs with
 use_sim_time = (hardware == mujoco), as fer_manipulation.launch.py sets it for the robot.
@@ -40,6 +41,7 @@ from launch import LaunchDescription
 from launch.actions import (DeclareLaunchArgument, IncludeLaunchDescription, LogInfo,
                             OpaqueFunction)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+import launch.logging
 from launch_ros.actions import Node
 import yaml
 
@@ -129,11 +131,16 @@ def launch_setup(context, robot_args, hand_args):
     faults = get('faults').lower() == 'true'
     log = ['--ros-args', '--log-level', get('log_level') or 'info']
     if faults:
+        fault_params = [_share('fer_hand_faults', 'config', 'hand_faults.yaml')]
+        if get('faults_params_file'):
+            fault_params.append(get('faults_params_file'))
+            launch.logging.get_logger('handover_demo').warning(
+                'NON-DEFAULT (faults): fault injector parameters from '
+                f"{get('faults_params_file')}")
         nodes.append(Node(package='fer_hand_faults', executable='hand_faults', name='hand_faults',
                           output='both', arguments=log,
-                          parameters=[_share('fer_hand_faults', 'config', 'hand_faults.yaml'),
-                                      {'input_topic': '/hand_sim/pose',
-                                       'output_topic': '/hand_noisy/pose'}, clock]))
+                          parameters=fault_params + [{'input_topic': '/hand_sim/pose',
+                                                      'output_topic': '/hand_noisy/pose'}, clock]))
     nodes += [
         Node(package='fer_handover', executable='hand_estimator', name='hand_estimator',
              output='both', arguments=log,
@@ -205,6 +212,10 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument('repeat', default_value='1', description='Handovers in a row.'),
         DeclareLaunchArgument('faults', default_value='true', choices=['true', 'false'],
                               description='Tracker noise (hand -> hand_noisy) before the filter.'),
+        DeclareLaunchArgument('faults_params_file', default_value='',
+                              description='Fault injector parameters on top of its defaults '
+                                          '(e.g. dropout_rate, outlier_rate); empty: noise '
+                                          'only.'),
         DeclareLaunchArgument('handover_params_file',
                               default_value=_share('fer_handover', 'config',
                                                    'hand_estimator.yaml'),
