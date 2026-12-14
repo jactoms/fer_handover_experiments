@@ -1,0 +1,4 @@
+# scenario, seconds after the scenario start when the tracker is lost
+R5_slow_reach 1.3
+R5_slow_reach 3.5
+N2_present_drift 4.0
