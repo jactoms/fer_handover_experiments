@@ -10,6 +10,10 @@ Recorded, each with its stamp in the ROS clock (simulation time in MuJoCo):
   meas     the measurement the estimator gets (after the fault injector): t, x, y, z
   est      the estimate (/hand_estimator/odometry): t, x, y, z, vx, vy, vz (velocity in base)
   target   the target Follow follows (/handover_target/odometry): t, x, y, z, vx, vy, vz
+  follow_fb  Follow's feedback: t, distance (its TCP to its goal, from its own TF lookup), status
+  joint_cmd  the joint trajectories to the controller (--command-topic): t, stamp, points,
+           time_from_start of the last point, the last point's 7 joint positions
+  tcp_stamp  the stamp of each TF sample of tcp: t, stamp (how old the probe's TF is)
 
 meas, est and target let the estimator be judged on its own (error to the true hand, velocity
 noise at rest, lag, behaviour in dropouts and outliers), whichever estimator publishes the
@@ -31,6 +35,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray, Header, String
+from trajectory_msgs.msg import JointTrajectory
 import tf2_ros
 
 
@@ -43,6 +48,8 @@ def main():
     ap.add_argument('--estimate-topic', default='/hand_estimator/odometry')
     ap.add_argument('--target-topic', default='/handover_target/odometry')
     ap.add_argument('--max-seconds', type=float, default=220.0)
+    ap.add_argument('--command-topic', default='/effort_trajectory_controller/joint_trajectory',
+                    help='the joint trajectories the Cartesian stream sends to the controller')
     ap.add_argument('--wall-time', action='store_true',
                     help='use wall time (hardware:=mock or a robot); default: the /clock')
     args = ap.parse_args()
@@ -53,6 +60,7 @@ def main():
     buf = tf2_ros.Buffer()
     tf2_ros.TransformListener(buf, node)
     hand, tcp, state, events, release, joint7 = [], [], [], [], [], []
+    follow_fb, joint_cmd, tcp_stamp = [], [], []
     meas, est, target = [], [], []
 
     def now():
@@ -90,6 +98,18 @@ def main():
             return
         t, q = tr.transform.translation, tr.transform.rotation
         tcp.append((now(), t.x, t.y, t.z, q.x, q.y, q.z, q.w))
+        tcp_stamp.append((now(), stamp(tr.header)))
+
+    def on_follow_feedback(m):
+        # Follow's own view: its distance TCP -> goal, from the TCP pose it looked up itself
+        follow_fb.append((now(), m.feedback.distance, m.feedback.status))
+
+    def on_joint_command(m):
+        if m.points and len(joint_cmd) < 400000:
+            last = m.points[-1]
+            joint_cmd.append((now(), stamp(m.header), len(m.points),
+                              last.time_from_start.sec + last.time_from_start.nanosec * 1e-9,
+                              *list(last.positions)[:7]))
 
     node.create_subscription(PoseWithCovarianceStamped, args.hand_topic, on_hand, 100)
     node.create_subscription(Float64MultiArray, '/handover_target/state',
@@ -102,6 +122,13 @@ def main():
     node.create_subscription(Odometry, args.estimate_topic, odometry_into(est), 100)
     node.create_subscription(Odometry, args.target_topic, odometry_into(target), 100)
     node.create_timer(0.02, sample_tcp)
+    try:
+        from fer_interfaces.action import Follow
+        node.create_subscription(Follow.Impl.FeedbackMessage, '/motion/follow/_action/feedback',
+                                 on_follow_feedback, 50)
+    except ImportError:
+        node.get_logger().warn('fer_interfaces not found: Follow feedback not recorded')
+    node.create_subscription(JointTrajectory, args.command_topic, on_joint_command, 200)
 
     t0, end_at = time.time(), None
     while time.time() - t0 < args.max_seconds:
@@ -114,11 +141,12 @@ def main():
           for e in events]
     np.savez(args.out, hand=np.array(hand), tcp=np.array(tcp), state=np.array(state),
              joint7=np.array(joint7), release=np.array(release), meas=np.array(meas),
-             est=np.array(est), target=np.array(target),
+             est=np.array(est), target=np.array(target), follow_fb=np.array(follow_fb),
+             joint_cmd=np.array(joint_cmd), tcp_stamp=np.array(tcp_stamp),
              events=np.array(ev, dtype=object), allow_pickle=True)
     print(f'{args.out}: hand {len(hand)}, tcp {len(tcp)}, state {len(state)}, '
           f'events {len(ev)}, release {len(release)}, meas {len(meas)}, est {len(est)}, '
-          f'target {len(target)}')
+          f'target {len(target)}, follow_fb {len(follow_fb)}, joint_cmd {len(joint_cmd)}')
     node.destroy_node()
     rclpy.shutdown()
 
