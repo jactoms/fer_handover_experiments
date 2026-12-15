@@ -10,6 +10,7 @@ Launch files and the driver for the handover experiments, on top of the fer_ros2
 | `launch/stage_c.launch.py` | robot stage C: `fer_handover`'s `handover_robot.launch.py` at stage F with the simulated hand as the tracker |
 | `scripts/handover_demo.py` | the demo driver (home, Follow, start the hand, end on the release) |
 | `config/profiles/*.yaml` | motion server parameter files of the demos and campaigns (`motion_server_params_file:=…`) |
+| `config/hand_ekf.yaml`, `config/hand_ekf_acc.yaml` | robot_localization EKF as the hand estimator (`estimator:=rl`): constant-velocity setting like `hand_estimator`, and an untuned setting with acceleration states |
 
 Every node runs on one clock: `use_sim_time` = (`hardware` == `mujoco`), as the bringup sets it
 for the robot.
@@ -51,6 +52,10 @@ ros2 launch fer_handover_demo handover_demo.launch.py bringup:=light scenario:=C
 | `release_source` | `auto`, `manual` | release from the success detector or by hand |
 | `orientation_mode` | `hold`, `full` | Follow orientation mode |
 | `bringup` | `full`, `light` | robot bringup (`light` = `sim_light.launch.py`) |
+| `estimator` | `own`, `rl` | hand estimator: `fer_handover`'s `hand_estimator`, or robot_localization's `ekf_node` (needs the package; NON-DEFAULT) published on `/hand_estimator/odometry` |
+| `estimator_params_file` | `''` = `config/hand_ekf.yaml` | robot_localization parameters for `estimator:=rl` |
+| `hand_lost_check` | `true`, `false` | `handover_target` publishes no target while the newest raw measurement is too old (needed with `rl`, which keeps predicting after the tracker stops; `false` only to show that) |
+| `faults_params_file` | `''` | fault injector parameters on top of its defaults (outliers, dropouts) |
 | `repeat`, `seed`, `offset_z`, `speed_scaling`, `faults`, `log_level` | | as named; `log_level:=info` shows the nodes' messages |
 
 The demo defaults `person` and `0.03` are the setup of the simulation campaign; the package
