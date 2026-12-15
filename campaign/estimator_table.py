@@ -12,7 +12,15 @@ Odometry, e.g. the own filter against robot_localization. Per run:
   v_err     m/s, RMS velocity error while the hand moves faster than 0.05 m/s
   lag       ms, the delay of the estimate: the shift of the true hand (0-300 ms) that fits the
             estimate best while the hand moves
-  gap_max   ms, the longest time without a new estimate (dropouts the estimator does not bridge)
+  gap_max   ms, the longest time without a new estimate after the scenario start (dropouts the
+            estimator does not bridge; start-up is left out)
+  From the full records of probe 2 (empty for older recordings):
+  rot_rms   deg, RMS orientation error of the estimate to the true hand
+  w_rest    rad/s, RMS of the estimated angular speed while the true hand is still
+  nees      mean normalised estimation error squared of the position (3 = consistent; much more:
+            the covariance is too small, overconfident; much less: too cautious)
+  pred_pub  estimates published without a new measurement after the scenario start (a filter that
+            keeps predicting on its own, e.g. robot_localization after sensor_timeout)
 
     python3 estimator_table.py <out>/runs own rl            # campaigns "own" and "rl"
 
@@ -40,7 +48,7 @@ def hand_velocity(hand, t):
 def run_metrics(path):
     d = np.load(path, allow_pickle=True)
     out = {k: math.nan for k in ('pos_rms', 'pos_p99', 'meas_rms', 'v_rest', 'v_err', 'lag',
-                                 'gap_max')}
+                                 'gap_max', 'rot_rms', 'w_rest', 'nees', 'pred_pub')}
     if 'est' not in d.files or len(d['est']) < 20 or len(d['hand']) < 20:
         return out
     hand, est = d['hand'], d['est']
@@ -69,8 +77,49 @@ def run_metrics(path):
         cost = [np.mean(np.sum((est[moving, 1:4] - hand_at(hand, t[moving], s)) ** 2, axis=1))
                 for s in shifts]
         out['lag'] = float(shifts[int(np.argmin(cost))]) * 1000.0
-    out['gap_max'] = float(np.max(np.diff(t))) * 1000.0
+    starts = [float(s) for s, n, _ in d['events'] if 'start' in str(n)]
+    t_start = starts[0] if starts else t[0]
+    after = t[t >= t_start]
+    if len(after) > 1:
+        out['gap_max'] = float(np.max(np.diff(after))) * 1000.0
+    if 'est_full' in d.files and d['est_full'].ndim == 2 and len(d['est_full']) > 20:
+        full_metrics(d, out, hand, t_start, rest_threshold=0.01)
     return out
+
+
+def quat_angle(qa, qb):
+    """Angle (rad) between unit quaternions given as rows qx, qy, qz, qw."""
+    dot = np.abs(np.sum(qa * qb, axis=1)) / (np.linalg.norm(qa, axis=1) * np.linalg.norm(qb, axis=1))
+    return 2.0 * np.arccos(np.clip(dot, 0.0, 1.0))
+
+
+def full_metrics(d, out, hand, t_start, rest_threshold):
+    """Orientation, angular velocity, consistency and own predictions from probe 2's records."""
+    ef = d['est_full']
+    ef = ef[(ef[:, 0] >= hand[0, 0]) & (ef[:, 0] <= hand[-1, 0])]
+    if len(ef) < 20:
+        return
+    t = ef[:, 0]
+    hp = d['hand_pose'] if 'hand_pose' in d.files else np.zeros((0, 9))
+    if hp.ndim == 2 and len(hp) > 20:
+        idx = np.clip(np.searchsorted(hp[:, 0], t), 0, len(hp) - 1)
+        out['rot_rms'] = float(np.degrees(np.sqrt(np.mean(quat_angle(ef[:, 6:10],
+                                                                       hp[idx, 5:9]) ** 2))))
+    speed = np.linalg.norm(hand_velocity(hand, t), axis=1)
+    rest = speed < rest_threshold
+    if rest.sum() > 10:
+        out['w_rest'] = float(np.sqrt(np.mean(np.sum(ef[rest, 13:16] ** 2, axis=1))))
+    if ef.shape[1] >= 16 + 72:
+        err = ef[:, 3:6] - hand_at(hand, t)
+        cov = ef[:, 16:52].reshape(-1, 6, 6)[:, :3, :3]
+        ok = np.all(np.isfinite(cov), axis=(1, 2)) & (np.abs(np.linalg.det(cov)) > 0)
+        if ok.sum() > 10:
+            sol = np.linalg.solve(cov[ok], err[ok][:, :, None])[:, :, 0]
+            out['nees'] = float(np.mean(np.sum(err[ok] * sol, axis=1)))
+    meas = d['meas']
+    if len(meas):
+        mstamps = set(np.round(meas[:, 0], 6))
+        out['pred_pub'] = float(sum(1 for x in t[t >= t_start] if round(x, 6) not in mstamps))
 
 
 def main():
@@ -85,7 +134,9 @@ def main():
             runs.setdefault((m.group(2), m.group(1)), []).append(run_metrics(path))
     cols = [('pos_rms', 'pos RMS mm', 1), ('pos_p99', 'pos p99 mm', 1),
             ('meas_rms', 'meas RMS mm', 1), ('v_rest', 'v at rest m/s', 3),
-            ('v_err', 'v error m/s', 3), ('lag', 'lag ms', 0), ('gap_max', 'gap max ms', 0)]
+            ('v_err', 'v error m/s', 3), ('lag', 'lag ms', 0), ('gap_max', 'gap max ms', 0),
+            ('rot_rms', 'rot RMS deg', 2), ('w_rest', 'w at rest rad/s', 3),
+            ('nees', 'NEES pos', 1), ('pred_pub', 'own predictions', 0)]
     print('| Scenario | campaign | runs | ' + ' | '.join(c[1] for c in cols) + ' |')
     print('|' + '---|' * (len(cols) + 3))
     for scen in sorted({s for s, _ in runs}):

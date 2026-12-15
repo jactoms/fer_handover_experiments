@@ -8,11 +8,12 @@ build of their own.
 | File | What |
 |---|---|
 | `run.sh` | runs a list of scenarios × seeds, each **to its end** (`end_on_release:=false`), and records every run with `probe.py` |
-| `probe.py` | records one run: true hand, the measurement after the fault injector, the estimate and the target (Odometry), gripper position and orientation, joint 7, `handover_target`'s state, release signals, scenario events |
+| `probe.py` | records one run: true hand, the measurement after the fault injector, the estimate and the target (Odometry), gripper position and orientation, joint 7, `handover_target`'s state, release signals, scenario events, Follow's feedback, the joint commands, the age of each gripper TF sample; full records (probe 2): true hand pose and twist, measurement with covariance, the full estimate (orientation, angular velocity, both covariances, receive times), the full target, every field of `handover_target`'s and `handover_settled`'s state, the IMM's still probability, the filter's innovation output, all 7 joints at 200 Hz (see its docstring) |
 | `lost_hand.sh` | lost-hand test: as `run.sh`, but freezes the fault injector at a given time after the scenario start (measurements stop for good) |
 | `monitor.py` | one line per finished run in `<out>/monitor.log`, with ⚠ for no or early release, late arrival, Follow ending abnormally, problems in the log, or the gripper turning more than 10° in HOLD |
 | `analyze.py` | metrics per run and a table per scenario, campaigns side by side (`RESULTS_TABLE.md`, `results.csv`) |
-| `estimator_table.py` | the hand estimate on its own: error to the true hand, velocity noise at rest, lag, longest gap; compares two estimators publishing the same Odometry |
+| `estimator_table.py` | the hand estimate on its own: error to the true hand, velocity noise at rest, lag, longest gap after the scenario start; with probe 2 also orientation error, angular speed at rest, NEES (consistency) and estimates published without a new measurement; compares estimators publishing the same Odometry |
+| `motion_table.py` | what reaches the arm (probe 2): jerk of the joint commands, torque rate, gripper speed while the hand is still, the `/joint_states` rate |
 | `sweep_table.py` | for parameter sweeps: at the hand's last stop, arrival, overshoot, settling, release, false stops, peak speed and acceleration |
 | `export.py` | every run as tables: `runs.csv` (one row per run, all measures) and `series.csv` (each run at 20 Hz: hand, gripper, estimate, target, distance, speeds, events), e.g. for a results page |
 | `motion_params.py` | writes fer_moveit's motion server parameters with some values changed, for a sweep |
@@ -52,6 +53,22 @@ python3 campaign/analyze.py results/runs before,after
 
 Each cell is `before / after`, the mean of the seeds; the last row gives counts and medians.
 Compare only campaigns recorded with the same scenario files and the same simulation settings.
+
+## Compare estimators
+
+`handover_demo.launch.py estimator:=rl` runs robot_localization's EKF instead of `hand_estimator`
+(needs the package; `config/hand_ekf.yaml`, or `estimator_params_file:=` another), published on the
+same topic, so the probe and the tables work unchanged:
+
+```bash
+bash campaign/run.sh rl campaign/lists/all.txt results estimator:=rl
+python3 campaign/estimator_table.py results/runs after rl
+python3 campaign/motion_table.py results/runs after rl
+```
+
+A run where /tf reached Follow or the probe late (a stale gripper pose) distorts the gripper-based
+measures; flag such runs before comparing (Follow's feedback distance far from the true one, or the
+probe's `tcp_stamp` old).
 
 ## Sweep a parameter
 
