@@ -56,14 +56,15 @@ Compare only campaigns recorded with the same scenario files and the same simula
 
 ## Compare estimators
 
-`handover_demo.launch.py estimator:=rl` runs robot_localization's EKF instead of `hand_estimator`
-(needs the package; `config/hand_ekf.yaml`, or `estimator_params_file:=` another), published on the
-same topic, so the probe and the tables work unchanged:
+Every run uses `fer_handover`'s hand estimator (robot_localization's EKF, published on
+`/hand_estimator/odometry`), so the probe and the tables need nothing estimator-specific. Another
+setting of it runs with `estimator_params_file:=` (its overrides), e.g. the acceleration setting:
 
 ```bash
-bash campaign/run.sh rl campaign/lists/all.txt results estimator:=rl
-python3 campaign/estimator_table.py results/runs after rl
-python3 campaign/motion_table.py results/runs after rl
+bash campaign/run.sh acc campaign/lists/all.txt results \
+  estimator_params_file:=$(ros2 pkg prefix fer_handover_demo)/share/fer_handover_demo/config/hand_ekf_acc.yaml
+python3 campaign/estimator_table.py results/runs after acc
+python3 campaign/motion_table.py results/runs after acc
 ```
 
 A run where /tf reached Follow or the probe late (a stale gripper pose) distorts the gripper-based

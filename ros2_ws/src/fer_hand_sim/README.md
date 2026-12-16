@@ -61,7 +61,7 @@ larger than that workspace (x 0.25…0.60, y ±0.30 m): while the hand is outsid
 holds.
 
 Between this hand and Follow come a realistic tracker (`fer_hand_faults`: noise, dropouts,
-outliers → `/hand_noisy/pose`), `fer_handover`'s Kalman filter (`hand_estimator` →
+outliers → `/hand_noisy/pose`), `fer_handover`'s hand estimator (robot_localization, `hand_estimator` →
 `/hand_estimator/odometry`) and its handover target (`handover_target`: distance blend, stop on
 retreat → `/handover_target/odometry`, what Follow follows).
 

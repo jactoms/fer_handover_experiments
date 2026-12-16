@@ -20,14 +20,17 @@ bringup: full (fer_manipulation.launch.py, every server) or light (sim_light.lau
 grasp planner, gripper server or perception, joint_state_broadcaster at joint_state_rate; lower
 CPU load).
 scenario: any shipped scenario (fer_hand_sim/scenarios). variant: v1 (committed behaviour) or v2
-(IMM + reach-end prediction, config/anticipation_v2.yaml). workspace: current or wide (box +
-reach limit; set in Follow's parameters, which the target reads from the motion server).
+(fer_handover's config/anticipation_v2.yaml: time-to-reach look-ahead, gates, smoothing).
+workspace: current or wide (box + reach limit; set in Follow's parameters, which the target reads
+from the motion server).
 release_source: auto (success sends the release signal) or manual (ros2 topic pub --once
 /handover/release std_msgs/msg/Header "{frame_id: manual}"). follow_ahead_band: fer_moveit
 follow_feedforward_ahead_band in m (0 = off). workspace and follow_ahead_band are applied to a
 temporary copy of fer_moveit's motion server parameters; an explicit motion_server_params_file is
 used as it is. faults_params_file: parameters of the fault injector on top of its defaults (noise
-only), e.g. dropout_rate and outlier_rate; logged as NON-DEFAULT.
+only), e.g. dropout_rate and outlier_rate; logged as NON-DEFAULT. The hand estimator is
+robot_localization's EKF with fer_handover's parameters (handover_params_file);
+estimator_params_file overrides them (e.g. config/hand_ekf_acc.yaml, logged as NON-DEFAULT).
 
 One clock: every node here (hand, estimator, target, success detector, driver) runs with
 use_sim_time = (hardware == mujoco), as fer_manipulation.launch.py sets it for the robot.
@@ -98,8 +101,11 @@ def launch_setup(context, robot_args, hand_args):
     else:
         robot['motion_server_params_file'] = _motion_params(workspace == 'wide', band)
         motion = f'follow_ahead_band {band:.3f} m' + (' (off)' if band <= 0.0 else '')
-    nodes.append(LogInfo(msg=f"handover demo: scenario {get('scenario')}, estimator "
-                             f"{get('estimator')}, anticipation {variant}, retreat_reference {get('retreat_reference')}, "
+    extra = get('estimator_params_file')
+    estimator = 'robot_localization' + (f' (+ {extra})' if extra else '')
+    nodes.append(LogInfo(msg=f"handover demo: scenario {get('scenario')}, estimator {estimator}, "
+                             f"anticipation {variant}, retreat_reference "
+                             f"{get('retreat_reference')}, "
                              f'workspace {workspace}, {motion}, release '
                              f"{get('release_source')}, bringup {get('bringup')}, clock "
                              f"{'simulation (/clock)' if sim_time else 'wall'}"))
@@ -142,22 +148,18 @@ def launch_setup(context, robot_args, hand_args):
                           parameters=fault_params + [{'input_topic': '/hand_sim/pose',
                                                       'output_topic': '/hand_noisy/pose'}, clock]))
     measurements = '/hand_noisy/pose' if faults else '/hand_sim/pose'
-    if get('estimator') == 'rl':
-        # robot_localization's EKF instead of fer_handover's hand_estimator, its output remapped to
-        # the topic handover_target, handover_settled and the campaign probe read.
-        ekf_params = get('estimator_params_file') or _share('fer_handover_demo', 'config',
-                                                            'hand_ekf.yaml')
+    # The hand estimator: robot_localization's EKF as fer_handover configures and launches it
+    # (section hand_estimator of the parameters; output on /hand_estimator/odometry).
+    ekf_params = list(params)
+    if get('estimator_params_file'):
+        ekf_params.append(get('estimator_params_file'))
         launch.logging.get_logger('handover_demo').warning(
-            f'NON-DEFAULT (estimator): robot_localization ekf_node with {ekf_params}, '
-            'published on /hand_estimator/odometry')
-        nodes.append(Node(package='robot_localization', executable='ekf_node', name='hand_ekf',
-                          output='both', arguments=log,
-                          parameters=[ekf_params, {'pose0': measurements}, clock],
-                          remappings=[('odometry/filtered', '/hand_estimator/odometry')]))
-    else:
-        nodes.append(Node(package='fer_handover', executable='hand_estimator',
-                          name='hand_estimator', output='both', arguments=log,
-                          parameters=params + [{'input_topic': measurements}, clock]))
+            f"NON-DEFAULT (estimator): robot_localization parameters from "
+            f"{get('estimator_params_file')}")
+    nodes.append(Node(package='robot_localization', executable='ekf_node', name='hand_estimator',
+                      output='both', arguments=log,
+                      parameters=ekf_params + [{'pose0': measurements}, clock],
+                      remappings=[('odometry/filtered', '/hand_estimator/odometry')]))
     nodes += [
         Node(package='fer_handover', executable='handover_target', name='handover_target',
              output='both', arguments=log,
@@ -202,9 +204,10 @@ def generate_launch_description() -> LaunchDescription:
                               description='Hand scenario (fer_hand_sim/scenarios).'),
         DeclareLaunchArgument('seed', default_value='1', description='Scenario seed.'),
         DeclareLaunchArgument('variant', default_value='v1', choices=['v1', 'v2'],
-                              description='Anticipation: v1 or v2 (IMM + reach-end prediction).'),
+                              description='Anticipation: v1 or v2 (look-ahead from the time '
+                                          'to reach, gates, smoothing).'),
         DeclareLaunchArgument('retreat_reference', default_value='person',
-                              choices=['base', 'reach_start', 'person'],
+                              choices=['base', 'person'],
                               description='What "the hand moves away" means for the stop rules '
                                           '(demo default person; package default base).'),
         DeclareLaunchArgument('follow_ahead_band', default_value='0.03',
@@ -231,17 +234,15 @@ def generate_launch_description() -> LaunchDescription:
                               description='Fault injector parameters on top of its defaults '
                                           '(e.g. dropout_rate, outlier_rate); empty: noise '
                                           'only.'),
-        DeclareLaunchArgument('estimator', default_value='own', choices=['own', 'rl'],
-                              description="Hand estimator: own = fer_handover's hand_estimator; "
-                                          "rl = robot_localization's EKF (needs the package; "
-                                          'NON-DEFAULT, for the estimator comparison).'),
         DeclareLaunchArgument('hand_lost_check', default_value='true', choices=['true', 'false'],
                               description='handover_target stops publishing when the newest raw '
-                                          'measurement is too old (needed with estimator:=rl; '
-                                          'false only to show what happens without it).'),
+                                          'measurement is too old (robot_localization keeps '
+                                          'predicting after the tracker stops; false only to '
+                                          'show that).'),
         DeclareLaunchArgument('estimator_params_file', default_value='',
-                              description='robot_localization parameters for estimator:=rl; '
-                                          'empty: config/hand_ekf.yaml.'),
+                              description="Overrides of the hand estimator's parameters "
+                                          '(robot_localization, section hand_estimator), e.g. '
+                                          'config/hand_ekf_acc.yaml; empty: fer_handover only.'),
         DeclareLaunchArgument('handover_params_file',
                               default_value=_share('fer_handover', 'config',
                                                    'hand_estimator.yaml'),

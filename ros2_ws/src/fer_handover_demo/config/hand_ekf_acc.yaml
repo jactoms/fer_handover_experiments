@@ -1,9 +1,9 @@
-# Variant of hand_ekf.yaml with the acceleration states driven (estimator:=rl with
-# estimator_params_file pointing here): process noise on acceleration 10 (m/s^2)^2/s, on velocity
-# 0.01 per second, so the model is nearly constant acceleration (a reach speeds up and slows down
-# the whole time). Not tuned: a first setting to see whether acceleration helps or makes the
-# velocity noisier with pose-only input. Everything else as hand_ekf.yaml.
-hand_ekf:
+# Hand estimator with the acceleration states driven (estimator_params_file:=<this file>, on top of
+# fer_handover's config/hand_estimator.yaml): process noise on acceleration 10 (m/s^2)^2/s, on
+# velocity 0.01 per second, so the model is nearly constant acceleration. Not tuned: in simulation it
+# was quieter at rest but diverged at sharp stops and turns (the outlier gate rejected the real
+# measurements). Starting point of the tuning study, not for use.
+hand_estimator:
   ros__parameters:
     frequency: 100.0
     sensor_timeout: 0.1
