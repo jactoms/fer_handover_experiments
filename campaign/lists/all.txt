@@ -5,6 +5,7 @@ N4_present_turn orientation_mode:=full
 L1_shift
 S1_jump
 S2_turn_jump
+S2_turn_jump orientation_mode:=full
 R5_slow_reach
 R7_lateral_reach
 R8_fast_reach
