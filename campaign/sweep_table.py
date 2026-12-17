@@ -1,11 +1,13 @@
 """Compare campaigns at the hand's last stop: arrival, overshoot, settling, release, smoothness.
 
 For parameter sweeps (one campaign per value). Per run, at the hand's last stop (the handover
-position): arrival (first time within 5 cm of the goal after the stop), overshoot (largest
-gripper-goal distance in the 1.5 s after arrival: swing past the goal as well as lag behind it),
+position): lag (gripper-goal distance when the hand stops), arrival (first time within 2 cm of
+the goal after the stop), overshoot (furthest the gripper passes the goal along its approach
+direction in the 1.5 s after arrival; lag behind the goal does not count),
 settle (time after the stop until the gripper stays within 10 mm for 0.3 s), plus release time
-and false stops from analyze.py, and the gripper's peak speed and acceleration (from 40 ms
-windows, so sample noise does not inflate them). Prints a markdown table, mean of the seeds.
+and false stops from analyze.py, the gripper's peak speed and acceleration (from 40 ms
+windows, so sample noise does not inflate them), and from motion_table.py the commanded joint jerk
+(RMS) and the measured torque rate (99th percentile). Prints a markdown table, mean of the seeds.
 
     python3 sweep_table.py <out>/runs gain15=1.5 after=2.0 gain30=3.0
     python3 sweep_table.py <out>/runs gain15=1.5 after=2.0 --scenarios=N1_reach_present,L1_shift
@@ -22,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyze  # noqa: E402
+import motion_table  # noqa: E402
 
 OFFSET = np.array([0.0, 0.0, 0.10])
 
@@ -31,7 +34,7 @@ def stop_metrics(path):
     hand, tcp = d['hand'], d['tcp']
     evs = sorted((float(s), str(n)) for s, n, _ in d['events'])
     presents = [s for s, n in evs if n == 'present']
-    out = {key: math.nan for key in ('arr', 'over', 'settle', 'vmax', 'amax')}
+    out = {key: math.nan for key in ('lag', 'arr', 'over', 'settle', 'vmax', 'amax')}
     if not presents or len(tcp) < 20:
         return out
     t = tcp[:, 0]
@@ -40,12 +43,17 @@ def stop_metrics(path):
     p = presents[-1]
     nxt = [s for s, n in evs if s > p]
     end = min(nxt[0] if nxt else t[-1], p + 4.0)
-    near = np.nonzero((t >= p) & (t <= end) & (dist < 0.05))[0]
+    k0 = min(np.searchsorted(t, p), len(t) - 1)
+    out['lag'] = float(dist[k0]) * 1000.0
+    approach = goal[k0] - tcp[k0, 1:4]
+    u = approach / max(np.linalg.norm(approach), 1e-9)
+    near = np.nonzero((t >= p) & (t <= end) & (dist < 0.02))[0]
     if near.size:
         ta = t[near[0]]
         out['arr'] = ta - p
         w = (t >= ta) & (t <= min(ta + 1.5, end))
-        out['over'] = float(dist[w].max()) * 1000.0
+        past = (tcp[w, 1:4] - goal[w]) @ u
+        out['over'] = max(float(past.max()), 0.0) * 1000.0
     # settle: first time after p from which the gripper stays within 10 mm for 0.3 s
     idx = np.nonzero((t >= p) & (t <= end))[0]
     for k in idx:
@@ -74,9 +82,11 @@ def main():
                     for p in glob.glob(os.path.join(folder, '*.npz'))
                     if re.match(r'.+?_([A-Z][0-9]_.+)_[0-9]+$', os.path.basename(p)[:-4])})
     scenarios = picked[0].split(',') if picked else found
-    cols = [('arr', 'arrival s', 2), ('over', 'overshoot mm', 0), ('settle', 'settle s', 2),
-            ('t_release', 'release s', 2), ('false_stops', 'false stops', 0),
-            ('vmax', 'peak speed m/s', 2), ('amax', 'peak acc m/s²', 1)]
+    cols = [('lag', 'lag mm', 0), ('arr', 'arrival s', 2), ('over', 'overshoot mm', 0),
+            ('settle', 'settle s', 2), ('t_release', 'release s', 2),
+            ('false_stops', 'false stops', 0), ('vmax', 'peak speed m/s', 2),
+            ('amax', 'peak acc m/s²', 1), ('cmd_jerk', 'cmd jerk RMS rad/s³', 1),
+            ('trq_rate', 'torque rate p99 N·m/s', 0)]
     print('| Scenario | campaign | runs | ' + ' | '.join(c[1] for c in cols) + ' |')
     print('|' + '---|' * (len(cols) + 3))
     for scen in scenarios:
@@ -89,6 +99,7 @@ def main():
             for r in runs:
                 m = analyze.metrics(r)
                 m.update(stop_metrics(r))
+                m.update(motion_table.run_metrics(r, 0.10))
                 rows.append(m)
             cells = []
             for key, _, dec in cols:
