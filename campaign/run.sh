@@ -15,6 +15,9 @@
 # after the release, so the whole scenario is measured; MuJoCo viewer and RViz open), record
 # with probe.py, stop the demo. Output: <out>/runs/<name>_<scenario>_<seed>.npz and
 # <out>/logs/<same>.log. Runs that already exist are skipped, so a stopped campaign continues.
+# A scenario listed again with other arguments is recorded under its name plus the argument
+# values (e.g. "S2_turn_jump orientation_mode:=full" -> <name>_S2_turn_jump_full_<seed>), so it
+# does not collide with the first entry; the first entry keeps the plain name.
 set -u
 NAME=$1; LIST=$2; OUT=$3; shift 3
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -23,11 +26,17 @@ SEEDS=${SEEDS:-1 2}
 MAX_LOAD=${MAX_LOAD:-5}
 mkdir -p "$OUT/runs" "$OUT/logs"
 
+declare -A SEEN
 while read -r SCEN EXTRA; do
   [ -z "$SCEN" ] && continue
   case $SCEN in \#*) continue;; esac
+  RUN=$SCEN
+  if [ -n "${SEEN[$SCEN]:-}" ]; then
+    for ARG in $EXTRA; do RUN=${RUN}_${ARG#*:=}; done
+  fi
+  SEEN[$SCEN]=1
   for SEED in $SEEDS; do
-    TAG=${NAME}_${SCEN}_${SEED}
+    TAG=${NAME}_${RUN}_${SEED}
     [ -f "$OUT/runs/$TAG.npz" ] && continue
     for _ in $(seq 1 60); do
       awk -v l="$(cut -d' ' -f1 /proc/loadavg)" -v m="$MAX_LOAD" 'BEGIN { exit !(l < m) }' && break
