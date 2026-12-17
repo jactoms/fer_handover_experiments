@@ -5,11 +5,11 @@ File format `fer_hand_replay v1` (CSV, fixed now so that recordings and public d
 converted to it once):
 
   # fer_hand_replay v1
-  # frame: world            (the hand's world frame = robot base)
+  # frame: base             (the robot base frame)
   # units: m, s
   # rate_hz: 120            (optional, nominal)
   # source: <free text>     (optional: dataset, subject, trial, conversion)
-  t,x,y,z                   (or t,x,y,z,qx,qy,qz,qw: with the hand orientation, world frame)
+  t,x,y,z                   (or t,x,y,z,qx,qy,qz,qw: with the hand orientation, base frame)
   0.000,0.80,0.00,0.15
   ...
 
@@ -17,7 +17,7 @@ t strictly increasing (s), positions in m. A replay starts at its first sample (
 the last one after its end. speed > 1 plays faster (x2 = twice as fast), offset shifts it.
 Velocity and acceleration come from the samples by finite differences, interpolated linearly.
 The orientation is interpolated by slerp, its angular velocity from consecutive samples; without
-orientation columns the hand keeps the rest orientation (the world frame's).
+orientation columns the hand keeps the rest orientation (the base frame's).
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def read_replay(path: Union[str, Path], with_orientation: bool = False):
 
 
 def write_replay(path: Union[str, Path], t: Sequence[float], positions: Sequence[Sequence[float]],
-                 frame: str = 'world', source: str = '',
+                 frame: str = 'base', source: str = '',
                  rate_hz: Optional[float] = None,
                  orientations: Optional[Sequence[Sequence[float]]] = None) -> None:
     """Write positions (N, 3) and optional orientations (N, 4: x, y, z, w) at times t (N,)."""
@@ -119,7 +119,7 @@ class Replay:
         self._v = np.gradient(self._p, self._t, axis=0)
         self._a = np.gradient(self._v, self._t, axis=0)
         if self._q is not None:
-            # Angular velocity (world frame) between consecutive samples, at their midpoints.
+            # Angular velocity (base frame) between consecutive samples, at their midpoints.
             dt = np.diff(self._t)
             self._w = np.array([
                 rotvec_from_quat(quat_multiply(self._q[i + 1], quat_conjugate(self._q[i]))) / dt[i]

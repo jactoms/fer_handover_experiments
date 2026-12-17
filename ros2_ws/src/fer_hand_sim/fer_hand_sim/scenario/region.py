@@ -1,8 +1,8 @@
 """
 The handover region: where the simulated hand may be, and the robot-side limits it must respect.
 
-All positions are in the hand's world frame, which hand_sim.launch.py links to the robot base by an
-identity transform. A region (regions.yaml) has:
+All positions are in the robot base frame, the frame the hand is published in. A region
+(regions.yaml) has:
   transfer        box of transfer points (where the hand presents)
   rest            box of rest points (the receiver's hand near the body, before the reach)
   follow_box      fer_moveit follow_workspace_min/max: where the gripper may follow
@@ -13,7 +13,7 @@ identity transform. A region (regions.yaml) has:
   z_min           lowest allowed hand height
   max_speed       sanity limit for physical (human-like) motion, m/s
   max_angular_speed  the same for turning, rad/s (optional, default no limit)
-  max_turn        bound on the hand's turn from the rest orientation, rad, one value per world
+  max_turn        bound on the hand's turn from the rest orientation, rad, one value per base
                   axis [x forearm, y wrist flexion/extension, z vertical], on the components of
                   the rotation vector (physical motion only; optional, default no bound)
 """
@@ -134,7 +134,7 @@ class Region:
         present: time intervals in which the hand presents; there, the gripper goal (hand +
         gripper_offset) must lie in follow_box. Always: keep-out, z_min; for physical motion
         also max_speed, max_angular_speed and max_turn. Returns one message per kind of
-        violation (empty: all fine). gripper_offset is taken in the world frame, as Follow's HOLD
+        violation (empty: all fine). gripper_offset is taken in the base frame, as Follow's HOLD
         mode does for a hand that starts at the rest orientation.
         """
         found = {}

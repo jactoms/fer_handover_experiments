@@ -13,7 +13,7 @@ Every minjerk and bump unit starts and ends at rest (velocity and acceleration 0
 jerk, so any sum of them is smooth (superposition, overlapping sub-movements).
 Position, velocity, acceleration and jerk are analytic.
 
-A unit can also turn the hand: by the rotation vector R * f(tau) (R = axis * angle, rad, world
+A unit can also turn the hand: by the rotation vector R * f(tau) (R = axis * angle, rad, base
 frame), with the same shape, so a turn of the forearm during a reach is the same unit as the
 reach (timeline.py composes the turns).
 """

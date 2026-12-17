@@ -1,6 +1,6 @@
 # N4: reach and present while the hand turns (orientation following, Follow HOLD vs FULL).
 # Labels per value: literature | data | swept (no data yet).
-# Rotations are rotation vectors (rad) in the world frame = robot base; the receiver faces the
+# Rotations are rotation vectors (rad) in the robot base frame; the receiver faces the
 # robot from +x, so x is about the forearm (pronation/supination), y about the wrist's
 # flexion/extension axis, z the whole hand about the vertical (during a reach mostly from the
 # shoulder and elbow, not wrist deviation). Reference posture: the rest orientation stands for

@@ -1,5 +1,5 @@
 # Handover regions for the hand scenarios (fer_hand_sim/scenario/region.py).
-# Frame: the hand's world frame = robot base (hand_sim.launch.py: identity base -> world).
+# Frame: the robot base frame, the frame the hand is published in.
 # Lists must be floats.
 default:
   # Where the receiver presents the hand: inside the Follow workspace with the gripper 10 cm
@@ -22,7 +22,7 @@ default:
   # maximal effort is far higher; 3.5 rad/s (200 deg/s) keeps class N
   # at everyday pace (was 6.0, which let N4 reach 4.3 rad/s).
   max_angular_speed: 3.5            # rad/s
-  # Bound on the turn from the rest orientation (forearm neutral), per world axis, on the rotation
+  # Bound on the turn from the rest orientation (forearm neutral), per base axis, on the rotation
   # vector's components: x forearm pronation/supination +-50 deg (daily tasks
   # need 50 deg each way), y wrist flexion/extension +-40 deg, z the whole hand
   # about the vertical +-30 deg (engineering: no functional-range source; the design draws +-17 deg

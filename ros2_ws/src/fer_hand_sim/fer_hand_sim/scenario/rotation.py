@@ -1,8 +1,8 @@
 """
 Rotations of the simulated hand, on scipy.spatial.transform (Rotation, Slerp).
 
-A turn is a rotation vector phi (axis * angle, rad, in the hand's world frame), the rotation
-exp([phi]x). At rest the hand frame is aligned with the world frame (timeline.py composes the
+A turn is a rotation vector phi (axis * angle, rad, in the base frame), the rotation
+exp([phi]x). At rest the hand frame is aligned with the base frame (timeline.py composes the
 turns of the units).
 
 Quaternions are (x, y, z, w), as in ROS messages and scipy's default (scalar last). The functions

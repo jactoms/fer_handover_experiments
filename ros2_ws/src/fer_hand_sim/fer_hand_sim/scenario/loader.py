@@ -8,7 +8,7 @@ and either `phases` (a list, each item one of the phases below) or `replay` (a r
 trajectory, see replay.py: {file, speed, offset}).
 
 Phases, in order of their items (times in s, positions in m, angles in rad, specs see
-sampling.py; rotations are rotation vectors, axis * angle in the world frame, see rotation.py):
+sampling.py; rotations are rotation vectors, axis * angle in the base frame, see rotation.py):
   wait:     {onset}                         hand at rest until onset has passed (B6)
   reach:    {to, duration, peak_at, scatter, correct, turn}
             minimum-jerk reach to `to` (default {region: transfer}); peak speed at fraction
@@ -27,7 +27,7 @@ sampling.py; rotations are rotation vectors, axis * angle in the world frame, se
                                             to the rest orientation, at a peak turning speed of
                                             at most WITHDRAW_TURN_SPEED (the turn then takes
                                             longer than the reach)
-The hand starts at the rest orientation (the world frame's). It stands for the forearm in its
+The hand starts at the rest orientation (the base frame's). It stands for the forearm in its
 neutral (mid) rotation, so turns about x are pronation/supination from neutral, where the
 functional range is about +-50 deg; the block's flat side up is a visual
 convention, not a palm facing up. Turns about z are the whole hand turning about the vertical

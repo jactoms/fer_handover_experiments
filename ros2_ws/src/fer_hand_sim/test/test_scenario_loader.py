@@ -129,7 +129,7 @@ def test_replay_round_trip_and_sampling(tmp_path):
     path = tmp_path / 'reach.csv'
     t, p = _write_reach(path)
     header, rt, rp = read_replay(path)
-    assert header['frame'] == 'world' and header['rate_hz'] == '120'
+    assert header['frame'] == 'base' and header['rate_hz'] == '120'
     assert rp == pytest.approx(p, abs=1e-6)
     r = Replay(path)
     assert r.end_time == pytest.approx(1.0)

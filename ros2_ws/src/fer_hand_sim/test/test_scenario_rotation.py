@@ -90,7 +90,7 @@ def test_consecutive_turns_about_different_axes_are_each_exact():
     q1, q2 = tl.sample(1.5).orientation, tl.sample(2.5).orientation
     assert angle_between(q1, q2) == pytest.approx(0.52, abs=1e-12)
     assert rotvec_from_quat(quat_multiply(q2, quat_conjugate(q1))) == pytest.approx(
-        [0.52, 0.0, 0.0], abs=1e-12)  # about the world x axis
+        [0.52, 0.0, 0.0], abs=1e-12)  # about the base x axis
 
 
 def test_turn_jump_is_a_step_of_the_orientation_only():

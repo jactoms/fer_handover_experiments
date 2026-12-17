@@ -20,7 +20,7 @@ class HandMotion:
     Scripted hand position.
 
     static: hold start; sine: oscillate around start with sine_amplitude and sine_frequency,
-    and turn back and forth by the rotation vector sine_rotation_amplitude (rad, world frame;
+    and turn back and forth by the rotation vector sine_rotation_amplitude (rad, base frame;
     default none) in phase with it;
     random: move at random_speed to seeded random waypoints inside random_center +- random_range
     (random_center defaults to start), a new one on arrival (same random_seed, same path).

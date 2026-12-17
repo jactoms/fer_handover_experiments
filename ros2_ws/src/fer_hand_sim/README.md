@@ -100,11 +100,11 @@ trajectory in the `fer_hand_replay v1` CSV format (`scenario/replay.py`; with th
 quaternion columns the orientation is replayed too), with time scaling.
 
 **Orientation** (`scenario/rotation.py`, `timeline.py`): a unit can also turn the hand, by a
-rotation vector (axis × angle, rad, world frame) with the unit's own minimum-jerk shape: `reach`
+rotation vector (axis × angle, rad, base frame) with the unit's own minimum-jerk shape: `reach`
 `turn`, the `turn` phase, `present` `turn_drift_speed`, `jump` `turn`; `withdraw` turns back to
 the rest orientation, at a peak of at most 2.5 rad/s (a large turn back then takes longer than
 the withdraw's reach). The turns are composed in the order of their start, each about its fixed
-world axis, so every turn is exactly its angle. The minimum-jerk shape is an approximation for
+base axis, so every turn is exactly its angle. The minimum-jerk shape is an approximation for
 rotations (its evidence is for position; wrist rotations are less smooth). Scenarios without a turn draw the same values
 with the same seed as before.
 

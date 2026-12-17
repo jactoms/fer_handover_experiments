@@ -121,7 +121,7 @@ def add_drift(tl: Timeline, rng: np.random.Generator, start: float, duration: fl
 def add_turn(tl: Timeline, start: float, rotation: Sequence[float], duration: float,
              peak_at: float = 0.5, label: str = 'turn') -> Unit:
     """
-    Minimum-jerk turn of the hand by rotation (rad, world frame), the position kept.
+    Minimum-jerk turn of the hand by rotation (rad, base frame), the position kept.
 
     The minimum-jerk shape is an approximation for rotations: its evidence is for hand position
     (not orientation); wrist rotations are measurably less smooth.

@@ -2,8 +2,8 @@
 A timeline: the hand's rest position plus a set of units and events.
 
 The hand position at time t is rest + the sum of all units at t (superposition). Its orientation
-starts at the world frame's and each unit turns it by its rotation vector R * f(tau) about a fixed
-world axis, the units applied in the order of their start (a later unit turns the hand as the
+starts at the base frame's and each unit turns it by its rotation vector R * f(tau) about a fixed
+base axis, the units applied in the order of their start (a later unit turns the hand as the
 earlier ones left it): every unit is an exact turn by its angle, also when turns about different
 axes follow each other or overlap. sample(t) is a pure function of t: it does not depend on how
 often or in which order it is called, so the motion is the same at any simulation step rate.
@@ -30,7 +30,7 @@ class State:
     Hand state at time t.
 
     position (m), velocity, acceleration and jerk (per s, s^2, s^3); orientation as a quaternion
-    (x, y, z, w) and angular velocity (rad/s), both in the world frame.
+    (x, y, z, w) and angular velocity (rad/s), both in the base frame.
     """
 
     t: float
@@ -109,11 +109,11 @@ class Timeline:
         return State(float(t), p, v, a, j, q, w)
 
     def rotation_vector(self, t: float) -> np.ndarray:
-        """Return the hand orientation at time t as a rotation vector (rad, world frame)."""
+        """Return the hand orientation at time t as a rotation vector (rad, base frame)."""
         return rotvec_from_quat(self._orientation(t)[0])
 
     def _orientation(self, t: float) -> Tuple[np.ndarray, np.ndarray]:
-        """Return the orientation (x, y, z, w) and angular velocity (world frame) at time t."""
+        """Return the orientation (x, y, z, w) and angular velocity (base frame) at time t."""
         q = np.array([0.0, 0.0, 0.0, 1.0])
         w = np.zeros(3)
         # Each turn E = exp(R f) acts on what the earlier ones left: q <- E q. Its angular
