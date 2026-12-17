@@ -2,11 +2,13 @@
 """
 Drive one adaptive handover in the simulation (handover_demo.launch.py starts it).
 
-Moves the arm home, starts Follow on the handover target (offset, orientation mode), starts the
-scenario hand (/hand_sim/start) and, when the release signal arrives (/handover/release, from
-handover_settled or published by hand), ends the Follow goal: the end of the handover. With
-repeat > 1 it does it again (the hand restarts its scenario). The success detector re-arms by
-itself once gripper and hand are apart, so the driver does not reset it.
+Moves the arm home, waits for the handover target (handover_target publishes only once it has
+read Follow's workspace from the motion server: a Follow goal sent before ends with no target),
+starts Follow on it (offset, orientation mode), starts the scenario hand (/hand_sim/start) and,
+when the release signal arrives (/handover/release, from handover_settled or published by hand),
+ends the Follow goal: the end of the handover. With repeat > 1 it does it again (the hand
+restarts its scenario). The success detector re-arms by itself once gripper and hand are apart,
+so the driver does not reset it.
 
 Times of the handover (release after the scenario start, the tail after the scenario's end) are
 on the node clock, the one clock of the launch (simulation time with use_sim_time). The waits
@@ -15,12 +17,14 @@ for servers at start-up are on the wall clock: they bound how long a person wait
 import time
 
 from fer_interfaces.action import Follow, MoveToJoints
+from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from std_msgs.msg import Empty, Header, String
 
 HOME = [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+TARGET = '/handover_target/odometry'
 MODES = {'hold': 0, 'full': 1}
 
 
@@ -37,6 +41,8 @@ class HandoverDemo(Node):
         self.tail = self.declare_parameter('tail', 2.0).value
         self.release = None
         self.scenario_end = None
+        self.target_seen = False
+        self.create_subscription(Odometry, TARGET, self.on_target, 10)
         self.create_subscription(Header, '/handover/release', self.on_release, 10)
         self.create_subscription(String, '/hand_sim/event', self.on_event, 50)
         self.start_pub = self.create_publisher(Empty, '/hand_sim/start', 10)
@@ -50,6 +56,9 @@ class HandoverDemo(Node):
     def on_release(self, msg):
         if self.release is None:
             self.release = (self.now(), msg.frame_id)
+
+    def on_target(self, _msg):
+        self.target_seen = True
 
     def on_event(self, msg):
         if '"end"' in msg.data:
@@ -101,7 +110,17 @@ class HandoverDemo(Node):
             while time.monotonic() - t1 < 2.0:
                 rclpy.spin_once(self, timeout_sec=0.1)
         self.release, self.scenario_end = None, None
-        goal = Follow.Goal(target_topic='/handover_target/odometry',
+        # A target now, not only earlier: handover_target publishes once it has the workspace.
+        self.target_seen = False
+        t_target = time.monotonic()
+        while rclpy.ok() and not self.target_seen and time.monotonic() - t_target < 60.0:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        if not self.target_seen:
+            self.get_logger().error(f'handover {k}: no target on {TARGET} within 60 s')
+            return
+        self.get_logger().info(
+            f'handover {k}: target on {TARGET} ({time.monotonic() - t_target:.2f} s)')
+        goal = Follow.Goal(target_topic=TARGET,
                            speed_scaling=self.speed_scaling,
                            orientation_mode=self.mode)
         goal.offset.z = self.offset_z
