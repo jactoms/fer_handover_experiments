@@ -1,0 +1,6 @@
+# <scenario> <seconds after the scenario start>: a short freeze (FREEZE=1.0) while the success
+# detector's hold runs. Without the age check the frozen pose (the gripper at the still hand)
+# completes the hold and the release comes during the freeze; with it, no release until a full
+# hold on fresh poses after the freeze. Release without a freeze: 2.0-2.2 s (N1, L1).
+N1_reach_present 1.8
+L1_shift 1.8

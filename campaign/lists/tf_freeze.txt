@@ -1,0 +1,6 @@
+# scenario, seconds after the scenario start when the robot's TF freezes (tf_freeze.sh)
+R8_fast_reach 0.6
+R5_slow_reach 1.0
+L1_shift 4.5
+C1_cross_lr 1.9
+N1_reach_present 3.0
