@@ -13,7 +13,10 @@ world model stays: MotionServer plans every move against its snapshot.
 
 joint_state_rate (default 200 Hz; '' keeps 1000 Hz): once the controllers are active,
 joint_state_broadcaster alone is reloaded with this update rate (a temporary parameter file after
-the package controller files); the controllers keep 1000 Hz. /joint_states and
+the package controller files); the controllers keep 1000 Hz. The reload first waits until the
+bringup's own spawner has made the broadcaster active (up to 60 s): that spawner can still be
+pending when the arm controllers are active, under start-up load (RViz), and a reload before it
+fails and the stack does not come up. /joint_states and
 robot_state_publisher's /tf then come at this rate, which every /tf listener has to decode.
 Servo and the motion server read /joint_states, so their arm state can be up to 1/rate old.
 
@@ -111,9 +114,17 @@ def launch_setup(context, moveit_args):
         files = [_share('fer_ros2_bringup', 'config', f)
                  for f in ('fer_controllers.yaml', 'fer_controllers_gripper.yaml')]
         files.append(_rate_file(rate))
+        # Wait until the broadcaster is active, at most 60 s by the shell's clock (one check takes
+        # about 2 s); 'inactive' contains 'active', so it is excluded first.
+        wait_active = (
+            'until ros2 control list_controllers 2>/dev/null | grep joint_state_broadcaster'
+            ' | grep -v inactive | grep -q active; do'
+            ' [ "$SECONDS" -ge 60 ] && break; sleep 0.5; done;'
+            ' echo "sim_light: joint_state_broadcaster active after $SECONDS s, reloading";')
         reload_broadcaster = ExecuteProcess(
             cmd=['bash', '-c',
-                 'ros2 control switch_controllers --strict --deactivate joint_state_broadcaster'
+                 wait_active
+                 + ' ros2 control switch_controllers --strict --deactivate joint_state_broadcaster'
                  ' && ros2 control unload_controller joint_state_broadcaster'
                  ' && ros2 run controller_manager spawner joint_state_broadcaster '
                  + ' '.join(f'--param-file {f}' for f in files)],
