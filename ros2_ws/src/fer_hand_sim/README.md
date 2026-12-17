@@ -69,6 +69,9 @@ All parameters are in `config/hand_sim.yaml`.
 
 ## Hand scenarios (`motion: scenario`)
 
+The catalogue [`scenarios/README.md`](scenarios/README.md) describes every scenario with its path plot,
+what it tests and the literature behind its values (or why there is none).
+
 The hand position is the
 rest point plus a sum of minimum-jerk units (superposed; sub-movements may overlap),
 evaluated analytically at the scenario time:

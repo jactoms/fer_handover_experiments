@@ -17,6 +17,7 @@ build of their own.
 | `sweep_table.py` | for parameter sweeps: at the hand's last stop, arrival, overshoot, settling, release, false stops, peak speed and acceleration |
 | `export.py` | every run as tables: `runs.csv` (one row per run, all measures) and `series.csv` (each run at 20 Hz: hand, gripper, estimate, target, distance, speeds, events), e.g. for a results page |
 | `motion_params.py` | writes fer_moveit's motion server parameters with some values changed, for a sweep |
+| `scenario_plots.py` | path plots (top and side view, speed, turn) and key numbers of every hand scenario for the catalogue `fer_hand_sim/scenarios/README.md`; no ROS needed (`PYTHONPATH=ros2_ws/src/fer_hand_sim`) |
 | `lists/all.txt` | 18 scenarios covering every class (reach, presentation, stops, jumps, crossings, withdraw, wide workspace) |
 | `lists/gain.txt`, `lists/crossings.txt`, `lists/lost.txt` | smaller lists: a gain sweep; the fast sideways movements; the lost-hand cases (mid-reach, presenting, drifting) |
 

@@ -1,0 +1,3419 @@
+{
+ "C1_cross_lr": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.5,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 2.7,
+      "event": "present"
+     },
+     {
+      "t": 4.7,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.5,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.5,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 2.7,
+      "event": "present"
+     },
+     {
+      "t": 4.7,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.5,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, crossing in front of the robot",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    -0.25,
+    0.31
+   ],
+   [
+    0.45,
+    0.25,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.5,
+   5.5
+  ],
+  "path_m": [
+   1.38,
+   1.49
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.94,
+   0.94
+  ],
+  "peak_speed_withdraw_mps": [
+   0.99,
+   1.23
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C2_cross_rl": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, crossing in front of the robot",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.25,
+    0.31
+   ],
+   [
+    0.45,
+    -0.25,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   6.1,
+   6.1
+  ],
+  "path_m": [
+   1.37,
+   1.49
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.94,
+   0.94
+  ],
+  "peak_speed_withdraw_mps": [
+   0.97,
+   1.25
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C3_pass_through": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 3.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.8,
+      "event": "reach"
+     },
+     {
+      "t": 3.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 3.8,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 3.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.8,
+      "event": "reach"
+     },
+     {
+      "t": 3.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 3.8,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, pass-through out of the box",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    -0.25,
+    0.31
+   ],
+   [
+    0.45,
+    0.48,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   3.8,
+   3.8
+  ],
+  "path_m": [
+   1.74,
+   1.88
+  ],
+  "peak_speed_before_withdraw_mps": [
+   1.14,
+   1.14
+  ],
+  "peak_speed_withdraw_mps": [
+   1.28,
+   1.62
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C4_reversal": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.8,
+      "event": "reach"
+     },
+     {
+      "t": 2.4,
+      "event": "reach"
+     },
+     {
+      "t": 3.0,
+      "event": "present"
+     },
+     {
+      "t": 5.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.8,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.8,
+      "event": "reach"
+     },
+     {
+      "t": 2.4,
+      "event": "reach"
+     },
+     {
+      "t": 3.0,
+      "event": "present"
+     },
+     {
+      "t": 5.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.8,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule and prediction, reversal",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    -0.25,
+    0.31
+   ],
+   [
+    0.45,
+    0.12,
+    0.31
+   ],
+   [
+    0.45,
+    -0.2,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.8,
+   5.8
+  ],
+  "path_m": [
+   1.54,
+   1.65
+  ],
+  "peak_speed_before_withdraw_mps": [
+   1.16,
+   1.16
+  ],
+  "peak_speed_withdraw_mps": [
+   0.92,
+   1.17
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C5_curved_cross": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.6,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 1.95,
+      "event": "target_change"
+     },
+     {
+      "t": 2.8,
+      "event": "present"
+     },
+     {
+      "t": 4.8,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.6,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.6,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 1.95,
+      "event": "target_change"
+     },
+     {
+      "t": 2.8,
+      "event": "present"
+     },
+     {
+      "t": 4.8,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.6,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule and prediction, curved crossing",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.47,
+    -0.24,
+    0.31
+   ],
+   [
+    0.35,
+    0.24,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.6,
+   5.6
+  ],
+  "path_m": [
+   1.44,
+   1.54
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.88,
+   0.88
+  ],
+  "peak_speed_withdraw_mps": [
+   1.18,
+   1.4
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C6_cross_far": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, crossing in front of the robot",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.58,
+    -0.25,
+    0.31
+   ],
+   [
+    0.58,
+    0.25,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   6.1,
+   6.1
+  ],
+  "path_m": [
+   1.19,
+   1.31
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.94,
+   0.94
+  ],
+  "peak_speed_withdraw_mps": [
+   0.75,
+   1.03
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C7_cross_near": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 3.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, crossing in front of the robot",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.34,
+    -0.22,
+    0.31
+   ],
+   [
+    0.34,
+    0.22,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   6.1,
+   6.1
+  ],
+  "path_m": [
+   1.48,
+   1.57
+  ],
+  "peak_speed_before_withdraw_mps": [
+   1.0,
+   1.0
+  ],
+  "peak_speed_withdraw_mps": [
+   1.19,
+   1.4
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C8_cross_fast": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.7,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 2.9,
+      "event": "present"
+     },
+     {
+      "t": 4.9,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.7,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.7,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 2.3,
+      "event": "reach"
+     },
+     {
+      "t": 2.9,
+      "event": "present"
+     },
+     {
+      "t": 4.9,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.7,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule, crossing in front of the robot",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    -0.25,
+    0.31
+   ],
+   [
+    0.45,
+    0.25,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.7,
+   5.7
+  ],
+  "path_m": [
+   1.38,
+   1.49
+  ],
+  "peak_speed_before_withdraw_mps": [
+   1.56,
+   1.56
+  ],
+  "peak_speed_withdraw_mps": [
+   0.99,
+   1.23
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "C9_side_then_curve": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 1.4,
+      "event": "reach"
+     },
+     {
+      "t": 1.6,
+      "event": "target_change"
+     },
+     {
+      "t": 2.5,
+      "event": "present"
+     },
+     {
+      "t": 4.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.3,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 1.4,
+      "event": "reach"
+     },
+     {
+      "t": 1.6,
+      "event": "target_change"
+     },
+     {
+      "t": 2.5,
+      "event": "present"
+     },
+     {
+      "t": 4.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.3,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "retreat rule and fluency, side then curved switch",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.47,
+    -0.25,
+    0.31
+   ],
+   [
+    0.37,
+    0.22,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.3,
+   5.3
+  ],
+  "path_m": [
+   1.41,
+   1.5
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.92,
+   0.92
+  ],
+  "peak_speed_withdraw_mps": [
+   1.13,
+   1.34
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "E1_stop_early": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.0,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.0,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation, a reach that ends early",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.55,
+    0.0,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.0,
+   5.0
+  ],
+  "path_m": [
+   0.58,
+   0.63
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.62,
+   0.62
+  ],
+  "peak_speed_withdraw_mps": [
+   0.66,
+   0.79
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "H1_high": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "wide workspace",
+  "region": "wide",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.42,
+    0.0,
+    0.46
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.2,
+   5.2
+  ],
+  "path_m": [
+   0.96,
+   1.02
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.84,
+   0.84
+  ],
+  "peak_speed_withdraw_mps": [
+   1.1,
+   1.24
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "H2_wide": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "wide workspace",
+  "region": "wide",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.48,
+    0.33,
+    0.3
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.2,
+   5.2
+  ],
+  "path_m": [
+   0.91,
+   1.04
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.82,
+   0.82
+  ],
+  "peak_speed_withdraw_mps": [
+   1.01,
+   1.3
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "H3_far_low": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 4.4,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.2,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "wide workspace",
+  "region": "wide",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.64,
+    -0.2,
+    0.16
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.2,
+   5.2
+  ],
+  "path_m": [
+   0.46,
+   0.6
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.44,
+   0.44
+  ],
+  "peak_speed_withdraw_mps": [
+   0.49,
+   0.8
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "H4_high_cross": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 6.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 2.4,
+      "event": "reach"
+     },
+     {
+      "t": 3.5,
+      "event": "present"
+     },
+     {
+      "t": 5.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.3,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 6.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.4,
+      "event": "present"
+     },
+     {
+      "t": 2.4,
+      "event": "reach"
+     },
+     {
+      "t": 3.5,
+      "event": "present"
+     },
+     {
+      "t": 5.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.3,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "wide workspace and retreat rule",
+  "region": "wide",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.42,
+    -0.28,
+    0.44
+   ],
+   [
+    0.42,
+    0.28,
+    0.44
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   6.3,
+   6.3
+  ],
+  "path_m": [
+   1.63,
+   1.73
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.95,
+   0.95
+  ],
+  "peak_speed_withdraw_mps": [
+   1.22,
+   1.44
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "L1_shift": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 8.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "reach"
+     },
+     {
+      "t": 5.0,
+      "event": "present"
+     },
+     {
+      "t": 8.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 8.8,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 8.8,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "reach"
+     },
+     {
+      "t": 5.0,
+      "event": "present"
+     },
+     {
+      "t": 8.0,
+      "event": "withdraw"
+     },
+     {
+      "t": 8.8,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "linear overshoot after a smooth move while presenting",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    -0.1,
+    0.31
+   ],
+   [
+    0.45,
+    0.1,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   8.8,
+   8.8
+  ],
+  "path_m": [
+   0.98,
+   1.05
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.75,
+   0.75
+  ],
+  "peak_speed_withdraw_mps": [
+   0.9,
+   1.06
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "N1_reach_present": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 10.22,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.39,
+      "event": "reach"
+     },
+     {
+      "t": 1.435,
+      "event": "present"
+     },
+     {
+      "t": 9.435,
+      "event": "withdraw"
+     },
+     {
+      "t": 10.217,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 9.9,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.218,
+      "event": "reach"
+     },
+     {
+      "t": 1.051,
+      "event": "present"
+     },
+     {
+      "t": 9.051,
+      "event": "withdraw"
+     },
+     {
+      "t": 9.905,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "baseline handover; task duration, Hoffman idle times, reaction time",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   9.82,
+   10.62
+  ],
+  "path_m": [
+   0.67,
+   0.95
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.56,
+   1.1
+  ],
+  "peak_speed_withdraw_mps": [
+   0.63,
+   1.29
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "N2_present_drift": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 12.14,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.39,
+      "event": "reach"
+     },
+     {
+      "t": 1.435,
+      "event": "present"
+     },
+     {
+      "t": 11.435,
+      "event": "withdraw"
+     },
+     {
+      "t": 12.145,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 11.66,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.218,
+      "event": "reach"
+     },
+     {
+      "t": 1.051,
+      "event": "present"
+     },
+     {
+      "t": 11.051,
+      "event": "withdraw"
+     },
+     {
+      "t": 11.659,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "displaced and drifting hand; tracking error during the transfer",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   11.66,
+   12.62
+  ],
+  "path_m": [
+   0.87,
+   1.22
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.56,
+   1.1
+  ],
+  "peak_speed_withdraw_mps": [
+   0.77,
+   1.45
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "N3_speed_levels": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 8.59,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.39,
+      "event": "reach"
+     },
+     {
+      "t": 1.79,
+      "event": "present"
+     },
+     {
+      "t": 7.79,
+      "event": "withdraw"
+     },
+     {
+      "t": 8.59,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 7.52,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.218,
+      "event": "reach"
+     },
+     {
+      "t": 0.718,
+      "event": "present"
+     },
+     {
+      "t": 6.718,
+      "event": "withdraw"
+     },
+     {
+      "t": 7.518,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "where the variants separate; slow / medium / fast reach (testing to the maximum)",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   7.5,
+   8.59
+  ],
+  "path_m": [
+   0.67,
+   0.95
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.54,
+   1.75
+  ],
+  "peak_speed_withdraw_mps": [
+   0.72,
+   1.14
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "N4_present_turn": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 10.2,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.39,
+      "event": "reach"
+     },
+     {
+      "t": 1.435,
+      "event": "present"
+     },
+     {
+      "t": 4.435,
+      "event": "turn"
+     },
+     {
+      "t": 5.272,
+      "event": "present"
+     },
+     {
+      "t": 9.272,
+      "event": "withdraw"
+     },
+     {
+      "t": 10.205,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 9.7,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.218,
+      "event": "reach"
+     },
+     {
+      "t": 1.051,
+      "event": "present"
+     },
+     {
+      "t": 4.051,
+      "event": "turn"
+     },
+     {
+      "t": 4.983,
+      "event": "present"
+     },
+     {
+      "t": 8.983,
+      "event": "withdraw"
+     },
+     {
+      "t": 9.702,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "orientation following; TCP turn error and wrist motion, HOLD vs FULL (vs CONE later)",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   9.45,
+   10.53
+  ],
+  "path_m": [
+   0.86,
+   1.16
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.57,
+   1.1
+  ],
+  "peak_speed_withdraw_mps": [
+   0.68,
+   1.56
+  ],
+  "peak_turn_deg": [
+   20.1,
+   55.5
+  ],
+  "peak_turn_speed_radps": [
+   0.94,
+   2.5
+  ],
+  "max_draw_attempts": 2
+ },
+ "P1_target_change": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 10.21,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.231,
+      "event": "reach"
+     },
+     {
+      "t": 0.477,
+      "event": "target_change"
+     },
+     {
+      "t": 1.294,
+      "event": "present"
+     },
+     {
+      "t": 9.294,
+      "event": "withdraw"
+     },
+     {
+      "t": 10.206,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 10.08,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.218,
+      "event": "reach"
+     },
+     {
+      "t": 0.419,
+      "event": "target_change"
+     },
+     {
+      "t": 1.092,
+      "event": "present"
+     },
+     {
+      "t": 9.092,
+      "event": "withdraw"
+     },
+     {
+      "t": 10.079,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "P",
+  "purpose": "worst case for the meeting point of the adaptive variant; switch time, tracking error",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   9.89,
+   10.54
+  ],
+  "path_m": [
+   0.65,
+   1.09
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.58,
+   1.14
+  ],
+  "peak_speed_withdraw_mps": [
+   0.7,
+   1.41
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 1
+ },
+ "R1_early_peak": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.5,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.7,
+      "event": "present"
+     },
+     {
+      "t": 4.7,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.5,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.5,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.7,
+      "event": "present"
+     },
+     {
+      "t": 4.7,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.5,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, skewed speed profile",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.05,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.5,
+   5.5
+  ],
+  "path_m": [
+   0.76,
+   0.82
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.56,
+   0.56
+  ],
+  "peak_speed_withdraw_mps": [
+   0.88,
+   1.02
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R2_long_reach": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.5,
+      "event": "present"
+     },
+     {
+      "t": 4.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.3,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.5,
+      "event": "present"
+     },
+     {
+      "t": 4.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.3,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, long reach / far prediction",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.42,
+    0.02,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.92,
+   -0.1,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.3,
+   5.3
+  ],
+  "path_m": [
+   0.94,
+   0.99
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.85,
+   0.85
+  ],
+  "peak_speed_withdraw_mps": [
+   0.94,
+   1.07
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R3_corrected_reach": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, corrective sub-movement",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.0,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.1,
+   5.1
+  ],
+  "path_m": [
+   0.76,
+   0.94
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.62,
+   0.83
+  ],
+  "peak_speed_withdraw_mps": [
+   0.85,
+   1.01
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R5_slow_reach": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 2.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 6.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 2.3,
+      "event": "present"
+     },
+     {
+      "t": 5.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 6.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, slow reach",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.47,
+    0.03,
+    0.3
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   6.1,
+   6.1
+  ],
+  "path_m": [
+   0.71,
+   0.77
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.35,
+   0.35
+  ],
+  "peak_speed_withdraw_mps": [
+   0.82,
+   0.96
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R6_hesitation": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.7,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 0.9,
+      "event": "present"
+     },
+     {
+      "t": 1.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.9,
+      "event": "present"
+     },
+     {
+      "t": 4.9,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.7,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.7,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 0.9,
+      "event": "present"
+     },
+     {
+      "t": 1.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.9,
+      "event": "present"
+     },
+     {
+      "t": 4.9,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.7,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, stop and go",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.58,
+    0.0,
+    0.25
+   ],
+   [
+    0.45,
+    0.0,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.7,
+   5.7
+  ],
+  "path_m": [
+   0.75,
+   0.81
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.76,
+   0.76
+  ],
+  "peak_speed_withdraw_mps": [
+   0.86,
+   1.0
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R7_lateral_reach": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 5.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.1,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 5.1,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 4.3,
+      "event": "withdraw"
+     },
+     {
+      "t": 5.1,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, lateral reach",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.1,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.45,
+   -0.4,
+   0.25
+  ],
+  "seeds": 20,
+  "duration_s": [
+   5.1,
+   5.1
+  ],
+  "path_m": [
+   0.89,
+   0.96
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.95,
+   0.95
+  ],
+  "peak_speed_withdraw_mps": [
+   0.9,
+   1.06
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "R8_fast_reach": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 4.6,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 0.8,
+      "event": "present"
+     },
+     {
+      "t": 3.8,
+      "event": "withdraw"
+     },
+     {
+      "t": 4.6,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 4.6,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 0.8,
+      "event": "present"
+     },
+     {
+      "t": 3.8,
+      "event": "withdraw"
+     },
+     {
+      "t": 4.6,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation v2, fast reach (stress)",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.0,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   4.6,
+   4.6
+  ],
+  "path_m": [
+   0.75,
+   0.81
+  ],
+  "peak_speed_before_withdraw_mps": [
+   1.44,
+   1.44
+  ],
+  "peak_speed_withdraw_mps": [
+   0.86,
+   1.0
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "S1_jump": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 9.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "jump"
+     },
+     {
+      "t": 4.2,
+      "event": "present"
+     },
+     {
+      "t": 8.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 9.0,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 9.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "jump"
+     },
+     {
+      "t": 4.2,
+      "event": "present"
+     },
+     {
+      "t": 8.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 9.0,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "S",
+  "purpose": "reaction time to a target step, limits (jump test)",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   9.0,
+   9.0
+  ],
+  "path_m": [
+   0.83,
+   1.16
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.74,
+   1.06
+  ],
+  "peak_speed_withdraw_mps": [
+   0.81,
+   1.29
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "S2_turn_jump": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 11.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "jump"
+     },
+     {
+      "t": 4.2,
+      "event": "present"
+     },
+     {
+      "t": 7.2,
+      "event": "jump"
+     },
+     {
+      "t": 7.2,
+      "event": "present"
+     },
+     {
+      "t": 10.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 11.0,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 11.0,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 4.2,
+      "event": "jump"
+     },
+     {
+      "t": 4.2,
+      "event": "present"
+     },
+     {
+      "t": 7.2,
+      "event": "jump"
+     },
+     {
+      "t": 7.2,
+      "event": "present"
+     },
+     {
+      "t": 10.2,
+      "event": "withdraw"
+     },
+     {
+      "t": 11.0,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "S",
+  "purpose": "reaction to a step of the target orientation (Follow FULL), turn limits",
+  "region": "default",
+  "uses_transfer_region": true,
+  "start_in_rest_region": true,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [],
+  "fixed_start": null,
+  "seeds": 20,
+  "duration_s": [
+   11.0,
+   11.0
+  ],
+  "path_m": [
+   0.73,
+   0.99
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.74,
+   1.06
+  ],
+  "peak_speed_withdraw_mps": [
+   0.83,
+   1.15
+  ],
+  "peak_turn_deg": [
+   41.9,
+   41.9
+  ],
+  "peak_turn_speed_radps": [
+   1.71,
+   1.71
+  ],
+  "max_draw_attempts": 0
+ },
+ "W1_abort": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 2.15,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 1.35,
+      "event": "withdraw"
+     },
+     {
+      "t": 2.15,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 2.15,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.2,
+      "event": "present"
+     },
+     {
+      "t": 1.35,
+      "event": "withdraw"
+     },
+     {
+      "t": 2.15,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation, withdraw during the approach",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.5,
+    0.0,
+    0.3
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   2.15,
+   2.15
+  ],
+  "path_m": [
+   0.65,
+   0.71
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.7,
+   0.7
+  ],
+  "peak_speed_withdraw_mps": [
+   0.75,
+   0.88
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ },
+ "W2_pull_back": {
+  "plotted": [
+   {
+    "seed": 1,
+    "end_time": 7.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 2.3,
+      "event": "present"
+     },
+     {
+      "t": 2.7,
+      "event": "reach"
+     },
+     {
+      "t": 3.5,
+      "event": "present"
+     },
+     {
+      "t": 6.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 7.3,
+      "event": "end"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "end_time": 7.3,
+    "events": [
+     {
+      "t": 0.0,
+      "event": "start"
+     },
+     {
+      "t": 0.3,
+      "event": "reach"
+     },
+     {
+      "t": 1.3,
+      "event": "present"
+     },
+     {
+      "t": 1.7,
+      "event": "reach"
+     },
+     {
+      "t": 2.3,
+      "event": "present"
+     },
+     {
+      "t": 2.7,
+      "event": "reach"
+     },
+     {
+      "t": 3.5,
+      "event": "present"
+     },
+     {
+      "t": 6.5,
+      "event": "withdraw"
+     },
+     {
+      "t": 7.3,
+      "event": "end"
+     }
+    ]
+   }
+  ],
+  "class": "N",
+  "purpose": "anticipation, retreat and return",
+  "region": "default",
+  "uses_transfer_region": false,
+  "start_in_rest_region": false,
+  "withdraw_to_rest_region": true,
+  "fixed_reach_targets": [
+   [
+    0.45,
+    0.0,
+    0.31
+   ],
+   [
+    0.58,
+    0.0,
+    0.31
+   ],
+   [
+    0.45,
+    0.0,
+    0.31
+   ]
+  ],
+  "fixed_start": [
+   0.8,
+   0.0,
+   0.15
+  ],
+  "seeds": 20,
+  "duration_s": [
+   7.3,
+   7.3
+  ],
+  "path_m": [
+   1.01,
+   1.07
+  ],
+  "peak_speed_before_withdraw_mps": [
+   0.72,
+   0.72
+  ],
+  "peak_speed_withdraw_mps": [
+   0.86,
+   1.0
+  ],
+  "peak_turn_deg": [
+   0.0,
+   0.0
+  ],
+  "peak_turn_speed_radps": [
+   0.0,
+   0.0
+  ],
+  "max_draw_attempts": 0
+ }
+}
