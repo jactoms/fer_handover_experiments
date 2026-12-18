@@ -13,12 +13,13 @@ the hand is restarted. Nothing moves until a run is asked for in the menu:
     seed <n>   another seed
     speed <x>  Follow's speed scaling, (0, 1]
     mode <m>   Follow's orientation mode: hold or full (full only up to speed 0.3)
+    offset <m>  the gripper's height above the hand, metres
     release <x>  on: send the release signal once the arm has settled at the hand; off: never
     debug <x>  on: print distance, speeds and data ages during Follow, and a summary; off: not
     h / l / q  home only / list the scenarios / quit
 
-Set at the start only, because the robot's handover nodes read them once: the gripper's height
-above the hand (--offset) and the anticipation variant (--variant v1 or v2).
+The anticipation variant (--variant v1 or v2) is set at the start only: handover_target reads it
+once.
 
 Ctrl+C during a motion cancels that motion (the arm brakes) and returns to the menu. That works
 because the robot runs in its own process group: a Ctrl+C here does not reach it. It is not a
@@ -47,10 +48,12 @@ from fer_interfaces.action import Follow, MoveToJoints
 from fer_interfaces.msg import Outcome
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
+from rcl_interfaces.srv import SetParametersAtomically
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from rclpy.signals import SignalHandlerOptions
 from rclpy.time import Time
@@ -251,6 +254,9 @@ class Client(Node):
         self.start_hand = self.create_publisher(Empty, '/hand_sim/start', 10)
         self.follow = ActionClient(self, Follow, '/motion/follow')
         self.home = ActionClient(self, MoveToJoints, '/motion/move_to_joints')
+        self.parameters = {node: self.create_client(
+            SetParametersAtomically, f'/{node}/set_parameters_atomically')
+            for node in ('handover_target', 'handover_settled')}
 
     def _on_hand(self, msg):
         p = msg.pose.pose.position
@@ -285,6 +291,22 @@ class Client(Node):
         stamp, settled = msg.data[:2]  # [t, settled (0/1), distance, motion, streak]
         if settled > 0.5 and self.settled is None:
             self.settled = stamp
+
+    def set_offset(self, offset, turns):
+        """Tell target and success detector Follow's offset; return '' or what went wrong."""
+        request = SetParametersAtomically.Request(parameters=[
+            Parameter('offset', value=[0.0, 0.0, offset]).to_parameter_msg(),
+            Parameter('offset_turns', value=turns).to_parameter_msg()])
+        for node, client in self.parameters.items():
+            if not client.wait_for_service(5.0):
+                return f'{node} does not answer'
+            answer = client.call_async(request)
+            if not until(answer.done, 5.0):
+                return f'{node} does not answer'
+            result = answer.result().result
+            if not result.successful:
+                return f'{node}: {result.reason}'
+        return ''
 
     def send_release(self):
         """Send the release signal as handover_settled does with release_source auto."""
@@ -332,6 +354,8 @@ class Session:
         self.robot = None
         self.hand = None
         self.hand_fresh = False  # the hand waits at its rest point for its first start
+        # (offset, mode) the robot's handover nodes run with; they get them from the launch
+        self.applied = (args.offset, args.orientation_mode)
         if args.debug:
             client.watch_arm()
 
@@ -507,6 +531,16 @@ class Session:
     def handover(self):
         """Home, then Follow with the hand from its rest point."""
         c = self.client
+        wanted = (self.args.offset, self.args.orientation_mode)
+        if self.applied != wanted:
+            # Before anything moves: they must place the goal point where Follow does.
+            self.applied = None
+            problem = c.set_offset(wanted[0], wanted[1] == 'full')
+            if problem:
+                say(f'no handover, offset and mode not taken: {problem}\n'
+                    '(a fer_handover built before this option needs a rebuild)')
+                return
+            self.applied = wanted
         overruns = self.robot.overruns
         if not self.go_home():
             say('no handover without home')
@@ -604,8 +638,7 @@ class Session:
             check_follow(rest, self.args.follow_speed)
             self.args.orientation_mode = rest
         elif word == 'offset':
-            say(f'offset {self.args.offset * 100:g} cm. To change it: q, then start again with '
-                '--offset <m>')
+            self.args.offset = height(rest)
         elif word == 'variant':
             say(f'anticipation {self.args.variant}. To change it: q, then start again with '
                 '--variant v1 or --variant v2')
@@ -620,13 +653,13 @@ class Session:
             if self.args.debug:
                 self.client.watch_arm()
         elif word:
-            say('r run, s <name> scenario, seed <n>, speed <x>, mode hold|full, release on|off, '
-                'debug on|off, h home, l list, q quit')
+            say('r run, s <name> scenario, seed <n>, speed <x>, mode hold|full, offset <m>, '
+                'release on|off, debug on|off, h home, l list, q quit')
         return True
 
     def menu(self):
         say('\nready. r run (THE ARM MOVES), h home (THE ARM MOVES), s <name> scenario, seed <n>, '
-            'speed <x>, mode hold|full, release on|off, debug on|off, l list, q quit\n'
+            'speed <x>, mode hold|full, offset <m>, release on|off, debug on|off, l list, q quit\n'
             'Ctrl+C during a motion cancels it.')
         while True:
             if not self.robot.running():
@@ -635,7 +668,8 @@ class Session:
             debug = ', debug' if self.args.debug else ''
             try:
                 line = input(f'\n[{self.scenario} seed {self.seed}, {self.args.variant}, speed '
-                             f'{self.args.follow_speed}, {self.args.orientation_mode}, release '
+                             f'{self.args.follow_speed}, {self.args.orientation_mode}, offset '
+                             f'{self.args.offset}, release '
                              f'{self._release()}{debug}] > ')
             except (KeyboardInterrupt, EOFError):
                 say('')

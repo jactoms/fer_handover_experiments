@@ -45,6 +45,7 @@ then shows a menu. Nothing moves before `r` or `h`.
 | `seed <n>` | another seed of the scenario |
 | `speed <x>` | Follow's speed scaling, (0, 1] |
 | `mode hold`, `mode full` | Follow's orientation mode; `full` is refused above speed 0.3 (it overshoots fast turns) |
+| `offset <m>` | the gripper's height above the hand, 0.05 to 0.15 m |
 | `release on`, `release off` | send the release signal (once per run) when the arm has settled at the hand, or never |
 | `debug on`, `debug off` | during Follow print, four times a second, the distance to the goal, hand and arm speed and the age of their data; then their top speeds, oldest data and the largest distance while following |
 | `h`, `l`, `q` | home only, list the scenarios, quit (stops robot and hand) |
@@ -54,13 +55,14 @@ function: nobody within reach, emergency stop in hand. A failed home ends the ru
 
 Options: `--scenario` (`R5_slow_reach`), `--seed` (1), `--home-speed` (0.1), `--follow-speed` or
 `--speed-scaling` (0.2), `--orientation-mode` (`hold`, `full`), `--offset` (0.10; the gripper's
-height above the hand, 0.05 to 0.15 m; only at the start, because `handover_target` and
-`handover_settled` read it once and must use the same value as Follow), `--variant` (`v1`, `v2`: the
-anticipation, also only at the start; `v2` puts `fer_handover`'s `anticipation_v2.yaml` on top of its
+height above the hand, 0.05 to 0.15 m), `--variant` (`v1`, `v2`: the anticipation, only at the start; `v2` puts `fer_handover`'s `anticipation_v2.yaml` on top of its
 parameters, written to `handover_real_<time>_v2.yaml` next to the log; the robot launch still
 reports `anticipation v1`, `handover_target` logs the values it runs with), `--no-rviz` (RViz shows
 robot and hand, but takes 1-2 CPU cores), `--auto-release` (start with `release on`), `--debug` (start with
 `debug on`). The release signal is only a message: the gripper stays as it is and Follow goes on.
+After a change of `mode` or `offset` the next `r` first sets `offset` and `offset_turns` of
+`handover_target` and `handover_settled`, which must place the goal point where Follow does; if they
+do not take them, nothing moves.
 `handover_settled` reads its `release_source` only at its start, so it runs with `manual` and the
 script sends the signal from `/handover_settled/state`. The output of all programs goes to
 `handover_real_<time>.log` in the ROS log folder (the script's own lines, `debug` included, only to

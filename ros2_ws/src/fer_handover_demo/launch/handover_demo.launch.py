@@ -134,6 +134,7 @@ def launch_setup(context, robot_args, hand_args):
     if variant == 'v2':
         params.append(_share('fer_handover', 'config', 'anticipation_v2.yaml'))
     offset = [0.0, 0.0, float(get('offset_z'))]
+    turns = get('orientation_mode') == 'full'  # Follow HOLD does not turn the offset
     faults = get('faults').lower() == 'true'
     log = ['--ros-args', '--log-level', get('log_level') or 'info']
     if faults:
@@ -163,13 +164,14 @@ def launch_setup(context, robot_args, hand_args):
     nodes += [
         Node(package='fer_handover', executable='handover_target', name='handover_target',
              output='both', arguments=log,
-             parameters=params + [{'offset': offset,
+             parameters=params + [{'offset': offset, 'offset_turns': turns,
                                    'retreat_reference': get('retreat_reference'),
                                    'measurement_topic': measurements
                                    if get('hand_lost_check') == 'true' else ''}, clock]),
         Node(package='fer_handover', executable='handover_settled', name='handover_settled',
              output='both', arguments=log,
-             parameters=params + [{'offset': offset, 'release_source': get('release_source')},
+             parameters=params + [{'offset': offset, 'offset_turns': turns,
+                                   'release_source': get('release_source')},
                                   clock]),
         Node(package='fer_handover_demo', executable='handover_demo.py', name='handover_demo',
              output='both',
