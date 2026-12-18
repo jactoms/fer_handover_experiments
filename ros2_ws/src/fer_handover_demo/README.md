@@ -9,6 +9,7 @@ Launch files and the driver for the handover experiments, on top of the fer_ros2
 | `launch/sim_light.launch.py` | the platform bringup without grasp planner, gripper server and perception (NON-DEFAULT) |
 | `launch/stage_c.launch.py` | robot stage C: `fer_handover`'s `handover_robot.launch.py` at stage F with the simulated hand as the tracker |
 | `scripts/handover_demo.py` | the demo driver (home, Follow, start the hand, end on the release) |
+| `scripts/handover_real.py` | robot stage C from one terminal: starts the robot and the simulated hand, a menu runs handovers and switches scenarios |
 | `config/profiles/*.yaml` | motion server parameter files of the demos and campaigns (`motion_server_params_file:=…`) |
 | `config/hand_ekf_acc.yaml` | an untuned setting of the hand estimator (robot_localization) with its acceleration states driven, for the tuning study (`estimator_params_file:=`); diverges at sharp stops as it is |
 
@@ -26,6 +27,48 @@ Every argument of `handover_robot.launch.py` is declared and forwarded (`stage` 
 `tracker_topic` are fixed to `F` and `/hand_sim/pose`), plus `scenario` and `seed` of the hand.
 The robot launch prints the operator's goals; this launch the one that starts the hand
 (`ros2 topic pub --once /hand_sim/start std_msgs/msg/Empty`, after Follow runs).
+
+## Robot stage C from one terminal (`handover_real.py`)
+
+```bash
+ros2 run fer_handover_demo handover_real.py --robot-ip <FCI address>
+ros2 run fer_handover_demo handover_real.py --hardware mock   # without the robot; no Follow there
+```
+
+Starts the robot (`handover_robot.launch.py`, stage `F` on `/hand_sim/pose`) and the simulated hand,
+then shows a menu. Nothing moves before `r` or `h`.
+
+| Menu | What |
+|---|---|
+| `r` | one handover: home, Follow, start the hand, end Follow 1 s after the scenario's end |
+| `s <name>` | switch the scenario, the start of the name is enough (`s N1`); restarts only the hand, the robot keeps running |
+| `seed <n>` | another seed of the scenario |
+| `speed <x>` | Follow's speed scaling, (0, 1] |
+| `mode hold`, `mode full` | Follow's orientation mode; `full` is refused above speed 0.3 (it overshoots fast turns) |
+| `release on`, `release off` | send the release signal (once per run) when the arm has settled at the hand, or never |
+| `debug on`, `debug off` | during Follow print, four times a second, the distance to the goal, hand and arm speed and the age of their data; then their top speeds, oldest data and the largest distance while following |
+| `h`, `l`, `q` | home only, list the scenarios, quit (stops robot and hand) |
+
+Ctrl+C during a motion cancels it: the arm brakes and the menu comes back. This is no safety
+function: nobody within reach, emergency stop in hand. A failed home ends the run before Follow.
+
+Options: `--scenario` (`R5_slow_reach`), `--seed` (1), `--home-speed` (0.1), `--follow-speed` or
+`--speed-scaling` (0.2), `--orientation-mode` (`hold`, `full`), `--offset` (0.10; the gripper's
+height above the hand, 0.05 to 0.15 m; only at the start, because `handover_target` and
+`handover_settled` read it once and must use the same value as Follow), `--variant` (`v1`, `v2`: the
+anticipation, also only at the start; `v2` puts `fer_handover`'s `anticipation_v2.yaml` on top of its
+parameters, written to `handover_real_<time>_v2.yaml` next to the log; the robot launch still
+reports `anticipation v1`, `handover_target` logs the values it runs with), `--no-rviz` (RViz shows
+robot and hand, but takes 1-2 CPU cores), `--auto-release` (start with `release on`), `--debug` (start with
+`debug on`). The release signal is only a message: the gripper stays as it is and Follow goes on.
+`handover_settled` reads its `release_source` only at its start, so it runs with `manual` and the
+script sends the signal from `/handover_settled/state`. The output of all programs goes to
+`handover_real_<time>.log` in the ROS log folder (the script's own lines, `debug` included, only to
+the terminal); robot errors are shown in the terminal too. The script does not start while another
+robot stack or simulated hand is running.
+
+Debug speeds are averages over 0.1 s of the positions on `/hand_sim/pose` and of `fer_hand_tcp` in
+`base` from TF, so a short peak reads slightly low.
 
 ## The demo (`handover_demo.launch.py`)
 
