@@ -20,7 +20,7 @@ estimator, handover_target and handover_settled, all on that topic. Nothing move
     q          quit
 
 The options are handover_real.py's, without the scenario's. The anticipation variant (--variant v1
-or v2, --look-ahead) is set at the start only.
+or v2, --look-ahead) and --meet-hand (on by default) are set at the start only.
 
 A run ends at the release signal (sent by this script with release on, or by you on
 /handover/release), when the tracker is lost, after MAX_FOLLOW seconds, or with Ctrl+C: Follow is
@@ -229,7 +229,7 @@ class TrackerSession(Session):
                    f'home_speed_scaling:={a.home_speed}',
                    f'orientation_mode:={a.orientation_mode}', f'offset_z:={a.offset}',
                    # read only at the start; manual leaves the signal to this script
-                   'release_source:=manual',
+                   'release_source:=manual', self._ahead_band(),
                    'person_direction:=' + ' '.join(str(v) for v in a.person_direction)]
         if a.variant == 'v2':
             # the launch always reports anticipation v1; handover_target logs what it runs

@@ -61,7 +61,9 @@ height above the hand, 0.05 to 0.15 m), `--variant` (`v1`, `v2`: the anticipatio
 parameters, written to `handover_real_<time>_v2.yaml` next to the log; the robot launch still
 reports `anticipation v1`, `handover_target` logs the values it runs with), `--look-ahead` (only with
 `v2`: `cv_horizon_max`, how far ahead of the hand to aim at most, up to 0.6 s; default 0.25 from
-`anticipation_v2.yaml`; longer runs further past a hand that slows down), `--no-rviz` (RViz shows
+`anticipation_v2.yaml`; longer runs further past a hand that slows down), `--no-meet-hand` (by default
+the arm goes to meet a hand that comes towards it, the robot launch's `follow_ahead_band` 0.03 m;
+without, it copies the hand's velocity then too and backs away first; only at the start), `--no-rviz` (RViz shows
 robot and hand, but takes 1-2 CPU cores), `--auto-release` (start with `release on`), `--debug` (start with
 `debug on`). The release signal is only a message: the gripper stays as it is and Follow goes on.
 After a change of `mode` or `offset` the next `r` first sets `offset` and `offset_turns` of

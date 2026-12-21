@@ -18,8 +18,8 @@ the hand is restarted. Nothing moves until a run is asked for in the menu:
     debug <x>  on: print distance, speeds and data ages during Follow, and a summary; off: not
     h / l / q  home only / list the scenarios / quit
 
-The anticipation variant (--variant v1 or v2) is set at the start only: handover_target reads it
-once.
+The anticipation variant (--variant v1 or v2) and --meet-hand (on by default: the arm goes to meet
+a hand that comes towards it) are set at the start only: the nodes read them once.
 
 Ctrl+C during a motion cancels that motion (the arm brakes) and returns to the menu. That works
 because the robot runs in its own process group: a Ctrl+C here does not reach it. It is not a
@@ -74,6 +74,7 @@ FULL_MAX_SPEED = 0.3  # FULL overshoots fast turns above it (handover_robot.laun
 # m, gripper above the hand. Scenarios present at z 0.28-0.34 m in the default region, Follow's
 # workspace ends at z 0.50 m.
 OFFSET_MIN, OFFSET_MAX = 0.05, 0.15
+MEET_BAND = 0.03  # m, --meet-hand: Follow's ahead band (handover_robot.launch.py)
 LOOK_AHEAD_MAX = 0.6  # s, v2 never looks further ahead (horizon_max in anticipation_v2.yaml)
 # Lines of the robot's output worth showing here; everything is in the log file.
 SHOW = re.compile(r'reflex|libfranka|error state|process has died|\[ERROR\] \[launch\]', re.I)
@@ -504,7 +505,7 @@ class Session:
                    f'orientation_mode:={a.orientation_mode}', f'offset_z:={a.offset}',
                    # handover_settled reads this only at its start; manual leaves the signal to
                    # this script, so the menu can switch it (_follow_hand)
-                   'release_source:=manual']
+                   'release_source:=manual', self._ahead_band()]
         if a.variant == 'v2':
             # the launch always reports anticipation v1; handover_target logs what it runs
             command += [f'handover_params_file:={self._v2_params()}']
@@ -651,9 +652,14 @@ class Session:
         self._motion(c.follow, goal, 'Follow', self._follow_hand)
         say(f'control loop overruns in this run: {self.robot.overruns - overruns}')
 
+    def _ahead_band(self):
+        """Return the robot launch's argument for --meet-hand."""
+        return f'follow_ahead_band:={MEET_BAND if self.args.meet_hand else 0.0}'
+
     def _variant(self):
         ahead = self.args.look_ahead
-        return self.args.variant + ('' if ahead is None else f' look-ahead {ahead:g} s')
+        return (self.args.variant + ('' if ahead is None else f' look-ahead {ahead:g} s')
+                + f", meet-hand {'on' if self.args.meet_hand else 'off'}")
 
     def _release(self):
         return 'on' if self.args.auto_release else 'off'
@@ -739,6 +745,9 @@ class Session:
         elif word == 'variant':
             say(f'anticipation {self.args.variant}. To change it: q, then start again with '
                 '--variant v1 or --variant v2')
+        elif word == 'meet-hand':
+            say(f"meet-hand {'on' if self.args.meet_hand else 'off'}. To change it: q, then start "
+                'again with --meet-hand or --no-meet-hand')
         elif word == 'release':
             if rest not in ('on', 'off'):
                 raise ValueError('release on or release off')
@@ -840,6 +849,10 @@ def add_follow_options(p):
                    help='only with --variant v2: how far ahead of the hand to aim at most, s '
                         "(default: fer_handover's anticipation_v2.yaml, 0.25). Longer runs "
                         'further past a hand that slows down')
+    p.add_argument('--meet-hand', action=argparse.BooleanOptionalAction, default=True,
+                   help='the arm goes to meet a hand that comes towards it (default); '
+                        "--no-meet-hand: it copies the hand's velocity then too, and backs away "
+                        'first')
     p.add_argument('--debug', action=argparse.BooleanOptionalAction, default=False,
                    help='during Follow print distance, hand and arm speed and data ages, then a '
                         'summary')
