@@ -8,8 +8,10 @@ Launch files and the driver for the handover experiments, on top of the fer_ros2
 | `launch/handover_demo_sim_dynamics.launch.py` | the same with the campaigns' MuJoCo dynamics (NON-DEFAULT) |
 | `launch/sim_light.launch.py` | the platform bringup without grasp planner, gripper server and perception (NON-DEFAULT) |
 | `launch/stage_c.launch.py` | robot stage C: `fer_handover`'s `handover_robot.launch.py` at stage F with the simulated hand as the tracker |
+| `launch/sim_tracker.launch.py` | the simulated hand as a hand tracker on `/hand/pose`, for `handover_tracker.py`; starts with each Follow goal |
 | `scripts/handover_demo.py` | the demo driver (home, Follow, start the hand, end on the release) |
 | `scripts/handover_real.py` | robot stage C from one terminal: starts the robot and the simulated hand, a menu runs handovers and switches scenarios |
+| `scripts/handover_tracker.py` | the same with the real hand tracker instead of the simulated hand |
 | `config/profiles/*.yaml` | motion server parameter files of the demos and campaigns (`motion_server_params_file:=…`) |
 | `config/hand_ekf_acc.yaml` | an untuned setting of the hand estimator (robot_localization) with its acceleration states driven, for the tuning study (`estimator_params_file:=`); diverges at sharp stops as it is |
 
@@ -75,6 +77,35 @@ Debug speeds are averages over 0.1 s of the positions on `/hand_sim/pose` and of
 `base` from TF, so a short peak reads slightly low. When the target stops because the hand pulls away,
 debug also shows how far the arm moves from there, and in the summary the direction and the goal it
 stopped at (Follow's goal while the hand is outside the workspace).
+
+## The real hand tracker from one terminal (`handover_tracker.py`)
+
+```bash
+ros2 run fer_handover_demo handover_tracker.py --robot-ip <FCI address>
+```
+
+The tracker bridge must already publish the hand on `--tracker-topic` (`/hand/pose`,
+`geometry_msgs/PoseWithCovarianceStamped` with its covariance filled). Menu and options are those
+of `handover_real.py` without the scenario's (`s`, `seed`, `l`, `--scenario`, `--seed`), and:
+
+- `t` shows what arrives from the tracker; nothing moves.
+- `--person-direction` (`1 0 0`): robot to person in `base`.
+- `--auto-release` is on by default, and the release signal ends the run. With `release off` a run
+  ends when you send the signal on `/handover/release`, after 60 s, when the hand is lost, or with
+  Ctrl+C.
+- Follow starts only once the hand has been held still for 0.5 s, with the gripper going straight
+  above it, also when it is tilted. In `mode full` the gripper then swings around the hand as it turns.
+
+Without a tracker, in a second terminal once the script shows `starting the robot`:
+
+```bash
+ros2 launch fer_handover_demo sim_tracker.launch.py scenario:=N4_present_turn seed:=1
+```
+
+The simulated hand is then published on `/hand/pose` with a tracker's noise and covariance, and
+starts by itself `start_delay` (1 s) after each Follow goal starts (`start:=now` at once,
+`start:=manual` on `/hand_sim/start`). `-s` lists all arguments (noise, dropouts, outliers and those
+of `hand_sim.launch.py`).
 
 ## The demo (`handover_demo.launch.py`)
 
