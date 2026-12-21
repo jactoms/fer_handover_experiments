@@ -74,6 +74,7 @@ FULL_MAX_SPEED = 0.3  # FULL overshoots fast turns above it (handover_robot.laun
 # m, gripper above the hand. Scenarios present at z 0.28-0.34 m in the default region, Follow's
 # workspace ends at z 0.50 m.
 OFFSET_MIN, OFFSET_MAX = 0.05, 0.15
+LOOK_AHEAD_MAX = 0.6  # s, v2 never looks further ahead (horizon_max in anticipation_v2.yaml)
 # Lines of the robot's output worth showing here; everything is in the log file.
 SHOW = re.compile(r'reflex|libfranka|error state|process has died|\[ERROR\] \[launch\]', re.I)
 TAIL = 1.0  # s, Follow goes on this long after the scenario's end
@@ -458,6 +459,8 @@ class Session:
             overlay = yaml.safe_load(f)
         for node, section in overlay.items():
             params[node]['ros__parameters'].update(section['ros__parameters'])
+        if self.args.look_ahead is not None:
+            params['handover_target']['ros__parameters']['cv_horizon_max'] = self.args.look_ahead
         path = os.path.splitext(self.log.name)[0] + '_v2.yaml'
         with open(path, 'w') as f:
             yaml.safe_dump(params, f, sort_keys=False)
@@ -614,11 +617,15 @@ class Session:
         goal.offset.z = self.args.offset
         say(f'Follow at {self.args.follow_speed:.0%} speed, orientation '
             f'{self.args.orientation_mode}, offset {self.args.offset * 100:g} cm, anticipation '
-            f'{self.args.variant}, release '
+            f'{self._variant()}, release '
             f'{self._release()}, {self.scenario} seed '
             f'{self.seed}')
         self._motion(c.follow, goal, 'Follow', self._follow_hand)
         say(f'control loop overruns in this run: {self.robot.overruns - overruns}')
+
+    def _variant(self):
+        ahead = self.args.look_ahead
+        return self.args.variant + ('' if ahead is None else f' look-ahead {ahead:g} s')
 
     def _release(self):
         return 'on' if self.args.auto_release else 'off'
@@ -721,7 +728,7 @@ class Session:
                 return
             debug = ', debug' if self.args.debug else ''
             try:
-                line = input(f'\n[{self.scenario} seed {self.seed}, {self.args.variant}, speed '
+                line = input(f'\n[{self.scenario} seed {self.seed}, {self._variant()}, speed '
                              f'{self.args.follow_speed}, {self.args.orientation_mode}, offset '
                              f'{self.args.offset}, release '
                              f'{self._release()}{debug}] > ')
@@ -760,6 +767,18 @@ def height(text):
     return value
 
 
+def look_ahead(text):
+    """Return text as v2's look-ahead (s); raise ArgumentTypeError if it is not one."""
+    try:
+        value = float(text)
+    except ValueError:
+        value = math.nan
+    if not 0.0 < value <= LOOK_AHEAD_MAX:
+        raise argparse.ArgumentTypeError(
+            f'look-ahead must be above 0 and at most {LOOK_AHEAD_MAX} (seconds), e.g. 0.25')
+    return value
+
+
 def check_follow(mode, speed):
     """Raise ValueError unless Follow may run in this orientation mode at this speed."""
     if mode not in MODES:
@@ -786,6 +805,10 @@ def parse():
     p.add_argument('--variant', choices=['v1', 'v2'], default='v1',
                    help='anticipation of the handover target: v1, or v2 (look-ahead from the time '
                         'to reach, gates, smoothing)')
+    p.add_argument('--look-ahead', type=look_ahead,
+                   help='only with --variant v2: how far ahead of the hand to aim at most, s '
+                        "(default: fer_handover's anticipation_v2.yaml, 0.25). Longer runs "
+                        'further past a hand that slows down')
     p.add_argument('--auto-release', action=argparse.BooleanOptionalAction, default=False,
                    help='send the release signal once the arm has settled at the hand; only a '
                         'message: the gripper stays as it is and Follow goes on')
@@ -798,6 +821,8 @@ def parse():
     args = p.parse_args()
     if args.hardware == 'real' and not args.robot_ip:
         p.error('--robot-ip is required for the real robot')
+    if args.look_ahead is not None and args.variant != 'v2':
+        p.error('--look-ahead needs --variant v2')
     try:
         check_follow(args.orientation_mode, args.follow_speed)
     except ValueError as error:

@@ -57,7 +57,9 @@ Options: `--scenario` (`R5_slow_reach`), `--seed` (1), `--home-speed` (0.1), `--
 `--speed-scaling` (0.2), `--orientation-mode` (`hold`, `full`), `--offset` (0.10; the gripper's
 height above the hand, 0.05 to 0.15 m), `--variant` (`v1`, `v2`: the anticipation, only at the start; `v2` puts `fer_handover`'s `anticipation_v2.yaml` on top of its
 parameters, written to `handover_real_<time>_v2.yaml` next to the log; the robot launch still
-reports `anticipation v1`, `handover_target` logs the values it runs with), `--no-rviz` (RViz shows
+reports `anticipation v1`, `handover_target` logs the values it runs with), `--look-ahead` (only with
+`v2`: `cv_horizon_max`, how far ahead of the hand to aim at most, up to 0.6 s; default 0.25 from
+`anticipation_v2.yaml`; longer runs further past a hand that slows down), `--no-rviz` (RViz shows
 robot and hand, but takes 1-2 CPU cores), `--auto-release` (start with `release on`), `--debug` (start with
 `debug on`). The release signal is only a message: the gripper stays as it is and Follow goes on.
 After a change of `mode` or `offset` the next `r` first sets `offset` and `offset_turns` of
