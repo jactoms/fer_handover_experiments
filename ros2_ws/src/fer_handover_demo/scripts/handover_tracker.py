@@ -47,7 +47,7 @@ from fer_interfaces.action import Follow, MoveToJoints
 from geometry_msgs.msg import PoseWithCovarianceStamped
 # The robot process, the cancel handling and the debug output are handover_real.py's.
 from handover_real import (add_follow_options, check_options, Client, Debug, hang_up, MODES,
-                           no_interrupt, Process, say, Session, spin, STATUS, TARGET, until)
+                           no_interrupt, Process, say, Session, spin, StatusLines, TARGET, until)
 from nav_msgs.msg import Odometry
 from rcl_interfaces.srv import SetParametersAtomically
 import rclpy
@@ -216,6 +216,10 @@ class TrackerSession(Session):
         if args.debug:
             client.watch_arm()
 
+    def already_running(self):
+        """Return what of a robot stack is already up; the hand may be (handover() counts it)."""
+        return [name for name in super().already_running() if not name.startswith('fer_hand_sim')]
+
     def start(self):
         """Start robot and handover nodes; return whether they came up."""
         a, c = self.args, self.client
@@ -259,9 +263,10 @@ class TrackerSession(Session):
     def handover(self):
         """Home, then one Follow goal on the handover target."""
         c, a = self.client, self.args
-        if c.count_publishers(a.tracker_topic) != 1:
-            say(f'no handover: {c.count_publishers(a.tracker_topic)} publishers on '
-                f'{a.tracker_topic}, exactly one (the tracker bridge) expected')
+        sources = sorted(i.node_name for i in c.get_publishers_info_by_topic(a.tracker_topic))
+        if len(sources) != 1:
+            say(f'no handover: {len(sources)} publishers on {a.tracker_topic} '
+                f"({', '.join(sources) or 'none'}), exactly one (the tracker) expected")
             return
         overruns = self.robot.overruns
         if not self.go_home():
@@ -313,13 +318,12 @@ class TrackerSession(Session):
             return
         c.hand_started = time.monotonic()
         say('the arm follows the hand (Ctrl+C ends it)')
-        shown, sent, closest = None, False, math.inf
+        sent, closest = False, math.inf
+        status = StatusLines()
         debug = Debug(c, *self.goal_offset) if self.args.debug else None
         while not result.done():
             t = time.monotonic() - c.hand_started
-            if c.feedback.status != shown:
-                shown = c.feedback.status
-                say(f'  {t:5.1f} s  {STATUS.get(shown, shown)}')
+            status.update(t, c.feedback.status)
             closest = min(closest, c.feedback.distance)
             if debug is not None:
                 debug.update()

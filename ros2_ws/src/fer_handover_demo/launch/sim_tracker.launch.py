@@ -3,8 +3,8 @@ The simulated hand as a hand tracker on tracker_topic (/hand/pose), for handover
 
 fer_hand_sim's hand_sim.launch.py (its arguments forwarded), and fer_hand_faults, which adds the
 tracker's noise and the covariance the hand estimator needs. The hand starts by itself with each
-Follow goal, so ONCE FOLLOW RUNS THE ARM FOLLOWS IT. The robot is not started here: start
-handover_tracker.py first (it refuses to start while a simulated hand is running).
+Follow goal, so ONCE FOLLOW RUNS THE ARM FOLLOWS IT. The robot is not started here: that is
+handover_tracker.py, in another terminal, before or after this.
 
     ros2 launch fer_handover_demo sim_tracker.launch.py scenario:=N4_present_turn seed:=1
 
@@ -86,7 +86,7 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument('start_delay', default_value='1.0',
                               description='start:=follow: s from the Follow goal to the hand.'),
         DeclareLaunchArgument('tracker_topic', default_value='/hand/pose',
-                              description="Where the tracked hand is published (as "
+                              description='Where the tracked hand is published (as '
                                           "handover_tracker.py's --tracker-topic)."),
         DeclareLaunchArgument('fault_seed', default_value='0', description='Seed of the noise.'),
     ]

@@ -78,6 +78,11 @@ LOOK_AHEAD_MAX = 0.6  # s, v2 never looks further ahead (horizon_max in anticipa
 # Lines of the robot's output worth showing here; everything is in the log file.
 SHOW = re.compile(r'reflex|libfranka|error state|process has died|\[ERROR\] \[launch\]', re.I)
 TAIL = 1.0  # s, Follow goes on this long after the scenario's end
+# Follow's statuses shown at once; TRACKING and BRAKING once they have lasted STATUS_HOLD: near the
+# goal they change many times a second, which means nothing.
+URGENT = {Follow.Feedback.STATUS_OUTSIDE_WORKSPACE, Follow.Feedback.STATUS_TARGET_STALE,
+          Follow.Feedback.STATUS_HALTED, Follow.Feedback.STATUS_TCP_STALE}
+STATUS_HOLD = 0.3  # s
 SPEED_SPAN = 0.1  # s, debug: speeds are averages over this long
 DEBUG_PERIOD = 0.25  # s, debug: one line this often during Follow
 RECOVERY = """The robot is in an error state. Clear the cause, then in another terminal:
@@ -160,6 +165,23 @@ def turned(v, q):
     a = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])]
     return (v[0] + w * a[0] + y * a[2] - z * a[1], v[1] + w * a[1] + z * a[0] - x * a[2],
             v[2] + w * a[2] + x * a[1] - y * a[0])
+
+
+class StatusLines:
+    """Print Follow's status when it changes, without the short changes near the goal."""
+
+    def __init__(self):
+        self._shown = None
+        self._status = None  # the newest, and since when
+        self._since = 0.0
+
+    def update(self, t, status):
+        """Take in the status at t (s, since the start); call it in every cycle."""
+        if status != self._status:
+            self._status, self._since = status, t
+        if status != self._shown and (status in URGENT or t - self._since >= STATUS_HOLD):
+            self._shown = status
+            say(f'  {self._since:5.1f} s  {STATUS.get(status, status)}')
 
 
 class Speed:
@@ -647,15 +669,14 @@ class Session:
             say('the hand did not start')
             return
         say('the hand moves')
-        shown, sent, released, closest = None, False, False, math.inf
+        sent, released, closest = False, False, math.inf
+        status = StatusLines()
         debug = None
         if self.args.debug:
             debug = Debug(c, (0.0, 0.0, self.args.offset), self.args.orientation_mode == 'full')
         end = time.monotonic() + 60.0
         while not result.done() and time.monotonic() < end:
-            if c.feedback.status != shown:
-                shown = c.feedback.status
-                say(f'  {time.monotonic() - c.hand_started:5.1f} s  {STATUS.get(shown, shown)}')
+            status.update(time.monotonic() - c.hand_started, c.feedback.status)
             closest = min(closest, c.feedback.distance)
             if debug is not None:
                 debug.update()

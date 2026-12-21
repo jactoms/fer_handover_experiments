@@ -96,7 +96,7 @@ of `handover_real.py` without the scenario's (`s`, `seed`, `l`, `--scenario`, `-
 - Follow starts only once the hand has been held still for 0.5 s, with the gripper going straight
   above it, also when it is tilted. In `mode full` the gripper then swings around the hand as it turns.
 
-Without a tracker, in a second terminal once the script shows `starting the robot`:
+Without a tracker, in a second terminal (before or after the script):
 
 ```bash
 ros2 launch fer_handover_demo sim_tracker.launch.py scenario:=N4_present_turn seed:=1

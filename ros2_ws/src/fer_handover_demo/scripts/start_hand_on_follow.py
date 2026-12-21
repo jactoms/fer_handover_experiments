@@ -4,6 +4,8 @@ Start the simulated hand (/hand_sim/start) each time a Follow goal starts, after
 
 Used by sim_tracker.launch.py. A goal that ends within the delay does not start the hand.
 """
+import signal
+
 from action_msgs.msg import GoalStatus, GoalStatusArray
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -58,6 +60,8 @@ def main():
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
+        # Ctrl+C on a launch sends SIGINT twice (terminal and launch): shut down only once.
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         rclpy.try_shutdown()
 
 
