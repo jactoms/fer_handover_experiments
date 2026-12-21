@@ -53,7 +53,9 @@ from std_msgs.msg import Header
 from std_srvs.srv import Trigger
 
 FRESH = 0.2          # s, hand, estimate and target must be newer than this before Follow starts
-STEADY = 0.5         # s, and stay so for this long
+STEADY = 0.5         # s, and stay so for this long, with the hand held still:
+STILL_DISTANCE = 0.015  # m, it moves at most this far in that time
+STILL_ANGLE = math.radians(3.0)  # and turns at most this much (5 mm at a 10 cm offset)
 ESTIMATE_GAP = 0.02  # m, the estimate must be this close to the measured hand before Follow starts
 WAIT_HAND = 30.0     # s, for the hand after home
 MAX_FOLLOW = 60.0    # s, one Follow goal at most
@@ -76,6 +78,13 @@ def upright_offset(orientation, up):
             up * (1.0 - 2.0 * (x * x + y * y)))
 
 
+def angle_between(a, b):
+    """Return the angle (rad) between two orientations."""
+    p, q = ((v.x, v.y, v.z, v.w) for v in (a, b))
+    dot = abs(sum(i * j for i, j in zip(p, q))) / (math.hypot(*p) * math.hypot(*q))
+    return 2.0 * math.acos(min(1.0, dot))
+
+
 class TrackerClient(Node):
     """The topics and actions of a handover with the tracker."""
 
@@ -85,7 +94,7 @@ class TrackerClient(Node):
         self.topic = topic
         self.hand = None         # (time, position) of the newest measurement
         self.message = None      # the newest measurement
-        self.estimate = None     # (time, position) of the hand estimator
+        self.estimate = None     # (time, position, orientation) of the hand estimator
         self.target_time = None  # when the newest handover target arrived
         self.target = None       # its pose
         self.target_stopped = False  # the target stands still for a retreating hand (debug)
@@ -125,7 +134,7 @@ class TrackerClient(Node):
 
     def _on_estimate(self, msg):
         p = msg.pose.pose.position
-        self.estimate = (time.monotonic(), (p.x, p.y, p.z))
+        self.estimate = (time.monotonic(), (p.x, p.y, p.z), msg.pose.pose.orientation)
 
     def _on_release(self, _msg):
         if self.release is None:
@@ -148,6 +157,18 @@ class TrackerClient(Node):
                 and math.dist(self.hand[1], self.estimate[1]) > ESTIMATE_GAP):
             return 'the estimate is not at the hand yet (hold the hand still)'
         return ''
+
+    def moved(self, since):
+        """Return how the hand moved since that estimate, '' if it was held still."""
+        if since is None:
+            return 'no estimate from hand_estimator'
+        _, position, orientation = self.estimate
+        distance = math.dist(position, since[1])
+        angle = angle_between(orientation, since[2])
+        if distance <= STILL_DISTANCE and angle <= STILL_ANGLE:
+            return ''
+        return (f'the hand is not held still (moved {distance * 1000:.0f} mm, turned '
+                f'{math.degrees(angle):.0f} deg)')
 
     def describe(self):
         """Print what arrives from the tracker."""
@@ -226,12 +247,13 @@ class TrackerSession(Session):
             say('no handover without home')
             return
         say('show the hand to the tracker and hold it still ...')
-        steady = time.monotonic()
+        # Follow keeps the offset's direction from the hand's orientation at its start.
+        steady, still = time.monotonic(), c.estimate
         end = steady + WAIT_HAND
         while time.monotonic() - steady < STEADY:
-            problem = c.problem()
+            problem = c.problem() or c.moved(still)
             if problem:
-                steady = time.monotonic()
+                steady, still = time.monotonic(), c.estimate
                 if steady > end:
                     say(f'no handover: {problem}')
                     return
@@ -239,6 +261,10 @@ class TrackerSession(Session):
         answer = c.reset.call_async(Trigger.Request())
         if not until(answer.done, 5.0) or not answer.result().success:
             say('no handover: handover_settled did not reset')
+            return
+        problem = c.problem() or c.moved(still)
+        if problem:
+            say(f'no handover: {problem}')
             return
         c.release = None
         goal = Follow.Goal(target_topic=TARGET, speed_scaling=a.follow_speed,
