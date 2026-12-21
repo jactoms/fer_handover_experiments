@@ -13,15 +13,22 @@ estimator, handover_target and handover_settled, all on that topic. Nothing move
     h          home only
     t          the tracker: rate, frame, position, covariance (nothing moves)
     speed <x>  Follow's speed scaling, (0, 1]
+    mode <m>   Follow's orientation mode: hold or full (full only up to speed 0.3)
+    offset <m>  the gripper's height above the hand, metres
+    release <x>  on: send the release signal once the arm has settled at the hand; off: do not
     debug <x>  on: print distance, speeds and data ages during Follow, and a summary; off: not
     q          quit
 
-A run ends at the release signal (handover_settled, once the arm has settled at the hand), when
-the tracker is lost, after MAX_FOLLOW seconds, or with Ctrl+C: Follow is cancelled and the arm
-brakes. The release signal does not open the gripper.
+The options are handover_real.py's, without the scenario's. The anticipation variant (--variant v1
+or v2, --look-ahead) is set at the start only.
 
-Orientation HOLD only: the gripper keeps its orientation and stays straight above the hand, also
-when the hand starts tilted (see upright_offset).
+A run ends at the release signal (sent by this script with release on, or by you on
+/handover/release), when the tracker is lost, after MAX_FOLLOW seconds, or with Ctrl+C: Follow is
+cancelled and the arm brakes. The release signal does not open the gripper.
+
+The gripper starts straight above the hand, also when the hand starts tilted (see upright_offset).
+hold: it keeps its orientation and stays straight above the hand. full: it turns with the hand
+and swings around it, so a hand turned far brings it beside the hand.
 
 Ctrl+C is not a safety function: a second person holds the emergency stop.
 
@@ -39,9 +46,10 @@ import time
 from fer_interfaces.action import Follow, MoveToJoints
 from geometry_msgs.msg import PoseWithCovarianceStamped
 # The robot process, the cancel handling and the debug output are handover_real.py's.
-from handover_real import (Client, Debug, fraction, hang_up, height, no_interrupt, Process, say,
-                           Session, spin, STATUS, TARGET, until)
+from handover_real import (add_follow_options, check_options, Client, Debug, hang_up, MODES,
+                           no_interrupt, Process, say, Session, spin, STATUS, TARGET, until)
 from nav_msgs.msg import Odometry
+from rcl_interfaces.srv import SetParametersAtomically
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import SingleThreadedExecutor
@@ -49,7 +57,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.signals import SignalHandlerOptions
 from rclpy.time import Time
-from std_msgs.msg import Header
+from std_msgs.msg import Float64MultiArray, Header
 from std_srvs.srv import Trigger
 
 FRESH = 0.2          # s, hand, estimate and target must be newer than this before Follow starts
@@ -65,10 +73,10 @@ def upright_offset(orientation, up):
     """
     Return the Follow offset that puts the gripper `up` metres straight above the hand in base.
 
-    Follow HOLD takes the offset in the target's orientation at the goal's start, so (0, 0, up)
-    would lie beside or below a hand that starts tilted. This is (0, 0, up) turned back by that
-    orientation. It is also the point handover_target and handover_settled use (offset_turns
-    false).
+    Follow takes the offset in the target's orientation (HOLD: the one at the goal's start), so
+    (0, 0, up) would lie beside or below a hand that starts tilted. This is (0, 0, up) turned back
+    by that orientation. handover_target and handover_settled get the same point: with HOLD as
+    (0, 0, up) that does not turn, with FULL as this offset, turning with the hand.
     """
     q = (orientation.x, orientation.y, orientation.z, orientation.w)
     norm = math.sqrt(sum(v * v for v in q))
@@ -99,6 +107,7 @@ class TrackerClient(Node):
         self.target = None       # its pose
         self.target_stopped = False  # the target stands still for a retreating hand (debug)
         self.release = None      # when the release signal came
+        self.settled = None      # stamp (s) of the first sample with the arm settled at the hand
         self.hand_started = 0.0  # when Follow started (the name Debug uses)
         self.feedback = None
         self.hand_speed = None   # Speed of the hand, only with debug on
@@ -108,7 +117,13 @@ class TrackerClient(Node):
         self.create_subscription(Odometry, '/hand_estimator/odometry', self._on_estimate, 10)
         self.create_subscription(Odometry, TARGET, self._on_target, 10)
         self.create_subscription(Header, '/handover/release', self._on_release, 10)
+        self.create_subscription(Float64MultiArray, '/handover_settled/state', self._on_settled,
+                                 50)
+        self.release_pub = self.create_publisher(Header, '/handover/release', 10)
         self.reset = self.create_client(Trigger, '/handover_settled/reset')
+        self.parameters = {node: self.create_client(
+            SetParametersAtomically, f'/{node}/set_parameters_atomically')
+            for node in ('handover_target', 'handover_settled')}
         self.follow = ActionClient(self, Follow, '/motion/follow')
         self.home = ActionClient(self, MoveToJoints, '/motion/move_to_joints')
 
@@ -119,6 +134,10 @@ class TrackerClient(Node):
     _on_target = Client._on_target
     _on_target_state = Client._on_target_state
     on_feedback = Client.on_feedback
+    set_offset = Client.set_offset
+    send_release = Client.send_release
+    _on_settled = Client._on_settled
+    _on_release = Client._on_release
 
     def _on_hand(self, msg):
         now = time.monotonic()
@@ -135,10 +154,6 @@ class TrackerClient(Node):
     def _on_estimate(self, msg):
         p = msg.pose.pose.position
         self.estimate = (time.monotonic(), (p.x, p.y, p.z), msg.pose.pose.orientation)
-
-    def _on_release(self, _msg):
-        if self.release is None:
-            self.release = time.monotonic()
 
     def problem(self):
         """Return why Follow may not start now, '' if it may."""
@@ -197,6 +212,7 @@ class TrackerSession(Session):
         self.client = client
         self.log = log
         self.robot = None
+        self.goal_offset = None  # (offset, turns) handover_target runs with
         if args.debug:
             client.watch_arm()
 
@@ -206,9 +222,14 @@ class TrackerSession(Session):
         command = ['ros2', 'launch', 'fer_handover', 'handover_robot.launch.py', 'stage:=F',
                    f'tracker_topic:={a.tracker_topic}', f'hardware:={a.hardware}',
                    f'use_rviz:={str(a.rviz).lower()}', f'speed_scaling:={a.follow_speed}',
-                   f'home_speed_scaling:={a.home_speed}', 'orientation_mode:=hold',
-                   f'offset_z:={a.offset}', f'release_source:={a.release_source}',
+                   f'home_speed_scaling:={a.home_speed}',
+                   f'orientation_mode:={a.orientation_mode}', f'offset_z:={a.offset}',
+                   # read only at the start; manual leaves the signal to this script
+                   'release_source:=manual',
                    'person_direction:=' + ' '.join(str(v) for v in a.person_direction)]
+        if a.variant == 'v2':
+            # the launch always reports anticipation v1; handover_target logs what it runs
+            command += [f'handover_params_file:={self._v2_params()}']
         if a.hardware == 'real':
             command += [f'robot_ip:={a.robot_ip}']
         say(f'starting the robot ({a.hardware}), up to 90 s ...')
@@ -258,6 +279,14 @@ class TrackerSession(Session):
                     say(f'no handover: {problem}')
                     return
             time.sleep(0.02)
+        # Target and success detector must place the goal point where Follow does.
+        full = a.orientation_mode == 'full'
+        offset = upright_offset(c.target.orientation, a.offset)
+        self.goal_offset = (offset if full else (0.0, 0.0, a.offset), full)
+        problem = c.set_offset(*self.goal_offset)
+        if problem:
+            say(f'no handover, offset and mode not taken: {problem}')
+            return
         answer = c.reset.call_async(Trigger.Request())
         if not until(answer.done, 5.0) or not answer.result().success:
             say('no handover: handover_settled did not reset')
@@ -266,13 +295,15 @@ class TrackerSession(Session):
         if problem:
             say(f'no handover: {problem}')
             return
-        c.release = None
+        c.release = c.settled = None
         goal = Follow.Goal(target_topic=TARGET, speed_scaling=a.follow_speed,
-                           orientation_mode=Follow.Goal.ORIENTATION_HOLD)
-        goal.offset.x, goal.offset.y, goal.offset.z = upright_offset(
-            c.target.orientation, a.offset)
-        say(f'Follow {TARGET} at {a.follow_speed:.0%} speed, {a.offset * 100:g} cm above the '
-            f'hand, release {a.release_source}')
+                           orientation_mode=MODES[a.orientation_mode])
+        if not full:
+            offset = upright_offset(c.target.orientation, a.offset)  # the newest
+        goal.offset.x, goal.offset.y, goal.offset.z = offset
+        say(f'Follow at {a.follow_speed:.0%} speed, orientation {a.orientation_mode}, '
+            f'{a.offset * 100:g} cm above the hand, anticipation {self._variant()}, release '
+            f'{self._release()}')
         self._motion(c.follow, goal, 'Follow', self._follow_hand)
         say(f'control loop overruns in this run: {self.robot.overruns - overruns}')
 
@@ -282,9 +313,8 @@ class TrackerSession(Session):
             return
         c.hand_started = time.monotonic()
         say('the arm follows the hand (Ctrl+C ends it)')
-        shown, closest = None, math.inf
-        # turns False: HOLD, the goal is straight above the target
-        debug = Debug(c, self.args.offset, False) if self.args.debug else None
+        shown, sent, closest = None, False, math.inf
+        debug = Debug(c, *self.goal_offset) if self.args.debug else None
         while not result.done():
             t = time.monotonic() - c.hand_started
             if c.feedback.status != shown:
@@ -293,6 +323,9 @@ class TrackerSession(Session):
             closest = min(closest, c.feedback.distance)
             if debug is not None:
                 debug.update()
+            if self.args.auto_release and c.settled is not None and not sent:
+                sent = True  # one per run
+                c.send_release()
             if c.release is not None:
                 say(f'  {t:5.1f} s  release signal: Follow ends')
                 break
@@ -317,29 +350,26 @@ class TrackerSession(Session):
             self.go_home()
         elif word == 't':
             self.client.describe()
-        elif word == 'speed':
-            self.args.follow_speed = fraction(rest)
-        elif word == 'debug':
-            if rest not in ('on', 'off'):
-                raise ValueError('debug on or debug off')
-            self.args.debug = rest == 'on'
-            if self.args.debug:
-                self.client.watch_arm()
+        elif self.setting(word, rest):
+            pass
         elif word:
-            say('r run, h home, t tracker, speed <x>, debug on|off, q quit')
+            say('r run, h home, t tracker, speed <x>, mode hold|full, offset <m>, '
+                'release on|off, debug on|off, q quit')
         return True
 
     def menu(self):
         say('\nready. r run (THE ARM MOVES), h home (THE ARM MOVES), t tracker, speed <x>, '
-            'debug on|off, q quit\nCtrl+C during a motion cancels it.')
+            'mode hold|full, offset <m>, release on|off, debug on|off, q quit\n'
+            'Ctrl+C during a motion cancels it.')
         while True:
             if not self.robot.running():
                 say('the robot launch ended, see the log')
                 return
             debug = ', debug' if self.args.debug else ''
             try:
-                line = input(f'\n[{self.args.tracker_topic}, speed {self.args.follow_speed}, '
-                             f'release {self.args.release_source}{debug}] > ')
+                line = input(f'\n[{self.args.tracker_topic}, {self._variant()}, speed '
+                             f'{self.args.follow_speed}, {self.args.orientation_mode}, offset '
+                             f'{self.args.offset}, release {self._release()}{debug}] > ')
             except (KeyboardInterrupt, EOFError):
                 say('')
                 return
@@ -360,22 +390,15 @@ def parse():
                    help='the tracked hand, geometry_msgs/PoseWithCovarianceStamped')
     p.add_argument('--person-direction', type=float, nargs=3, default=[1.0, 0.0, 0.0],
                    metavar=('X', 'Y', 'Z'), help='robot -> person in base, default 1 0 0')
-    p.add_argument('--home-speed', type=fraction, default=0.1, help='(0, 1], default 0.1')
-    p.add_argument('--follow-speed', type=fraction, default=0.2,
-                   help="Follow's speed scaling, (0, 1], default 0.2")
-    p.add_argument('--offset', type=height, default=0.10,
-                   help='gripper above the hand, m, default 0.10')
-    p.add_argument('--release-source', choices=['auto', 'manual'], default='auto',
-                   help='auto: handover_settled sends the release signal; manual: you do, on '
-                        '/handover/release')
-    p.add_argument('--debug', action=argparse.BooleanOptionalAction, default=False,
-                   help='during Follow print distance, hand and arm speed and data ages')
+    add_follow_options(p)
+    p.add_argument('--auto-release', action=argparse.BooleanOptionalAction, default=True,
+                   help='send the release signal once the arm has settled at the hand, which ends '
+                        'the run; off: a run ends when you send it on /handover/release')
     p.add_argument('--rviz', action=argparse.BooleanOptionalAction, default=True,
                    help='RViz with the robot; --no-rviz saves much CPU load')
     p.add_argument('--hardware', choices=['real', 'mujoco'], default='real')
     args = p.parse_args()
-    if args.hardware == 'real' and not args.robot_ip:
-        p.error('--robot-ip is required for the real robot')
+    check_options(p, args)
     if math.hypot(*args.person_direction[:2]) < 1e-6:
         p.error('--person-direction needs a horizontal part')
     return args

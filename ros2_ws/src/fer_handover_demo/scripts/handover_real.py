@@ -154,6 +154,14 @@ class Process:
         self._reader.join(2.0)
 
 
+def turned(v, q):
+    """Return the vector v turned by the orientation q."""
+    x, y, z, w = q.x, q.y, q.z, q.w
+    a = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])]
+    return (v[0] + w * a[0] + y * a[2] - z * a[1], v[1] + w * a[1] + z * a[0] - x * a[2],
+            v[2] + w * a[2] + x * a[1] - y * a[0])
+
+
 class Speed:
     """Speed of a point from its stamped positions, over the last SPEED_SPAN."""
 
@@ -178,7 +186,7 @@ class Debug:
 
     def __init__(self, client, offset, turns):
         self._client = client
-        self._offset = (offset, turns)  # as the Follow goal's
+        self._offset = (offset, turns)  # as handover_target's
         self._arm = Speed()
         self._arm_age = None
         self._next = 0.0
@@ -335,9 +343,9 @@ class Client(Node):
             self.settled = stamp
 
     def set_offset(self, offset, turns):
-        """Tell target and success detector Follow's offset; return '' or what went wrong."""
+        """Tell target and success detector the offset (x, y, z); return '' or what went wrong."""
         request = SetParametersAtomically.Request(parameters=[
-            Parameter('offset', value=[0.0, 0.0, offset]).to_parameter_msg(),
+            Parameter('offset', value=[float(v) for v in offset]).to_parameter_msg(),
             Parameter('offset_turns', value=turns).to_parameter_msg()])
         for node, client in self.parameters.items():
             if not client.wait_for_service(5.0):
@@ -364,13 +372,11 @@ class Client(Node):
                                      self._on_target_state, 50)
 
     def goal(self, offset, turns):
-        """Return the point Follow aims at: the target and offset above it, turned or not."""
-        p, q = self.target.position, self.target.orientation
-        up = (0.0, 0.0, 1.0)
+        """Return the point Follow aims at: the target plus offset (x, y, z), turned or not."""
+        p = self.target.position
         if turns:
-            up = (2 * (q.x * q.z + q.w * q.y), 2 * (q.y * q.z - q.w * q.x),
-                  1 - 2 * (q.x * q.x + q.y * q.y))
-        return tuple(a + offset * b for a, b in zip((p.x, p.y, p.z), up))
+            offset = turned(offset, self.target.orientation)
+        return tuple(a + b for a, b in zip((p.x, p.y, p.z), offset))
 
     def arm(self):
         """Return (stamp, position, age) of the newest tool point pose, None without one."""
@@ -590,7 +596,7 @@ class Session:
         if self.applied != wanted:
             # Before anything moves: they must place the goal point where Follow does.
             self.applied = None
-            problem = c.set_offset(wanted[0], wanted[1] == 'full')
+            problem = c.set_offset((0.0, 0.0, wanted[0]), wanted[1] == 'full')
             if problem:
                 say(f'no handover, offset and mode not taken: {problem}\n'
                     '(a fer_handover built before this option needs a rebuild)')
@@ -644,7 +650,7 @@ class Session:
         shown, sent, released, closest = None, False, False, math.inf
         debug = None
         if self.args.debug:
-            debug = Debug(c, self.args.offset, self.args.orientation_mode == 'full')
+            debug = Debug(c, (0.0, 0.0, self.args.offset), self.args.orientation_mode == 'full')
         end = time.monotonic() + 60.0
         while not result.done() and time.monotonic() < end:
             if c.feedback.status != shown:
@@ -691,7 +697,16 @@ class Session:
                 raise ValueError('seed <n>: a whole number, e.g. seed 3')
             self.seed = int(rest)
             self.restart_hand()
-        elif word == 'speed':
+        elif self.setting(word, rest):
+            pass
+        elif word:
+            say('r run, s <name> scenario, seed <n>, speed <x>, mode hold|full, offset <m>, '
+                'release on|off, debug on|off, h home, l list, q quit')
+        return True
+
+    def setting(self, word, rest):
+        """Carry out a menu line that changes the next run's settings; return whether it is one."""
+        if word == 'speed':
             speed = fraction(rest)
             check_follow(self.args.orientation_mode, speed)
             self.args.follow_speed = speed
@@ -713,9 +728,8 @@ class Session:
             self.args.debug = rest == 'on'
             if self.args.debug:
                 self.client.watch_arm()
-        elif word:
-            say('r run, s <name> scenario, seed <n>, speed <x>, mode hold|full, offset <m>, '
-                'release on|off, debug on|off, h home, l list, q quit')
+        else:
+            return False
         return True
 
     def menu(self):
@@ -788,12 +802,8 @@ def check_follow(mode, speed):
                          'overshoots fast turns')
 
 
-def parse():
-    p = argparse.ArgumentParser(
-        description='The handover on the real robot with the simulated hand, from one terminal.')
-    p.add_argument('--robot-ip', default='', help='FCI address; required for --hardware real')
-    p.add_argument('--scenario', default='R5_slow_reach', help='first scenario')
-    p.add_argument('--seed', type=int, default=1)
+def add_follow_options(p):
+    """Add the options handover_tracker.py has too."""
     p.add_argument('--home-speed', type=fraction, default=0.1, help='(0, 1], default 0.1')
     p.add_argument('--follow-speed', '--speed-scaling', type=fraction, default=0.2,
                    help="Follow's speed scaling, (0, 1], default 0.2")
@@ -809,16 +819,13 @@ def parse():
                    help='only with --variant v2: how far ahead of the hand to aim at most, s '
                         "(default: fer_handover's anticipation_v2.yaml, 0.25). Longer runs "
                         'further past a hand that slows down')
-    p.add_argument('--auto-release', action=argparse.BooleanOptionalAction, default=False,
-                   help='send the release signal once the arm has settled at the hand; only a '
-                        'message: the gripper stays as it is and Follow goes on')
     p.add_argument('--debug', action=argparse.BooleanOptionalAction, default=False,
                    help='during Follow print distance, hand and arm speed and data ages, then a '
                         'summary')
-    p.add_argument('--rviz', action=argparse.BooleanOptionalAction, default=True,
-                   help='RViz with the robot and the hand; --no-rviz saves much CPU load')
-    p.add_argument('--hardware', choices=['real', 'mock'], default='real')
-    args = p.parse_args()
+
+
+def check_options(p, args):
+    """End with p's usage unless the options fit together."""
     if args.hardware == 'real' and not args.robot_ip:
         p.error('--robot-ip is required for the real robot')
     if args.look_ahead is not None and args.variant != 'v2':
@@ -827,6 +834,23 @@ def parse():
         check_follow(args.orientation_mode, args.follow_speed)
     except ValueError as error:
         p.error(str(error))
+
+
+def parse():
+    p = argparse.ArgumentParser(
+        description='The handover on the real robot with the simulated hand, from one terminal.')
+    p.add_argument('--robot-ip', default='', help='FCI address; required for --hardware real')
+    p.add_argument('--scenario', default='R5_slow_reach', help='first scenario')
+    p.add_argument('--seed', type=int, default=1)
+    add_follow_options(p)
+    p.add_argument('--auto-release', action=argparse.BooleanOptionalAction, default=False,
+                   help='send the release signal once the arm has settled at the hand; only a '
+                        'message: the gripper stays as it is and Follow goes on')
+    p.add_argument('--rviz', action=argparse.BooleanOptionalAction, default=True,
+                   help='RViz with the robot and the hand; --no-rviz saves much CPU load')
+    p.add_argument('--hardware', choices=['real', 'mock'], default='real')
+    args = p.parse_args()
+    check_options(p, args)
     return args
 
 
