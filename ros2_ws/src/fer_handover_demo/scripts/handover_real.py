@@ -175,14 +175,20 @@ class Speed:
 class Debug:
     """What Follow does in numbers: a line every DEBUG_PERIOD, a summary at the end."""
 
-    def __init__(self, client):
+    def __init__(self, client, offset, turns):
         self._client = client
+        self._offset = (offset, turns)  # as the Follow goal's
         self._arm = Speed()
         self._arm_age = None
         self._next = 0.0
         self._peaks = {'hand': (0.0, 0.0), 'arm': (0.0, 0.0)}  # (m/s, s after the hand's start)
         self._ages = {'hand': 0.0, 'arm': 0.0}                 # s, the oldest
         self._farthest = None                                  # m, goal inside the workspace
+        # The last time the target stopped (the hand pulls away): when, the arm's position then,
+        # its goal then, how far the arm has been from that position since, where it is now.
+        self._stopped = False
+        self._stop = self._stop_arm = self._stop_goal = self._last_arm = None
+        self._strayed = 0.0
         client.hand_speed = Speed()
 
     def update(self):
@@ -195,6 +201,7 @@ class Debug:
             stamp, position, self._arm_age = arm
             self._arm.add(stamp, position)
             self._ages['arm'] = max(self._ages['arm'], self._arm_age)
+            self._after_stop(t, position)
         hand_age = now - c.hand[0]
         self._ages['hand'] = max(self._ages['hand'], hand_age)
         for name, speed in (('hand', c.hand_speed.value), ('arm', self._arm.value)):
@@ -207,7 +214,23 @@ class Debug:
             self._next = now + DEBUG_PERIOD
             say(f'  {t:5.1f} s    to goal {feedback.distance * 1000:4.0f} mm | speed hand '
                 f'{self._number(c.hand_speed.value)}, arm {self._number(self._arm.value)} m/s | '
-                f'data age hand {self._ms(hand_age)}, arm {self._ms(self._arm_age)} ms')
+                f'data age hand {self._ms(hand_age)}, arm {self._ms(self._arm_age)} ms'
+                + ('' if self._stop is None else ' | since the stop '
+                   f'{math.dist(self._last_arm, self._stop_arm) * 1000:.0f} mm'))
+
+    def _after_stop(self, t, arm):
+        c = self._client
+        stopped = c.target_stopped
+        if stopped and not self._stopped:
+            self._stop, self._stop_arm, self._stop_goal, self._strayed = t, arm, None, 0.0
+        self._stopped = stopped
+        if self._stop is None:
+            return
+        # The frozen target and the news of the stop are two messages: let both arrive.
+        if stopped and self._stop_goal is None and t - self._stop > 0.05:
+            self._stop_goal = c.goal(*self._offset)
+        self._last_arm = arm
+        self._strayed = max(self._strayed, math.dist(arm, self._stop_arm))
 
     def summary(self):
         for name, (speed, t) in self._peaks.items():
@@ -217,6 +240,18 @@ class Debug:
             say('  arm: no position from TF, its numbers above are missing')
         if self._farthest is not None:
             say(f'  farthest from the goal while following: {self._farthest * 1000:.0f} mm')
+        if self._stop is not None:
+            say(f'  target stopped at {self._stop:.1f} s (hand pulling away). From where the arm '
+                'was then (x away from the robot, y left, z up):')
+            say(f'    goal it stopped at   {self._vector(self._stop_goal)}')
+            say(f'    arm at the end       {self._vector(self._last_arm)}, at most '
+                f'{self._strayed * 1000:.0f} mm on the way')
+
+    def _vector(self, point):
+        if point is None:
+            return '--'
+        x, y, z = (1000 * (a - b) for a, b in zip(point, self._stop_arm))
+        return f'{math.hypot(x, y, z):.0f} mm (x {x:+.0f}, y {y:+.0f}, z {z:+.0f})'
 
     @staticmethod
     def _number(value):
@@ -235,6 +270,8 @@ class Client(Node):
         self.hand = None         # (time, position) of the newest hand measurement
         self.estimate = None     # the same of the hand estimator
         self.target_time = None  # when the newest handover target arrived
+        self.target = None       # its pose
+        self.target_stopped = False  # the target stands still for a retreating hand (debug)
         self.scenario = None     # (name, seed) the hand reports
         self.hand_started = self.hand_ended = self.release = None  # times
         self.settled = None      # stamp (s) of the first sample with the arm settled at the hand
@@ -269,8 +306,12 @@ class Client(Node):
         p = msg.pose.pose.position
         self.estimate = (time.monotonic(), (p.x, p.y, p.z))
 
-    def _on_target(self, _msg):
+    def _on_target(self, msg):
         self.target_time = time.monotonic()
+        self.target = msg.pose.pose
+
+    def _on_target_state(self, msg):
+        self.target_stopped = int(msg.data[1]) == 1  # [t, mode (1 stopped), ...]
 
     def _on_scenario(self, msg):
         resolved = json.loads(msg.data)
@@ -314,10 +355,21 @@ class Client(Node):
                                         frame_id='auto'))
 
     def watch_arm(self):
-        """Listen to TF from now on, for arm()."""
+        """Listen to TF and to the target's state from now on, for arm() and Debug."""
         if self._tf is None:
             self._tf = Buffer()
             self._tf_listener = TransformListener(self._tf, self)
+            self.create_subscription(Float64MultiArray, '/handover_target/state',
+                                     self._on_target_state, 50)
+
+    def goal(self, offset, turns):
+        """Return the point Follow aims at: the target and offset above it, turned or not."""
+        p, q = self.target.position, self.target.orientation
+        up = (0.0, 0.0, 1.0)
+        if turns:
+            up = (2 * (q.x * q.z + q.w * q.y), 2 * (q.y * q.z - q.w * q.x),
+                  1 - 2 * (q.x * q.x + q.y * q.y))
+        return tuple(a + offset * b for a, b in zip((p.x, p.y, p.z), up))
 
     def arm(self):
         """Return (stamp, position, age) of the newest tool point pose, None without one."""
@@ -583,7 +635,9 @@ class Session:
             return
         say('the hand moves')
         shown, sent, released, closest = None, False, False, math.inf
-        debug = Debug(c) if self.args.debug else None
+        debug = None
+        if self.args.debug:
+            debug = Debug(c, self.args.offset, self.args.orientation_mode == 'full')
         end = time.monotonic() + 60.0
         while not result.done() and time.monotonic() < end:
             if c.feedback.status != shown:

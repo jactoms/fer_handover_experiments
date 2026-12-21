@@ -70,7 +70,9 @@ the terminal); robot errors are shown in the terminal too. The script does not s
 robot stack or simulated hand is running.
 
 Debug speeds are averages over 0.1 s of the positions on `/hand_sim/pose` and of `fer_hand_tcp` in
-`base` from TF, so a short peak reads slightly low.
+`base` from TF, so a short peak reads slightly low. When the target stops because the hand pulls away,
+debug also shows how far the arm moves from there, and in the summary the direction and the goal it
+stopped at (Follow's goal while the hand is outside the workspace).
 
 ## The demo (`handover_demo.launch.py`)
 
