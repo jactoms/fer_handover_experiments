@@ -86,7 +86,9 @@ class TrackerClient(Node):
         self.hand = None         # (time, position) of the newest measurement
         self.message = None      # the newest measurement
         self.estimate = None     # (time, position) of the hand estimator
-        self.target = None       # (time, orientation) of the handover target
+        self.target_time = None  # when the newest handover target arrived
+        self.target = None       # its pose
+        self.target_stopped = False  # the target stands still for a retreating hand (debug)
         self.release = None      # when the release signal came
         self.hand_started = 0.0  # when Follow started (the name Debug uses)
         self.feedback = None
@@ -101,8 +103,12 @@ class TrackerClient(Node):
         self.follow = ActionClient(self, Follow, '/motion/follow')
         self.home = ActionClient(self, MoveToJoints, '/motion/move_to_joints')
 
+    # What Debug needs, and the target as goal() reads it
     watch_arm = Client.watch_arm
     arm = Client.arm
+    goal = Client.goal
+    _on_target = Client._on_target
+    _on_target_state = Client._on_target_state
     on_feedback = Client.on_feedback
 
     def _on_hand(self, msg):
@@ -121,9 +127,6 @@ class TrackerClient(Node):
         p = msg.pose.pose.position
         self.estimate = (time.monotonic(), (p.x, p.y, p.z))
 
-    def _on_target(self, msg):
-        self.target = (time.monotonic(), msg.pose.pose.orientation)
-
     def _on_release(self, _msg):
         if self.release is None:
             self.release = time.monotonic()
@@ -139,7 +142,7 @@ class TrackerClient(Node):
                     'estimator needs it from the tracker bridge')
         if self.estimate is None or now - self.estimate[0] > FRESH:
             return 'no estimate from hand_estimator (is the tracker frame known to TF?)'
-        if self.target is None or now - self.target[0] > FRESH:
+        if self.target is None or now - self.target_time > FRESH:
             return 'no target from handover_target'
         if (self.message.header.frame_id == 'base'
                 and math.dist(self.hand[1], self.estimate[1]) > ESTIMATE_GAP):
@@ -240,7 +243,8 @@ class TrackerSession(Session):
         c.release = None
         goal = Follow.Goal(target_topic=TARGET, speed_scaling=a.follow_speed,
                            orientation_mode=Follow.Goal.ORIENTATION_HOLD)
-        goal.offset.x, goal.offset.y, goal.offset.z = upright_offset(c.target[1], a.offset)
+        goal.offset.x, goal.offset.y, goal.offset.z = upright_offset(
+            c.target.orientation, a.offset)
         say(f'Follow {TARGET} at {a.follow_speed:.0%} speed, {a.offset * 100:g} cm above the '
             f'hand, release {a.release_source}')
         self._motion(c.follow, goal, 'Follow', self._follow_hand)
@@ -253,7 +257,8 @@ class TrackerSession(Session):
         c.hand_started = time.monotonic()
         say('the arm follows the hand (Ctrl+C ends it)')
         shown, closest = None, math.inf
-        debug = Debug(c) if self.args.debug else None
+        # turns False: HOLD, the goal is straight above the target
+        debug = Debug(c, self.args.offset, False) if self.args.debug else None
         while not result.done():
             t = time.monotonic() - c.hand_started
             if c.feedback.status != shown:
