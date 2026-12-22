@@ -1,0 +1,32 @@
+time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm_age_max_ms,overruns,outcome,recording
+22:55:48,1,A3_W1_off_01,True,,0.15,47,16,9,9,0,CANCELLED,A3_W1_off_01.npz
+22:56:01,1,A3_W1_off_02,True,,0.14,45,14,6,9,0,CANCELLED,A3_W1_off_02.npz
+22:56:14,1,A3_W1_off_03,True,,0.14,46,15,7,9,0,CANCELLED,A3_W1_off_03.npz
+22:56:26,1,A3_W1_off_04,False,hand lost at +1.30 s,0.05,44,17,16,10,0,CANCELLED,A3_W1_off_04.npz
+22:56:40,1,A3_W1_off_04,True,,0.15,47,16,8,13,0,CANCELLED,A3_W1_off_04.npz
+22:56:55,1,A3_W1_off_05,True,,0.14,46,13,10,8,0,CANCELLED,A3_W1_off_05.npz
+22:57:09,1,A3_W1_off_06,True,,0.15,46,15,10,12,0,CANCELLED,A3_W1_off_06.npz
+22:57:20,1,A3_W1_off_07,True,,0.14,49,13,10,126,0,CANCELLED,A3_W1_off_07.npz
+22:57:34,1,A3_W1_off_08,True,,0.15,47,14,9,8,0,CANCELLED,A3_W1_off_08.npz
+22:57:48,1,A3_W1_off_09,True,,0.14,46,13,8,8,0,CANCELLED,A3_W1_off_09.npz
+22:58:03,1,A3_W1_off_10,True,,0.15,48,14,9,10,0,CANCELLED,A3_W1_off_10.npz
+23:07:39,2,A3_W1_on_01,True,,0.15,42,14,5,29,0,CANCELLED,A3_W1_on_01.npz
+23:07:53,2,A3_W1_on_02,True,,0.13,43,16,3,16,0,CANCELLED,A3_W1_on_02.npz
+23:08:08,2,A3_W1_on_03,True,,0.14,41,14,3,17,0,CANCELLED,A3_W1_on_03.npz
+23:08:29,2,A3_N4_hold_01,True,,0.27,17,1,0,10,0,CANCELLED,A3_N4_hold_01.npz
+23:08:52,2,A3_N4_hold_02,True,,0.28,16,1,0,9,0,CANCELLED,A3_N4_hold_02.npz
+23:09:16,2,A3_N4_hold_03,True,,0.28,16,1,0,9,0,CANCELLED,A3_N4_hold_03.npz
+23:09:40,2,A3_N4_full_01,False,hand lost at +0.70 s,0.24,16,1,0,10,0,CANCELLED,A3_N4_full_01.npz
+23:10:04,2,A3_N4_full_01,True,,0.25,13,1,0,29,0,CANCELLED,A3_N4_full_01.npz
+23:10:28,2,A3_N4_full_02,True,,0.26,12,1,0,18,0,CANCELLED,A3_N4_full_02.npz
+23:10:52,2,A3_N4_full_03,True,,0.26,13,1,0,25,0,CANCELLED,A3_N4_full_03.npz
+23:11:11,2,A3_W2_01,True,,4.98,17,1,0,9,0,CANCELLED,A3_W2_01.npz
+23:11:31,2,A3_W2_02,True,,4.97,18,1,0,9,0,CANCELLED,A3_W2_02.npz
+23:11:52,2,A3_W2_03,True,,4.97,17,1,0,40,0,CANCELLED,A3_W2_03.npz
+23:12:09,2,A3_R5_01,True,,0.17,15,1,0,10,0,CANCELLED,A3_R5_01.npz
+23:19:57,3,A3_W1_tf_01,True,,0.15,46,16,4,67,0,CANCELLED,A3_W1_tf_01.npz
+23:20:13,3,A3_W1_tf_02,True,,0.14,45,16,5,68,0,CANCELLED,A3_W1_tf_02.npz
+23:20:26,3,A3_W1_tf_03,True,,0.15,45,17,5,66,0,CANCELLED,A3_W1_tf_03.npz
+23:20:46,3,A3_N4_tf_01,True,,0.28,12,0,0,68,0,CANCELLED,A3_N4_tf_01.npz
+23:21:09,3,A3_N4_tf_02,True,,0.27,11,0,0,70,0,CANCELLED,A3_N4_tf_02.npz
+23:21:32,3,A3_N4_tf_03,True,,0.27,13,0,0,71,0,CANCELLED,A3_N4_tf_03.npz
