@@ -4,4 +4,6 @@ ros2_ws/log/
 __pycache__/
 *.pyc
 .pytest_cache/
-/results/
+# results/ stays out of git, except the robot recordings in results/real/ (Git LFS, .gitattributes)
+/results/*
+!/results/real/
