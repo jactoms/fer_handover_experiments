@@ -46,7 +46,7 @@ import time
 from ament_index_python.packages import get_package_prefix, get_package_share_directory
 from fer_interfaces.action import Follow, MoveToJoints
 from fer_interfaces.msg import Outcome
-from geometry_msgs.msg import PoseWithCovarianceStamped
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
 from rcl_interfaces.srv import SetParametersAtomically
 import rclpy
@@ -54,7 +54,7 @@ from rclpy.action import ActionClient
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
-from rclpy.qos import DurabilityPolicy, QoSProfile
+from rclpy.qos import DurabilityPolicy, qos_profile_sensor_data, QoSProfile
 from rclpy.signals import SignalHandlerOptions
 from rclpy.time import Time
 from std_msgs.msg import Empty, Float64MultiArray, Header, String
@@ -75,6 +75,7 @@ FULL_MAX_SPEED = 0.3  # FULL overshoots fast turns above it (handover_robot.laun
 # workspace ends at z 0.50 m.
 OFFSET_MIN, OFFSET_MAX = 0.05, 0.15
 MEET_BAND = 0.03  # m, --meet-hand: Follow's ahead band (handover_robot.launch.py)
+TCP_POSE = '/motion/tcp_pose'  # Follow's TCP pose with --tcp-source joints
 LOOK_AHEAD_MAX = 0.6  # s, v2 never looks further ahead (horizon_max in anticipation_v2.yaml)
 # Lines of the robot's output worth showing here; everything is in the log file.
 SHOW = re.compile(r'reflex|libfranka|error state|process has died|\[ERROR\] \[launch\]', re.I)
@@ -386,13 +387,27 @@ class Client(Node):
         self.release_pub.publish(Header(stamp=Time(seconds=self.settled).to_msg(),
                                         frame_id='auto'))
 
-    def watch_arm(self):
-        """Listen to TF and to the target's state from now on, for arm() and Debug."""
-        if self._tf is None:
+    def watch_arm(self, tcp_topic=None):
+        """
+        Listen to the tool point pose and the target's state from now on, for arm() and Debug.
+
+        tcp_topic: Follow's TCP pose (--tcp-source joints), what Follow steers by; None: TF.
+        """
+        if self._tf is not None or getattr(self, '_tcp_watched', False):
+            return
+        if tcp_topic:
+            self._tcp_watched = True
+            self.create_subscription(PoseStamped, tcp_topic, self._on_tcp_pose,
+                                     qos_profile_sensor_data)
+        else:
             self._tf = Buffer()
             self._tf_listener = TransformListener(self._tf, self)
-            self.create_subscription(Float64MultiArray, '/handover_target/state',
-                                     self._on_target_state, 50)
+        self.create_subscription(Float64MultiArray, '/handover_target/state',
+                                 self._on_target_state, 50)
+
+    def _on_tcp_pose(self, msg):
+        p = msg.pose.position
+        self._tcp = (Time.from_msg(msg.header.stamp).nanoseconds * 1e-9, (p.x, p.y, p.z))
 
     def goal(self, offset, turns):
         """Return the point Follow aims at: the target plus offset (x, y, z), turned or not."""
@@ -403,13 +418,17 @@ class Client(Node):
 
     def arm(self):
         """Return (stamp, position, age) of the newest tool point pose, None without one."""
+        now = self.get_clock().now().nanoseconds * 1e-9
+        if self._tf is None:  # Follow's TCP pose topic
+            tcp = getattr(self, '_tcp', None)
+            return None if tcp is None else (tcp[0], tcp[1], now - tcp[0])
         try:
             tf = self._tf.lookup_transform('base', 'fer_hand_tcp', Time())
         except TransformException:
             return None
         stamp = Time.from_msg(tf.header.stamp).nanoseconds * 1e-9
         p = tf.transform.translation
-        return stamp, (p.x, p.y, p.z), self.get_clock().now().nanoseconds * 1e-9 - stamp
+        return stamp, (p.x, p.y, p.z), now - stamp
 
     def on_feedback(self, msg):
         self.feedback = msg.feedback
@@ -439,7 +458,7 @@ class Session:
         # (offset, mode) the robot's handover nodes run with; they get them from the launch
         self.applied = (args.offset, args.orientation_mode)
         if args.debug:
-            client.watch_arm()
+            client.watch_arm(tcp_topic(args))
 
     # --- scenarios -------------------------------------------------------------------------
 
@@ -505,7 +524,7 @@ class Session:
                    f'orientation_mode:={a.orientation_mode}', f'offset_z:={a.offset}',
                    # handover_settled reads this only at its start; manual leaves the signal to
                    # this script, so the menu can switch it (_follow_hand)
-                   'release_source:=manual', self._ahead_band()]
+                   'release_source:=manual', self._ahead_band(), self._tcp_source()]
         if a.variant == 'v2':
             # the launch always reports anticipation v1; handover_target logs what it runs
             command += [f'handover_params_file:={self._v2_params()}']
@@ -656,10 +675,15 @@ class Session:
         """Return the robot launch's argument for --meet-hand."""
         return f'follow_ahead_band:={MEET_BAND if self.args.meet_hand else 0.0}'
 
+    def _tcp_source(self):
+        """Return the robot launch's argument for --tcp-source."""
+        return f'follow_tcp_source:={self.args.tcp_source}'
+
     def _variant(self):
         ahead = self.args.look_ahead
         return (self.args.variant + ('' if ahead is None else f' look-ahead {ahead:g} s')
-                + f", meet-hand {'on' if self.args.meet_hand else 'off'}")
+                + f", meet-hand {'on' if self.args.meet_hand else 'off'}"
+                + (', tcp from TF' if self.args.tcp_source == 'tf' else ''))
 
     def _release(self):
         return 'on' if self.args.auto_release else 'off'
@@ -757,7 +781,7 @@ class Session:
                 raise ValueError('debug on or debug off')
             self.args.debug = rest == 'on'
             if self.args.debug:
-                self.client.watch_arm()
+                self.client.watch_arm(tcp_topic(self.args))
         else:
             return False
         return True
@@ -832,6 +856,11 @@ def check_follow(mode, speed):
                          'overshoots fast turns')
 
 
+def tcp_topic(args):
+    """Return Follow's TCP pose topic for --tcp-source joints, None for tf."""
+    return TCP_POSE if args.tcp_source == 'joints' else None
+
+
 def add_follow_options(p):
     """Add the options handover_tracker.py has too."""
     p.add_argument('--home-speed', type=fraction, default=0.1, help='(0, 1], default 0.1')
@@ -853,6 +882,11 @@ def add_follow_options(p):
                    help='the arm goes to meet a hand that comes towards it (default); '
                         "--no-meet-hand: it copies the hand's velocity then too, and backs away "
                         'first')
+    p.add_argument('--tcp-source', choices=['tf', 'joints'], default='joints',
+                   help="where Follow, handover_target and handover_settled take the gripper's "
+                        'position from: joints (default: forward kinematics of /fer/joint_states, '
+                        "1 kHz, Follow's /motion/tcp_pose) or tf (robot_state_publisher, at most "
+                        '20 Hz, as before)')
     p.add_argument('--debug', action=argparse.BooleanOptionalAction, default=False,
                    help='during Follow print distance, hand and arm speed and data ages, then a '
                         'summary')

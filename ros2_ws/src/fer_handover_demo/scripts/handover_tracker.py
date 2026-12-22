@@ -47,7 +47,8 @@ from fer_interfaces.action import Follow, MoveToJoints
 from geometry_msgs.msg import PoseWithCovarianceStamped
 # The robot process, the cancel handling and the debug output are handover_real.py's.
 from handover_real import (add_follow_options, check_options, Client, Debug, hang_up, MODES,
-                           no_interrupt, Process, say, Session, spin, StatusLines, TARGET, until)
+                           no_interrupt, Process, say, Session, spin, StatusLines, TARGET,
+                           tcp_topic, until)
 from nav_msgs.msg import Odometry
 from rcl_interfaces.srv import SetParametersAtomically
 import rclpy
@@ -129,6 +130,7 @@ class TrackerClient(Node):
 
     # What Debug needs, and the target as goal() reads it
     watch_arm = Client.watch_arm
+    _on_tcp_pose = Client._on_tcp_pose
     arm = Client.arm
     goal = Client.goal
     _on_target = Client._on_target
@@ -214,7 +216,7 @@ class TrackerSession(Session):
         self.robot = None
         self.goal_offset = None  # (offset, turns) handover_target runs with
         if args.debug:
-            client.watch_arm()
+            client.watch_arm(tcp_topic(args))
 
     def already_running(self):
         """Return what of a robot stack is already up; the hand may be (handover() counts it)."""
@@ -229,7 +231,7 @@ class TrackerSession(Session):
                    f'home_speed_scaling:={a.home_speed}',
                    f'orientation_mode:={a.orientation_mode}', f'offset_z:={a.offset}',
                    # read only at the start; manual leaves the signal to this script
-                   'release_source:=manual', self._ahead_band(),
+                   'release_source:=manual', self._ahead_band(), self._tcp_source(),
                    'person_direction:=' + ' '.join(str(v) for v in a.person_direction)]
         if a.variant == 'v2':
             # the launch always reports anticipation v1; handover_target logs what it runs
