@@ -4,7 +4,7 @@ Recorded, each with its stamp in the ROS clock (simulation time in MuJoCo):
   hand     the true hand position (fer_hand_sim's measurement topic): t, x, y, z
   tcp      the gripper (TF base -> fer_hand_tcp, sampled at 50 Hz): t, x, y, z, qx, qy, qz, qw
   state    handover_target's state: t, mode, reason (the first three fields of its ~/state)
-  joint7   joint 7's position from /joint_states: t, angle
+  joint7   joint 7's position from the joints topic (--joints-topic): t, angle
   release  the release signals (/handover/release): t
   events   the scenario's events (fer_hand_sim's event topic): stamp, name, scenario time
   meas     the measurement the estimator gets (after the fault injector): t, x, y, z
@@ -29,7 +29,9 @@ q = qx, qy, qz, qw; velocities in base unless noted:
   state_full   every field of handover_target's ~/state, plus recv at the end
   motion       the estimator's still probability (IMM only): t, p_still
   innovation   the estimator's consistency output (own filter only): every field
-  joints       /joint_states of fer_joint1..7: stamp, 7 positions, 7 velocities, 7 efforts
+  joints       the joints topic (--joints-topic, default /joint_states; on the real robot
+               /fer/joint_states: 1 kHz, stamped when the robot was read) of fer_joint1..7:
+               stamp, 7 positions, 7 velocities, 7 efforts
   settled      handover_settled's state: t, settled, distance, motion, streak, recv
   meta         probe version and topics (a JSON string)
 
@@ -70,6 +72,10 @@ def main():
     ap.add_argument('--estimate-topic', default='/hand_estimator/odometry')
     ap.add_argument('--target-topic', default='/handover_target/odometry')
     ap.add_argument('--max-seconds', type=float, default=220.0)
+    ap.add_argument('--joints-topic', default='/joint_states',
+                    help='the measured arm joints; on the real robot /fer/joint_states '
+                         '(joint_state_broadcaster, 1 kHz, stamped when the robot was read) '
+                         'instead of /joint_states (joint_state_publisher, 30 Hz)')
     ap.add_argument('--command-topic', default='/effort_trajectory_controller/joint_trajectory',
                     help='the joint trajectories the Cartesian stream sends to the controller')
     ap.add_argument('--wall-time', action='store_true',
@@ -180,7 +186,7 @@ def main():
     node.create_subscription(Header, '/handover/release', lambda m: release.append(now()), 10)
     node.create_subscription(String, args.event_topic,
                              lambda m: events.append(json.loads(m.data)), 50)
-    node.create_subscription(JointState, '/joint_states', on_joint_states, 100)
+    node.create_subscription(JointState, args.joints_topic, on_joint_states, 1000)
     node.create_subscription(PoseWithCovarianceStamped, args.measurement_topic, on_measurement, 100)
     node.create_subscription(Odometry, args.estimate_topic,
                              odometry_into(est, est_full, True), 100)
@@ -207,7 +213,8 @@ def main():
     meta = json.dumps({'probe': 2, 'hand_topic': args.hand_topic,
                        'measurement_topic': args.measurement_topic,
                        'estimate_topic': args.estimate_topic, 'target_topic': args.target_topic,
-                       'command_topic': args.command_topic, 'wall_time': args.wall_time})
+                       'command_topic': args.command_topic, 'joints_topic': args.joints_topic,
+                       'wall_time': args.wall_time})
 
     def arr(rows):
         # rows of one length; a topic whose field count changed mid-run keeps the common prefix
