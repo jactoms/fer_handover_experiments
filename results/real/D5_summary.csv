@@ -1,0 +1,11 @@
+time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm_age_max_ms,overruns,outcome,recording
+00:15:07,4,D5_N4_hold_01,True,,0.28,7,0,0,18,0,CANCELLED,D5_N4_hold_01.npz
+00:15:30,4,D5_N4_hold_02,True,,0.27,8,0,0,10,0,CANCELLED,D5_N4_hold_02.npz
+00:15:54,4,D5_N4_hold_03,True,,0.28,6,0,0,18,0,CANCELLED,D5_N4_hold_03.npz
+00:16:07,4,D5_W1_on_01,True,,0.13,41,14,2,8,0,CANCELLED,D5_W1_on_01.npz
+00:16:23,4,D5_W1_on_02,True,,0.13,43,15,4,11,0,CANCELLED,D5_W1_on_02.npz
+00:16:37,4,D5_W1_on_03,True,,0.14,42,15,5,10,0,CANCELLED,D5_W1_on_03.npz
+00:16:53,4,D5_C5_01,True,,0.25,4,1,0,8,0,CANCELLED,D5_C5_01.npz
+00:17:10,4,D5_C5_02,True,,0.26,4,1,1,9,0,CANCELLED,D5_C5_02.npz
+00:17:29,4,D5_C5_03,False,hand lost at +0.92 s,0.24,5,1,1,17,0,CANCELLED,D5_C5_03.npz
+00:17:48,4,D5_C5_03,True,,0.26,4,1,1,17,0,CANCELLED,D5_C5_03.npz

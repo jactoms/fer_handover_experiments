@@ -30,6 +30,7 @@ emergency stop while it runs: the program cannot see the workspace.
     python3 campaign/real_series.py                      # all blocks
     python3 campaign/real_series.py --blocks 1           # only block 1
     python3 campaign/real_series.py --dry-run            # show the plan, move nothing
+    python3 campaign/real_series.py --blocks 4 --prefix D5   # a change against A3
 
 In the dev container, with both workspaces sourced, from the repository's root folder.
 """
@@ -65,6 +66,12 @@ BLOCKS = [
         ('run', 'W1_tf', 3, True),
         ('cmd', 's N4'), ('run', 'N4_tf', 3, False),
         ('cmd', 's C5'), ('run', 'C5_tf', 3, False),
+    ]),
+    # A change against A3 (run with --prefix, e.g. D5): N4, W1 with the stop rule, C5; joints.
+    (4, ['--scenario', 'N4'], [
+        ('run', 'N4_hold', 3, False),
+        ('cmd', 's W1'), ('run', 'W1_on', 3, True),
+        ('cmd', 's C5'), ('run', 'C5', 3, False),
     ]),
 ]
 
