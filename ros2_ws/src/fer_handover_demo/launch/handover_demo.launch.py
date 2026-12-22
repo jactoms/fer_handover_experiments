@@ -104,7 +104,7 @@ def launch_setup(context, robot_args, hand_args):
     extra = get('estimator_params_file')
     estimator = 'robot_localization' + (f' (+ {extra})' if extra else '')
     nodes.append(LogInfo(msg=f"handover demo: scenario {get('scenario')}, estimator {estimator}, "
-                             f"anticipation {variant}, retreat_reference "
+                             f'anticipation {variant}, retreat_reference '
                              f"{get('retreat_reference')}, "
                              f'workspace {workspace}, {motion}, release '
                              f"{get('release_source')}, bringup {get('bringup')}, clock "
@@ -155,7 +155,7 @@ def launch_setup(context, robot_args, hand_args):
     if get('estimator_params_file'):
         ekf_params.append(get('estimator_params_file'))
         launch.logging.get_logger('handover_demo').warning(
-            f"NON-DEFAULT (estimator): robot_localization parameters from "
+            'NON-DEFAULT (estimator): robot_localization parameters from '
             f"{get('estimator_params_file')}")
     nodes.append(Node(package='robot_localization', executable='ekf_node', name='hand_estimator',
                       output='both', arguments=log,
