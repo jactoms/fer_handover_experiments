@@ -30,3 +30,6 @@ time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm
 23:20:46,3,A3_N4_tf_01,True,,0.28,12,0,0,68,0,CANCELLED,A3_N4_tf_01.npz
 23:21:09,3,A3_N4_tf_02,True,,0.27,11,0,0,70,0,CANCELLED,A3_N4_tf_02.npz
 23:21:32,3,A3_N4_tf_03,True,,0.27,13,0,0,71,0,CANCELLED,A3_N4_tf_03.npz
+23:56:06,3,A3_C5_tf_01,True,,0.25,12,1,0,68,0,CANCELLED,A3_C5_tf_01.npz
+23:56:26,3,A3_C5_tf_02,True,,0.25,14,1,0,67,0,CANCELLED,A3_C5_tf_02.npz
+23:56:44,3,A3_C5_tf_03,True,,0.26,11,1,0,67,0,CANCELLED,A3_C5_tf_03.npz

@@ -64,6 +64,7 @@ BLOCKS = [
     (3, ['--scenario', 'W1', '--tcp-source', 'tf'], [
         ('run', 'W1_tf', 3, True),
         ('cmd', 's N4'), ('run', 'N4_tf', 3, False),
+        ('cmd', 's C5'), ('run', 'C5_tf', 3, False),
     ]),
 ]
 
