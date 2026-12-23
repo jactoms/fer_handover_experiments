@@ -1,0 +1,2 @@
+# scenario, freeze at (s after the scenario start), gap (s)
+W1_abort 1.4 0.4
