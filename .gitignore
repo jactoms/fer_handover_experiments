@@ -7,3 +7,7 @@ __pycache__/
 # results/ stays out of git, except the robot recordings in results/real/ (Git LFS, .gitattributes)
 /results/*
 !/results/real/
+# Raw recordings of the friction and delay tests stay out of git too (several GB; copies on the laptop
+# and Google Drive); each run's run.json, with the results, is committed. Sweeps already in git stay.
+/results/real/joint_friction/*/*/
+/results/real/follow_delay/*/bag_*/
