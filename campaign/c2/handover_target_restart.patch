@@ -1,0 +1,144 @@
+--- a/ros2_ws/src/fer_handover/src/handover_target_node.cpp
++++ b/ros2_ws/src/fer_handover/src/handover_target_node.cpp
+@@ -50,6 +50,7 @@
+ #include "rclcpp/parameter_client.hpp"
+ #include "rclcpp/rclcpp.hpp"
+ #include "std_msgs/msg/float64_multi_array.hpp"
++#include "std_srvs/srv/empty.hpp"
+ #include "tf2/exceptions.h"
+ #include "tf2_ros/buffer.hpp"
+ #include "tf2_ros/transform_broadcaster.hpp"
+@@ -102,6 +103,8 @@
+   return "";
+ }
+ 
++constexpr double RESET_TIMEOUT = 0.2;  // s, wait this long for the restarted estimate
++
+ Eigen::Vector3d vector3(const std::vector<double> & v, const std::string & name)
+ {
+   if (v.size() != 3)
+@@ -147,6 +150,15 @@
+     }
+     measurement_topic_ = declare_parameter("measurement_topic", std::string(""));
+     measurement_timeout_ = declare_parameter("measurement_timeout", 0.08);
++    const auto reset_service = declare_parameter("estimator_reset_service", std::string(""));
++    if (!reset_service.empty())
++    {
++      reset_client_ = create_client<std_srvs::srv::Empty>(reset_service);
++      RCLCPP_INFO(
++        get_logger(),
++        "handover_target: after a gap in the measurements the estimator is reset (%s)",
++        reset_service.c_str());
++    }
+     if (!(measurement_timeout_ > 0.0))
+     {
+       throw std::invalid_argument("handover_target: measurement_timeout must be > 0");
+@@ -160,8 +172,15 @@
+           const double t = rclcpp::Time(msg->header.stamp).seconds();
+           if (!measurement_t_ || t > *measurement_t_)
+           {
++            reset_needed_ =
++              reset_needed_ || (measurement_t_ && t - *measurement_t_ > measurement_timeout_);
+             measurement_t_ = t;
+           }
++          // Only a fresh sample: after a gap, late ones from before or during it may come first.
++          if (reset_needed_ && now().seconds() - t < 0.5 * measurement_timeout_)
++          {
++            reset_estimator();
++          }
+         });
+       RCLCPP_INFO(
+         get_logger(),
+@@ -338,6 +357,59 @@
+       });
+   }
+ 
++  /// Restart the estimator after a gap in the hand's data. Its outlier rejection may otherwise
++  /// refuse the hand's new place, and its first accepted jump becomes a false velocity.
++  void reset_estimator()
++  {
++    reset_needed_ = false;
++    if (!reset_client_ || !provider_)
++    {
++      return;  // off, or nothing is published yet
++    }
++    if (!reset_client_->service_is_ready())
++    {
++      RCLCPP_WARN(
++        get_logger(), "handover_target: gap in the measurements, but %s is not available",
++        reset_client_->get_service_name());
++      return;
++    }
++    reset_sent_ = now().seconds();
++    reset_done_.reset();
++    reset_client_->async_send_request(
++      std::make_shared<std_srvs::srv::Empty::Request>(),
++      [this](rclcpp::Client<std_srvs::srv::Empty>::SharedFuture)
++      { reset_done_ = now().seconds(); });
++  }
++
++  /// True while the estimate stamped \p t may still come from before the estimator's reset.
++  bool resetting(double t)
++  {
++    if (!reset_sent_)
++    {
++      return false;
++    }
++    const bool done = reset_done_ && t > *reset_done_;
++    if (!done && now().seconds() - *reset_sent_ < RESET_TIMEOUT)
++    {
++      return true;
++    }
++    if (done)
++    {
++      RCLCPP_INFO(
++        get_logger(), "handover_target: estimator restarted after a gap (%.3f s)",
++        now().seconds() - *reset_sent_);
++    }
++    else
++    {
++      RCLCPP_WARN(
++        get_logger(), "handover_target: no new estimate %.1f s after the estimator's reset",
++        RESET_TIMEOUT);
++    }
++    reset_sent_.reset();
++    target_was_still_ = true;  // the target's jump over the gap is no velocity
++    return false;
++  }
++
+   /// Gripper position and velocity (gripper_source), and the pose's age in s (0 for a static
+   /// transform); false while it is not available.
+   bool gripper(Eigen::Vector3d & position, Eigen::Vector3d & velocity, double & age)
+@@ -400,6 +472,10 @@
+         RCLCPP_INFO(get_logger(), "handover_target: measurements again, target published");
+         hand_lost_ = false;
+       }
++      if (resetting(t))
++      {
++        return;
++      }
+     }
+     Eigen::Vector3d g, gv;
+     double gripper_age = 0.0;
+@@ -580,6 +656,10 @@
+   double measurement_timeout_{0.08};
+   std::optional<double> measurement_t_;
+   bool hand_lost_{false};
++  rclcpp::Client<std_srvs::srv::Empty>::SharedPtr reset_client_;  // null: no reset after a gap
++  bool reset_needed_{false};          // a gap was seen, no fresh measurement since
++  std::optional<double> reset_sent_;  // s, a reset is under way since then
++  std::optional<double> reset_done_;  // s, the estimator has answered
+   std::optional<double> last_t_;
+   std::optional<double> target_t_;
+   Eigen::Vector3d target_p_{Eigen::Vector3d::Zero()};
+--- a/ros2_ws/src/fer_handover/CMakeLists.txt
++++ b/ros2_ws/src/fer_handover/CMakeLists.txt
+@@ -39,7 +39,7 @@
+ 
+ add_executable(handover_target src/handover_target_node.cpp)
+ target_link_libraries(handover_target handover_core)
+-ament_target_dependencies(handover_target ${node_dependencies})
++ament_target_dependencies(handover_target ${node_dependencies} std_srvs)
+ 
+ add_executable(handover_settled src/handover_settled_node.cpp)
+ target_link_libraries(handover_settled handover_core)

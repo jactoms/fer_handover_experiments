@@ -1,0 +1,22 @@
+run | data back s | target outside or stopped s | travel after the data returned mm | travel after the stop/exit mm | smallest distance to last hand goal mm | reason 3
+off_W1_abort_at1p4_gap0p4_1 | 1.84 | 2.10 | 128 | 89 | 0 | False
+off_W1_abort_at1p4_gap0p4_2 | 1.85 | 2.10 | 83 | 47 | 0 | False
+off_W1_abort_at1p4_gap0p4_3 | 1.84 | 2.08 | 93 | 55 | 0 | False
+offv01_W1_abort_at1p4_gap0p4_1 | 1.86 | 2.11 | 157 | 138 | 4 | False
+offv01_W1_abort_at1p4_gap0p4_2 | 1.84 | 2.10 | 142 | 123 | 2 | False
+offv01_W1_abort_at1p4_gap0p4_3 | 1.83 | 2.06 | 164 | 146 | 4 | False
+on_W1_abort_at1p4_gap0p4_1 | 1.86 | 1.85 | 54 | 55 | 30 | True
+on_W1_abort_at1p4_gap0p4_2 | 1.83 | 2.09 | 78 | 42 | 0 | False
+on_W1_abort_at1p4_gap0p4_3 | 1.83 | 2.07 | 87 | 56 | 0 | False
+onv01_W1_abort_at1p4_gap0p4_1 | 1.85 | 2.11 | 45 | 25 | 124 | True
+onv01_W1_abort_at1p4_gap0p4_2 | 1.84 | 2.08 | 40 | 25 | 128 | True
+onv01_W1_abort_at1p4_gap0p4_3 | 1.87 | 1.86 | 23 | 24 | 123 | False
+rst_off_W1_abort_at1p4_gap0p4_1 | 1.87 | 1.87 | 80 | 80 | 0 | False
+rst_off_W1_abort_at1p4_gap0p4_2 | 1.87 | 1.86 | 79 | 79 | 0 | False
+rst_off_W1_abort_at1p4_gap0p4_3 | 1.85 | 1.85 | 84 | 84 | 0 | False
+rst_on_W1_abort_at1p4_gap0p4_1 | 1.85 | 1.85 | 49 | 49 | 31 | True
+rst_on_W1_abort_at1p4_gap0p4_2 | 1.86 | 1.88 | 49 | 47 | 31 | True
+rst_on_W1_abort_at1p4_gap0p4_3 | 1.86 | 1.87 | 49 | 49 | 32 | True
+rst_onv01_W1_abort_at1p4_gap0p4_1 | 1.86 | 1.86 | 25 | 25 | 122 | True
+rst_onv01_W1_abort_at1p4_gap0p4_2 | 1.87 | 1.88 | 25 | 24 | 121 | True
+rst_onv01_W1_abort_at1p4_gap0p4_3 | 1.87 | 1.87 | 25 | 25 | 123 | True

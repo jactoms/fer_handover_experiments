@@ -1,0 +1,17 @@
+recording                  speed   drift     at     cmd goal ahead   goal   end
+off_C5_curved_cross_1        9/s   3.3mm +0.24s   3.2mm      0.8mm  1.8mm 0.0mm
+off_C5_curved_cross_2        9/s   3.4mm +0.23s   3.1mm      0.8mm  1.8mm 0.0mm
+off_N4_present_turn_1        9/s   4.4mm +0.23s   3.8mm      0.0mm  0.2mm 0.2mm
+off_N4_present_turn_2        4/s   3.5mm +0.27s   3.3mm      0.3mm  0.5mm 0.1mm
+off_W1_abort_1             154/s  44.3mm +0.44s  46.5mm     42.2mm 42.2mm 0.3mm
+off_W1_abort_2             153/s  44.7mm +0.43s  45.8mm     42.2mm 42.2mm 0.1mm
+off_W2_pull_back_1           8/s   7.2mm +0.27s   5.9mm      0.0mm  0.0mm 0.4mm
+off_W2_pull_back_2           7/s   6.5mm +0.27s   5.2mm      0.0mm  0.0mm 0.3mm
+on_C5_curved_cross_1        10/s   3.6mm +0.24s   3.5mm      1.0mm  1.8mm 0.0mm
+on_C5_curved_cross_2         6/s   2.7mm +0.25s   2.8mm      0.6mm  1.8mm 0.0mm
+on_N4_present_turn_1         3/s   4.9mm +0.24s   4.3mm     -0.0mm  0.2mm 0.3mm
+on_N4_present_turn_2         4/s   3.6mm +0.26s   3.3mm      0.3mm  0.5mm 0.1mm
+on_W1_abort_1              154/s  44.4mm +0.43s  46.3mm     42.2mm 42.2mm 0.2mm
+on_W1_abort_2              153/s  45.0mm +0.44s  45.5mm     42.9mm 42.9mm 0.1mm
+on_W2_pull_back_1            8/s   6.6mm +0.27s   5.3mm      0.0mm  0.0mm 0.3mm
+on_W2_pull_back_2            9/s   7.8mm +0.27s   6.4mm      0.0mm  0.0mm 0.3mm

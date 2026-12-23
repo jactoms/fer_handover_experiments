@@ -12,6 +12,7 @@ build of their own.
 | `lost_hand.sh` | lost-hand test: as `run.sh`, but freezes the fault injector at a given time after the scenario start (measurements stop for good) |
 | `hand_gap.sh` | gap test: as `run.sh`, but freezes the hand simulation for a moment, so that its data returns when the hand has already left the workspace (list `lists/gap.txt`) |
 | `gap_table.py` | the arm's travel after the target has left the workspace, per run of `hand_gap.sh` |
+| `c2/` | the C2 runs in MuJoCo: stop and estimator restart after a gap, with the prototype patch and the tables (README there) |
 | `monitor.py` | one line per finished run in `<out>/monitor.log`, with ⚠ for no or early release, late arrival, Follow ending abnormally, problems in the log, or the gripper turning more than 10° in HOLD |
 | `analyze.py` | metrics per run and a table per scenario, campaigns side by side (`RESULTS_TABLE.md`, `results.csv`) |
 | `estimator_table.py` | the hand estimate on its own: error to the true hand, velocity noise at rest, lag, longest gap after the scenario start; with probe 2 also orientation error, angular speed at rest, NEES (consistency) and estimates published without a new measurement; compares estimators publishing the same Odometry |
