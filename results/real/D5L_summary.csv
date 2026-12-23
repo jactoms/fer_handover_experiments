@@ -1,0 +1,10 @@
+time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm_age_max_ms,overruns,outcome,recording
+00:58:36,4,D5L_N4_hold_01,True,,0.28,7,1,1,9,0,CANCELLED,D5L_N4_hold_01.npz
+00:58:59,4,D5L_N4_hold_02,True,,0.28,8,1,1,9,0,CANCELLED,D5L_N4_hold_02.npz
+00:59:23,4,D5L_N4_hold_03,True,,0.28,7,1,0,10,0,CANCELLED,D5L_N4_hold_03.npz
+00:59:36,4,D5L_W1_on_01,True,,0.14,42,41,25,10,0,CANCELLED,D5L_W1_on_01.npz
+00:59:51,4,D5L_W1_on_02,True,,0.15,45,44,22,10,0,CANCELLED,D5L_W1_on_02.npz
+01:00:06,4,D5L_W1_on_03,True,,0.13,42,41,26,9,0,CANCELLED,D5L_W1_on_03.npz
+01:00:23,4,D5L_C5_01,True,,0.25,5,2,2,8,0,CANCELLED,D5L_C5_01.npz
+01:00:42,4,D5L_C5_02,True,,0.25,4,2,2,10,0,CANCELLED,D5L_C5_02.npz
+01:01:01,4,D5L_C5_03,True,,0.25,5,2,2,11,0,CANCELLED,D5L_C5_03.npz
