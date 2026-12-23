@@ -1,3 +1,4 @@
 # Robot recordings (probe.py, numpy .npz): stored with Git LFS, only pointers in the repository
 results/real/*.npz filter=lfs diff=lfs merge=lfs -text
 results/real/follow_delay/**/*.mcap filter=lfs diff=lfs merge=lfs -text
+results/real/joint_friction/**/*.mcap filter=lfs diff=lfs merge=lfs -text

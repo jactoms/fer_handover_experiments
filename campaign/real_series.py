@@ -73,6 +73,29 @@ BLOCKS = [
         ('cmd', 's W1'), ('run', 'W1_on', 3, True),
         ('cmd', 's C5'), ('run', 'C5', 3, False),
     ]),
+    # More seeds and scenarios (to-do C3), also as data to compare the simulation with.
+    (5, ['--scenario', 'N4'], [
+        ('cmd', 'seed 2'), ('run', 'N4_s2', 3, False),
+        ('cmd', 'seed 3'), ('run', 'N4_s3', 3, False),
+        ('cmd', 's W1'), ('cmd', 'seed 2'), ('run', 'W1_s2', 3, True),
+        ('cmd', 'seed 1'), ('cmd', 's R6'), ('run', 'R6', 3, False),
+        ('cmd', 's N1'), ('run', 'N1', 2, False),
+        ('cmd', 's R7'), ('run', 'R7', 2, False),
+        ('cmd', 's L1'), ('run', 'L1', 2, False),
+        ('cmd', 's C9'), ('run', 'C9', 2, False),
+    ]),
+    # Speed 0.3. W1 last: its stop rule may end the series there, which is then the result.
+    (6, ['--scenario', 'N4'], [
+        ('cmd', 'speed 0.3'), ('run', 'N4_v03', 3, False),
+        ('cmd', 's W1'), ('run', 'W1_v03', 3, True),
+    ]),
+    # The C2 fix (exit_stop_distance 0.05 in hand_estimator.yaml) against the F runs.
+    (7, ['--scenario', 'W1'], [
+        ('run', 'W1_on', 3, True),
+        ('cmd', 's N4'), ('run', 'N4_hold', 3, False),
+        ('cmd', 's W2'), ('run', 'W2', 3, False),
+        ('cmd', 's C5'), ('run', 'C5', 3, False),
+    ]),
 ]
 
 RUN_END = re.compile(r'control loop overruns in this run: (\d+)')
