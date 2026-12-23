@@ -1,0 +1,6 @@
+N4_present_turn
+N4_present_turn orientation_mode:=full
+W1_abort
+W2_pull_back
+C5_curved_cross
+R5_slow_reach
