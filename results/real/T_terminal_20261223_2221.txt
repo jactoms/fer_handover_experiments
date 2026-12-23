@@ -1,0 +1,581 @@
+log: /home/fer_ros2/logs/handover_real_2026-12-23-22-21-59.log
+starting the robot (real), up to 90 s ...
+
+ready. r run (THE ARM MOVES), h home (THE ARM MOVES), s <name> scenario, seed <n>, speed <x>, mode hold|full, offset <m>, release on|off, debug on|off, l list, q quit
+Ctrl+C during a motion cancels it.
+
+>>> speed 0.3
+[W2_pull_back seed 1, v1, meet-hand on, speed 0.2, hold, offset 0.1, release off, debug] > 
+>>> r
+[W2_pull_back seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, W2_pull_back seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   5, arm   3 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   0, arm   7 ms
+    0.5 s    to goal  493 mm | speed hand 0.27, arm 0.00 m/s | data age hand   6, arm   2 ms
+    0.8 s    to goal  319 mm | speed hand 0.71, arm 0.00 m/s | data age hand   1, arm   4 ms
+    0.7 s  TRACKING
+    1.1 s    to goal  153 mm | speed hand 0.46, arm 0.10 m/s | data age hand   4, arm   3 ms
+    1.3 s    to goal  107 mm | speed hand 0.01, arm 0.26 m/s | data age hand   9, arm   7 ms
+    1.6 s    to goal   42 mm | speed hand 0.00, arm 0.15 m/s | data age hand   4, arm   5 ms
+    1.9 s    to goal   26 mm | speed hand 0.15, arm 0.05 m/s | data age hand   9, arm   3 ms
+    2.1 s    to goal    2 mm | speed hand 0.34, arm 0.08 m/s | data age hand   4, arm   4 ms | since the stop 15 mm
+    2.4 s    to goal    3 mm | speed hand 0.00, arm 0.03 m/s | data age hand   6, arm   2 ms | since the stop 16 mm
+    2.7 s    to goal   27 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   3 ms | since the stop 15 mm
+    2.5 s  BRAKING
+    2.9 s    to goal   72 mm | speed hand 0.14, arm 0.10 m/s | data age hand   4, arm   5 ms | since the stop 30 mm
+    3.2 s    to goal    5 mm | speed hand 0.30, arm 0.21 m/s | data age hand   6, arm   3 ms | since the stop 81 mm
+    3.5 s    to goal   83 mm | speed hand 0.06, arm 0.05 m/s | data age hand   5, arm   4 ms | since the stop 108 mm
+    3.7 s    to goal   87 mm | speed hand 0.00, arm 0.11 m/s | data age hand   0, arm   3 ms | since the stop 93 mm
+    3.5 s  TRACKING
+    4.0 s    to goal   54 mm | speed hand 0.00, arm 0.16 m/s | data age hand   7, arm   4 ms | since the stop 50 mm
+    4.3 s    to goal   20 mm | speed hand 0.00, arm 0.06 m/s | data age hand   3, arm   5 ms | since the stop 31 mm
+    4.5 s    to goal   11 mm | speed hand 0.00, arm 0.03 m/s | data age hand   6, arm   4 ms | since the stop 22 mm
+    4.8 s    to goal    5 mm | speed hand 0.00, arm 0.01 m/s | data age hand   3, arm   2 ms | since the stop 18 mm
+    5.0 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   8, arm   5 ms | since the stop 16 mm
+    5.3 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   2 ms | since the stop 15 mm
+    5.6 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   3 ms | since the stop 15 mm
+    5.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   3 ms | since the stop 14 mm
+    6.1 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   7 ms | since the stop 14 mm
+    6.4 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   7 ms | since the stop 14 mm
+    6.6 s    to goal    8 mm | speed hand 0.14, arm 0.00 m/s | data age hand   2, arm   2 ms | since the stop 14 mm
+    6.9 s    to goal    2 mm | speed hand 0.93, arm 0.04 m/s | data age hand   5, arm   1 ms | since the stop 6 mm
+    6.9 s  OUTSIDE_WORKSPACE
+    7.2 s    to goal  397 mm | speed hand 0.50, arm 0.02 m/s | data age hand   1, arm   4 ms | since the stop 3 mm
+    7.4 s    to goal  416 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   2 ms | since the stop 2 mm
+    7.7 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   5 ms | since the stop 1 mm
+    8.0 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   4 ms | since the stop 0 mm
+    8.2 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   3 ms | since the stop 0 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 7.0 s, oldest data  11 ms
+  arm: top speed 0.26 m/s at 1.3 s, oldest data   9 ms
+  farthest from the goal while following: 319 mm
+  target stopped at 6.7 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 7 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[W2_pull_back seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, W2_pull_back seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   6, arm   5 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   6 ms
+    0.5 s    to goal  482 mm | speed hand 0.28, arm 0.00 m/s | data age hand   3, arm   7 ms
+    0.8 s    to goal  321 mm | speed hand 0.70, arm 0.00 m/s | data age hand   7, arm   4 ms
+    0.7 s  TRACKING
+    1.1 s    to goal  158 mm | speed hand 0.47, arm 0.09 m/s | data age hand   3, arm   4 ms
+    1.3 s    to goal  112 mm | speed hand 0.01, arm 0.26 m/s | data age hand   8, arm   2 ms
+    1.6 s    to goal   42 mm | speed hand 0.00, arm 0.16 m/s | data age hand   3, arm   6 ms
+    1.9 s    to goal   26 mm | speed hand 0.15, arm 0.05 m/s | data age hand   8, arm   5 ms
+    2.1 s    to goal    6 mm | speed hand 0.34, arm 0.08 m/s | data age hand   2, arm   7 ms | since the stop 15 mm
+    2.4 s    to goal    3 mm | speed hand 0.00, arm 0.02 m/s | data age hand   5, arm   6 ms | since the stop 16 mm
+    2.7 s    to goal   29 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   1 ms | since the stop 15 mm
+    2.5 s  BRAKING
+    2.9 s    to goal   74 mm | speed hand 0.14, arm 0.10 m/s | data age hand   5, arm   5 ms | since the stop 30 mm
+    3.2 s    to goal    5 mm | speed hand 0.30, arm 0.21 m/s | data age hand   8, arm   7 ms | since the stop 80 mm
+    3.5 s    to goal   82 mm | speed hand 0.06, arm 0.06 m/s | data age hand   3, arm   7 ms | since the stop 108 mm
+    3.7 s    to goal   86 mm | speed hand 0.00, arm 0.10 m/s | data age hand   5, arm   4 ms | since the stop 95 mm
+    3.5 s  TRACKING
+    4.0 s    to goal   53 mm | speed hand 0.00, arm 0.16 m/s | data age hand   7, arm   4 ms | since the stop 52 mm
+    4.2 s    to goal   20 mm | speed hand 0.00, arm 0.07 m/s | data age hand   3, arm   3 ms | since the stop 31 mm
+    4.5 s    to goal   12 mm | speed hand 0.00, arm 0.03 m/s | data age hand   7, arm   1 ms | since the stop 23 mm
+    4.8 s    to goal    5 mm | speed hand 0.00, arm 0.01 m/s | data age hand   3, arm   3 ms | since the stop 18 mm
+    5.0 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   7, arm   3 ms | since the stop 17 mm
+    5.3 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   6 ms | since the stop 15 mm
+    5.6 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   2 ms | since the stop 15 mm
+    5.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   7 ms | since the stop 15 mm
+    6.1 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   3 ms | since the stop 15 mm
+    6.4 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   6 ms | since the stop 14 mm
+    6.6 s    to goal    9 mm | speed hand 0.11, arm 0.00 m/s | data age hand   4, arm   6 ms | since the stop 14 mm
+    6.9 s    to goal    3 mm | speed hand 0.93, arm 0.05 m/s | data age hand   1, arm   5 ms | since the stop 6 mm
+    6.9 s  OUTSIDE_WORKSPACE
+    7.2 s    to goal  388 mm | speed hand 0.54, arm 0.03 m/s | data age hand   4, arm   6 ms | since the stop 5 mm
+    7.4 s    to goal  416 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   2 ms | since the stop 2 mm
+    7.7 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   4 ms | since the stop 1 mm
+    7.9 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   6 ms | since the stop 1 mm
+    8.2 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   6 ms | since the stop 0 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 7.0 s, oldest data  16 ms
+  arm: top speed 0.26 m/s at 1.3 s, oldest data   9 ms
+  farthest from the goal while following: 321 mm
+  target stopped at 6.7 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 9 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[W2_pull_back seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, W2_pull_back seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   7, arm   2 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   4 ms
+    0.5 s    to goal  489 mm | speed hand 0.27, arm 0.00 m/s | data age hand   6, arm   2 ms
+    0.8 s    to goal  323 mm | speed hand 0.71, arm 0.00 m/s | data age hand   3, arm   4 ms
+    0.7 s  TRACKING
+    1.1 s    to goal  157 mm | speed hand 0.47, arm 0.11 m/s | data age hand   6, arm   2 ms
+    1.3 s    to goal  108 mm | speed hand 0.01, arm 0.26 m/s | data age hand   3, arm   3 ms
+    1.6 s    to goal   41 mm | speed hand 0.00, arm 0.15 m/s | data age hand   5, arm   5 ms
+    1.9 s    to goal   26 mm | speed hand 0.16, arm 0.05 m/s | data age hand   2, arm   2 ms
+    2.1 s    to goal    5 mm | speed hand 0.34, arm 0.07 m/s | data age hand   4, arm   1 ms | since the stop 14 mm
+    2.4 s    to goal    2 mm | speed hand 0.00, arm 0.02 m/s | data age hand   3, arm   6 ms | since the stop 15 mm
+    2.7 s    to goal   30 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   3 ms | since the stop 15 mm
+    2.5 s  BRAKING
+    2.9 s    to goal   77 mm | speed hand 0.15, arm 0.14 m/s | data age hand   7, arm   6 ms | since the stop 37 mm
+    3.2 s    to goal    3 mm | speed hand 0.29, arm 0.19 m/s | data age hand   3, arm   3 ms | since the stop 91 mm
+    3.5 s    to goal   96 mm | speed hand 0.05, arm 0.03 m/s | data age hand   1, arm   4 ms | since the stop 110 mm
+    3.7 s    to goal   84 mm | speed hand 0.00, arm 0.14 m/s | data age hand   8, arm   2 ms | since the stop 87 mm
+    3.5 s  TRACKING
+    4.0 s    to goal   34 mm | speed hand 0.00, arm 0.14 m/s | data age hand   3, arm   3 ms | since the stop 45 mm
+    4.3 s    to goal   18 mm | speed hand 0.00, arm 0.05 m/s | data age hand   6, arm   4 ms | since the stop 29 mm
+    4.5 s    to goal    8 mm | speed hand 0.00, arm 0.02 m/s | data age hand   3, arm   3 ms | since the stop 21 mm
+    4.8 s    to goal    4 mm | speed hand 0.00, arm 0.01 m/s | data age hand   6, arm   4 ms | since the stop 18 mm
+    5.1 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   4, arm   8 ms | since the stop 16 mm
+    5.3 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   4 ms | since the stop 15 mm
+    5.6 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   5 ms | since the stop 15 mm
+    5.9 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   6 ms | since the stop 15 mm
+    6.1 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   0, arm   5 ms | since the stop 14 mm
+    6.4 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   8 ms | since the stop 14 mm
+    6.6 s    to goal    9 mm | speed hand 0.20, arm 0.00 m/s | data age hand   1, arm   5 ms | since the stop 14 mm
+    6.9 s  OUTSIDE_WORKSPACE
+    6.9 s    to goal  195 mm | speed hand 0.95, arm 0.05 m/s | data age hand   4, arm   7 ms | since the stop 7 mm
+    7.2 s    to goal  381 mm | speed hand 0.47, arm 0.03 m/s | data age hand   6, arm   2 ms | since the stop 4 mm
+    7.4 s    to goal  416 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   2 ms | since the stop 2 mm
+    7.7 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   4 ms | since the stop 1 mm
+    8.0 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   4 ms | since the stop 1 mm
+    8.2 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   3 ms | since the stop 1 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 7.0 s, oldest data  11 ms
+  arm: top speed 0.26 m/s at 1.3 s, oldest data   9 ms
+  farthest from the goal while following: 323 mm
+  target stopped at 6.7 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 9 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> s C5
+[W2_pull_back seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > 
+>>> r
+[C5_curved_cross seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, C5_curved_cross seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   7, arm   3 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   3 ms
+    0.5 s    to goal  498 mm | speed hand 0.30, arm 0.00 m/s | data age hand   5, arm   1 ms
+    0.8 s    to goal  332 mm | speed hand 0.81, arm 0.00 m/s | data age hand   2, arm   4 ms
+    1.1 s    to goal  292 mm | speed hand 0.53, arm 0.09 m/s | data age hand   4, arm   3 ms
+    1.3 s    to goal  234 mm | speed hand 0.02, arm 0.33 m/s | data age hand   9, arm   1 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  168 mm | speed hand 0.00, arm 0.26 m/s | data age hand   3, arm   5 ms
+    1.9 s    to goal   88 mm | speed hand 0.11, arm 0.25 m/s | data age hand   5, arm   2 ms
+    2.1 s    to goal   85 mm | speed hand 0.68, arm 0.10 m/s | data age hand   1, arm   4 ms
+    2.0 s  BRAKING
+    2.4 s    to goal  240 mm | speed hand 0.83, arm 0.12 m/s | data age hand   5, arm   4 ms
+    2.7 s    to goal  395 mm | speed hand 0.30, arm 0.28 m/s | data age hand   8, arm   6 ms
+    2.9 s    to goal  297 mm | speed hand 0.00, arm 0.43 m/s | data age hand   4, arm   4 ms
+    2.8 s  TRACKING
+    3.2 s    to goal  165 mm | speed hand 0.00, arm 0.43 m/s | data age hand   0, arm   6 ms
+    3.5 s    to goal   94 mm | speed hand 0.00, arm 0.26 m/s | data age hand   3, arm   2 ms
+    3.7 s    to goal   39 mm | speed hand 0.00, arm 0.12 m/s | data age hand   8, arm   5 ms
+    4.0 s    to goal   22 mm | speed hand 0.00, arm 0.06 m/s | data age hand   4, arm   6 ms
+    4.2 s    to goal    9 mm | speed hand 0.00, arm 0.03 m/s | data age hand   6, arm   3 ms
+    4.5 s    to goal    5 mm | speed hand 0.00, arm 0.02 m/s | data age hand   2, arm   4 ms
+    4.8 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   5, arm   2 ms
+    5.0 s    to goal    1 mm | speed hand 0.65, arm 0.01 m/s | data age hand   1, arm   5 ms | since the stop 0 mm
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  310 mm | speed hand 1.17, arm 0.00 m/s | data age hand   5, arm   2 ms | since the stop 3 mm
+    5.6 s    to goal  526 mm | speed hand 0.18, arm 0.00 m/s | data age hand   0, arm   3 ms | since the stop 2 mm
+    5.8 s    to goal  520 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   5 ms | since the stop 2 mm
+    6.1 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   4 ms | since the stop 2 mm
+    6.4 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   2 ms | since the stop 1 mm
+  closest to the goal: 1 mm
+  hand: top speed 1.21 m/s at 5.2 s, oldest data  11 ms
+  arm: top speed 0.43 m/s at 3.1 s, oldest data   9 ms
+  farthest from the goal while following: 395 mm
+  target stopped at 5.0 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   1 mm (x +1, y +1, z +0)
+    arm at the end       1 mm (x +1, y +1, z +0), at most 3 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[C5_curved_cross seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, C5_curved_cross seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   4, arm   3 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   7 ms
+    0.5 s    to goal  496 mm | speed hand 0.33, arm 0.00 m/s | data age hand   4, arm   4 ms
+    0.8 s    to goal  331 mm | speed hand 0.80, arm 0.00 m/s | data age hand   7, arm   5 ms
+    1.1 s    to goal  293 mm | speed hand 0.52, arm 0.09 m/s | data age hand   2, arm   6 ms
+    1.3 s    to goal  235 mm | speed hand 0.01, arm 0.33 m/s | data age hand   5, arm   5 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  166 mm | speed hand 0.00, arm 0.26 m/s | data age hand  10, arm   6 ms
+    1.9 s    to goal   80 mm | speed hand 0.12, arm 0.26 m/s | data age hand   2, arm   5 ms
+    2.1 s    to goal   87 mm | speed hand 0.67, arm 0.09 m/s | data age hand   6, arm   3 ms
+    2.0 s  BRAKING
+    2.4 s    to goal  307 mm | speed hand 0.82, arm 0.12 m/s | data age hand   4, arm   5 ms
+    2.7 s    to goal  394 mm | speed hand 0.27, arm 0.30 m/s | data age hand   1, arm   2 ms
+    2.9 s    to goal  292 mm | speed hand 0.00, arm 0.43 m/s | data age hand   7, arm   1 ms
+    2.8 s  TRACKING
+    3.2 s    to goal  157 mm | speed hand 0.00, arm 0.42 m/s | data age hand   3, arm   6 ms
+    3.5 s    to goal   87 mm | speed hand 0.00, arm 0.25 m/s | data age hand   6, arm   2 ms
+    3.7 s    to goal   36 mm | speed hand 0.00, arm 0.11 m/s | data age hand   2, arm   3 ms
+    4.0 s    to goal   20 mm | speed hand 0.00, arm 0.05 m/s | data age hand   6, arm   5 ms
+    4.2 s    to goal   11 mm | speed hand 0.00, arm 0.03 m/s | data age hand   0, arm   6 ms
+    4.5 s    to goal    4 mm | speed hand 0.00, arm 0.01 m/s | data age hand   4, arm   5 ms
+    4.8 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   0, arm   7 ms
+    5.0 s    to goal    1 mm | speed hand 0.67, arm 0.01 m/s | data age hand   6, arm   5 ms | since the stop 1 mm
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  303 mm | speed hand 1.15, arm 0.01 m/s | data age hand   2, arm   2 ms | since the stop 3 mm
+    5.6 s    to goal  527 mm | speed hand 0.15, arm 0.00 m/s | data age hand   5, arm   5 ms | since the stop 2 mm
+    5.8 s    to goal  520 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   6 ms | since the stop 1 mm
+    6.1 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   4 ms | since the stop 1 mm
+    6.4 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   3 ms | since the stop 1 mm
+  closest to the goal: 1 mm
+  hand: top speed 1.21 m/s at 5.3 s, oldest data  10 ms
+  arm: top speed 0.43 m/s at 2.9 s, oldest data   8 ms
+  farthest from the goal while following: 394 mm
+  target stopped at 5.0 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   1 mm (x +0, y +1, z +0)
+    arm at the end       1 mm (x +0, y +1, z +0), at most 3 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[C5_curved_cross seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, C5_curved_cross seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   8, arm   2 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   5 ms
+    0.5 s    to goal  488 mm | speed hand 0.31, arm 0.00 m/s | data age hand   6, arm   5 ms
+    0.8 s    to goal  333 mm | speed hand 0.80, arm 0.00 m/s | data age hand   9, arm   4 ms
+    1.1 s    to goal  294 mm | speed hand 0.53, arm 0.09 m/s | data age hand   4, arm   2 ms
+    1.3 s    to goal  237 mm | speed hand 0.02, arm 0.33 m/s | data age hand   9, arm   5 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  143 mm | speed hand 0.00, arm 0.26 m/s | data age hand   5, arm   4 ms
+    1.9 s    to goal   90 mm | speed hand 0.10, arm 0.25 m/s | data age hand   9, arm   5 ms
+    2.1 s    to goal   84 mm | speed hand 0.68, arm 0.10 m/s | data age hand   2, arm   2 ms
+    2.0 s  BRAKING
+    2.4 s    to goal  232 mm | speed hand 0.83, arm 0.12 m/s | data age hand   6, arm   1 ms
+    2.7 s    to goal  397 mm | speed hand 0.28, arm 0.28 m/s | data age hand   1, arm   4 ms
+    2.9 s    to goal  292 mm | speed hand 0.00, arm 0.43 m/s | data age hand   2, arm   5 ms
+    2.8 s  TRACKING
+    3.2 s    to goal  203 mm | speed hand 0.00, arm 0.43 m/s | data age hand   6, arm   3 ms
+    3.4 s    to goal   88 mm | speed hand 0.00, arm 0.28 m/s | data age hand   1, arm   4 ms
+    3.7 s    to goal   49 mm | speed hand 0.00, arm 0.12 m/s | data age hand   6, arm   3 ms
+    4.0 s    to goal   21 mm | speed hand 0.00, arm 0.06 m/s | data age hand   1, arm   3 ms
+    4.2 s    to goal    9 mm | speed hand 0.00, arm 0.03 m/s | data age hand   5, arm   3 ms
+    4.5 s    to goal    5 mm | speed hand 0.00, arm 0.02 m/s | data age hand   1, arm   5 ms
+    4.8 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   6, arm   4 ms
+    5.0 s    to goal    1 mm | speed hand 0.55, arm 0.00 m/s | data age hand  10, arm   2 ms | since the stop 0 mm
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  309 mm | speed hand 1.19, arm 0.00 m/s | data age hand   6, arm   3 ms | since the stop 3 mm
+    5.6 s    to goal  525 mm | speed hand 0.24, arm 0.00 m/s | data age hand   9, arm   4 ms | since the stop 2 mm
+    5.8 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   4 ms | since the stop 1 mm
+    6.1 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   2 ms | since the stop 1 mm
+    6.4 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   5 ms | since the stop 1 mm
+    6.6 s    to goal  521 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   5 ms | since the stop 1 mm
+  closest to the goal: 1 mm
+  hand: top speed 1.21 m/s at 5.3 s, oldest data  10 ms
+  arm: top speed 0.43 m/s at 3.1 s, oldest data   8 ms
+  farthest from the goal while following: 397 mm
+  target stopped at 5.0 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   1 mm (x +0, y +1, z -0)
+    arm at the end       1 mm (x +1, y +1, z +0), at most 3 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> s R6
+[C5_curved_cross seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > 
+>>> r
+[R6_hesitation seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R6_hesitation seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   9, arm   3 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   4 ms
+    0.5 s    to goal  414 mm | speed hand 0.57, arm 0.00 m/s | data age hand   1, arm   2 ms
+    0.8 s    to goal  275 mm | speed hand 0.40, arm 0.01 m/s | data age hand   6, arm   5 ms
+    1.1 s    to goal  280 mm | speed hand 0.00, arm 0.19 m/s | data age hand   0, arm   7 ms
+    1.3 s    to goal  210 mm | speed hand 0.00, arm 0.23 m/s | data age hand   7, arm   3 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  124 mm | speed hand 0.42, arm 0.23 m/s | data age hand   4, arm   6 ms
+    1.9 s    to goal   42 mm | speed hand 0.11, arm 0.16 m/s | data age hand   8, arm   3 ms
+    2.1 s    to goal   61 mm | speed hand 0.00, arm 0.02 m/s | data age hand   2, arm   3 ms
+    2.4 s    to goal   43 mm | speed hand 0.00, arm 0.14 m/s | data age hand   8, arm   5 ms
+    2.7 s    to goal   17 mm | speed hand 0.00, arm 0.06 m/s | data age hand   5, arm   4 ms
+    2.9 s    to goal    9 mm | speed hand 0.00, arm 0.03 m/s | data age hand   2, arm   2 ms
+    3.2 s    to goal    4 mm | speed hand 0.00, arm 0.01 m/s | data age hand   7, arm   4 ms
+    3.5 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   3, arm   5 ms
+    3.7 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   4 ms
+    4.0 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   2 ms
+    4.3 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   7 ms
+    4.5 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   4 ms
+    4.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   6 ms
+    5.1 s    to goal    9 mm | speed hand 0.18, arm 0.00 m/s | data age hand   9, arm   5 ms
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  196 mm | speed hand 0.96, arm 0.05 m/s | data age hand   5, arm   6 ms | since the stop 8 mm
+    5.6 s    to goal  381 mm | speed hand 0.45, arm 0.02 m/s | data age hand   8, arm   3 ms | since the stop 4 mm
+    5.9 s    to goal  416 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   8 ms | since the stop 2 mm
+    6.1 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   3 ms | since the stop 1 mm
+    6.4 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   4 ms | since the stop 1 mm
+    6.6 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   7 ms | since the stop 0 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 5.3 s, oldest data  10 ms
+  arm: top speed 0.25 m/s at 1.2 s, oldest data  10 ms
+  farthest from the goal while following: 324 mm
+  target stopped at 5.1 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 8 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[R6_hesitation seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R6_hesitation seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   0, arm   8 ms
+    0.3 s    to goal  545 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   6 ms
+    0.5 s    to goal  406 mm | speed hand 0.58, arm 0.00 m/s | data age hand   1, arm   5 ms
+    0.8 s    to goal  275 mm | speed hand 0.39, arm 0.00 m/s | data age hand   6, arm   5 ms
+    1.1 s    to goal  285 mm | speed hand 0.00, arm 0.18 m/s | data age hand   8, arm   5 ms
+    1.3 s    to goal  215 mm | speed hand 0.00, arm 0.24 m/s | data age hand   4, arm   4 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  132 mm | speed hand 0.41, arm 0.23 m/s | data age hand   7, arm   6 ms
+    1.9 s    to goal   45 mm | speed hand 0.13, arm 0.18 m/s | data age hand   9, arm   8 ms
+    2.1 s    to goal   62 mm | speed hand 0.00, arm 0.02 m/s | data age hand   5, arm   2 ms
+    2.4 s    to goal   44 mm | speed hand 0.00, arm 0.14 m/s | data age hand   8, arm   5 ms
+    2.7 s    to goal   17 mm | speed hand 0.00, arm 0.06 m/s | data age hand   2, arm   5 ms
+    2.9 s    to goal   10 mm | speed hand 0.00, arm 0.03 m/s | data age hand   7, arm   3 ms
+    3.2 s    to goal    4 mm | speed hand 0.00, arm 0.01 m/s | data age hand   2, arm   2 ms
+    3.4 s    to goal    3 mm | speed hand 0.00, arm 0.01 m/s | data age hand   6, arm   4 ms
+    3.7 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   1 ms
+    4.0 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   5 ms
+    4.2 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   3 ms
+    4.5 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   6 ms
+    4.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   6 ms
+    5.0 s    to goal    8 mm | speed hand 0.16, arm 0.00 m/s | data age hand   7, arm   5 ms
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  193 mm | speed hand 0.95, arm 0.05 m/s | data age hand   1, arm   4 ms | since the stop 7 mm
+    5.6 s    to goal  393 mm | speed hand 0.50, arm 0.02 m/s | data age hand   6, arm   4 ms | since the stop 4 mm
+    5.8 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   4 ms | since the stop 2 mm
+    6.1 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   5 ms | since the stop 1 mm
+    6.4 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   2 ms | since the stop 0 mm
+    6.6 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   4 ms | since the stop 0 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 5.3 s, oldest data  11 ms
+  arm: top speed 0.25 m/s at 1.2 s, oldest data   8 ms
+  farthest from the goal while following: 318 mm
+  target stopped at 5.1 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 8 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[R6_hesitation seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R6_hesitation seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   5, arm   2 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand  10, arm   3 ms
+    0.5 s    to goal  424 mm | speed hand 0.55, arm 0.00 m/s | data age hand   7, arm   4 ms
+    0.8 s    to goal  274 mm | speed hand 0.43, arm 0.00 m/s | data age hand  10, arm   5 ms
+    1.1 s    to goal  283 mm | speed hand 0.00, arm 0.18 m/s | data age hand   5, arm   5 ms
+    1.3 s    to goal  215 mm | speed hand 0.00, arm 0.24 m/s | data age hand   8, arm   5 ms
+    1.1 s  TRACKING
+    1.6 s    to goal  129 mm | speed hand 0.42, arm 0.23 m/s | data age hand   2, arm   3 ms
+    1.9 s    to goal   45 mm | speed hand 0.13, arm 0.17 m/s | data age hand   6, arm   4 ms
+    2.1 s    to goal   61 mm | speed hand 0.00, arm 0.02 m/s | data age hand   8, arm   2 ms
+    2.4 s    to goal   43 mm | speed hand 0.00, arm 0.14 m/s | data age hand   5, arm   7 ms
+    2.7 s    to goal   17 mm | speed hand 0.00, arm 0.06 m/s | data age hand   7, arm   3 ms
+    2.9 s    to goal   10 mm | speed hand 0.00, arm 0.03 m/s | data age hand   6, arm   1 ms
+    3.2 s    to goal    4 mm | speed hand 0.00, arm 0.01 m/s | data age hand  10, arm   8 ms
+    3.5 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   7, arm   3 ms
+    3.7 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   2 ms
+    4.0 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   2 ms
+    4.3 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   4, arm   3 ms
+    4.5 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   1 ms
+    4.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   5 ms
+    5.0 s    to goal    7 mm | speed hand 0.17, arm 0.00 m/s | data age hand   4, arm   1 ms
+    5.3 s  OUTSIDE_WORKSPACE
+    5.3 s    to goal  198 mm | speed hand 0.95, arm 0.04 m/s | data age hand   3, arm   2 ms | since the stop 6 mm
+    5.6 s    to goal  397 mm | speed hand 0.48, arm 0.02 m/s | data age hand   6, arm   5 ms | since the stop 3 mm
+    5.8 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand  10, arm   7 ms | since the stop 1 mm
+    6.1 s    to goal  417 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   5 ms | since the stop 1 mm
+    6.4 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   2 ms | since the stop 0 mm
+    6.6 s    to goal  418 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   1 ms | since the stop 0 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.97 m/s at 5.4 s, oldest data  11 ms
+  arm: top speed 0.25 m/s at 1.2 s, oldest data   9 ms
+  farthest from the goal while following: 321 mm
+  target stopped at 5.1 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       0 mm (x +0, y +0, z -0), at most 6 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> s R7
+[R6_hesitation seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > 
+>>> r
+[R7_lateral_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R7_lateral_reach seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  446 mm | speed hand  -- , arm  --  m/s | data age hand   6, arm   5 ms
+    0.3 s    to goal  446 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   5 ms
+    0.5 s    to goal  333 mm | speed hand 0.46, arm 0.00 m/s | data age hand   5, arm   2 ms
+    0.8 s    to goal  194 mm | speed hand 0.95, arm 0.10 m/s | data age hand   6, arm   3 ms
+    0.5 s  TRACKING
+    1.1 s    to goal  154 mm | speed hand 0.51, arm 0.25 m/s | data age hand   1, arm   6 ms
+    0.9 s  BRAKING
+    1.3 s    to goal  124 mm | speed hand 0.01, arm 0.33 m/s | data age hand   6, arm   1 ms
+    1.3 s  TRACKING
+    1.6 s    to goal   41 mm | speed hand 0.00, arm 0.20 m/s | data age hand   4, arm   5 ms
+    1.9 s    to goal   21 mm | speed hand 0.00, arm 0.07 m/s | data age hand   7, arm   4 ms
+    2.1 s    to goal   11 mm | speed hand 0.00, arm 0.03 m/s | data age hand   1, arm   3 ms
+    2.4 s    to goal    5 mm | speed hand 0.00, arm 0.01 m/s | data age hand   6, arm   5 ms
+    2.7 s    to goal    3 mm | speed hand 0.00, arm 0.01 m/s | data age hand   8, arm   4 ms
+    2.9 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   7 ms
+    3.2 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   2 ms
+    3.4 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   1 ms
+    3.7 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   2 ms
+    4.0 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   3 ms
+    4.2 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   3 ms
+    4.5 s    to goal    7 mm | speed hand 0.37, arm 0.00 m/s | data age hand   7, arm   7 ms | since the stop 0 mm
+    4.7 s  OUTSIDE_WORKSPACE
+    4.8 s    to goal  193 mm | speed hand 0.94, arm 0.02 m/s | data age hand   4, arm   6 ms | since the stop 6 mm
+    5.0 s    to goal  411 mm | speed hand 0.26, arm 0.01 m/s | data age hand   9, arm   3 ms | since the stop 3 mm
+    5.3 s    to goal  407 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   5 ms | since the stop 2 mm
+    5.6 s    to goal  407 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   6 ms | since the stop 1 mm
+    5.8 s    to goal  408 mm | speed hand 0.00, arm 0.00 m/s | data age hand   3, arm   3 ms | since the stop 1 mm
+    6.1 s    to goal  408 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   2 ms | since the stop 1 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.95 m/s at 0.8 s, oldest data  11 ms
+  arm: top speed 0.36 m/s at 1.4 s, oldest data   9 ms
+  farthest from the goal while following: 350 mm
+  target stopped at 4.5 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       1 mm (x +1, y +0, z +0), at most 6 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> r
+[R7_lateral_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R7_lateral_reach seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  447 mm | speed hand  -- , arm  --  m/s | data age hand   6, arm   4 ms
+    0.3 s    to goal  447 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   4 ms
+    0.5 s    to goal  333 mm | speed hand 0.45, arm 0.00 m/s | data age hand   3, arm   5 ms
+    0.8 s    to goal  190 mm | speed hand 0.95, arm 0.11 m/s | data age hand   7, arm   5 ms
+    0.5 s  TRACKING
+    1.1 s    to goal  154 mm | speed hand 0.51, arm 0.25 m/s | data age hand   1, arm   3 ms
+    0.9 s  BRAKING
+    1.3 s    to goal  124 mm | speed hand 0.01, arm 0.32 m/s | data age hand   3, arm   3 ms
+    1.3 s  TRACKING
+    1.6 s    to goal   42 mm | speed hand 0.00, arm 0.20 m/s | data age hand   8, arm   3 ms
+    1.9 s    to goal   22 mm | speed hand 0.00, arm 0.07 m/s | data age hand   1, arm   4 ms
+    2.1 s    to goal   12 mm | speed hand 0.00, arm 0.03 m/s | data age hand   6, arm   4 ms
+    2.4 s    to goal    5 mm | speed hand 0.00, arm 0.01 m/s | data age hand   8, arm   6 ms
+    2.7 s    to goal    3 mm | speed hand 0.00, arm 0.01 m/s | data age hand   2, arm   5 ms
+    2.9 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   5 ms
+    3.2 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   6 ms
+    3.4 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   4 ms
+    3.7 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   5 ms
+    4.0 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   1 ms
+    4.2 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   2 ms
+    4.5 s    to goal    7 mm | speed hand 0.34, arm 0.00 m/s | data age hand   4, arm   3 ms | since the stop 0 mm
+    4.7 s  OUTSIDE_WORKSPACE
+    4.8 s    to goal  195 mm | speed hand 0.94, arm 0.01 m/s | data age hand   0, arm   6 ms | since the stop 4 mm
+    5.0 s    to goal  387 mm | speed hand 0.28, arm 0.01 m/s | data age hand   6, arm   6 ms | since the stop 2 mm
+    5.3 s    to goal  407 mm | speed hand 0.00, arm 0.00 m/s | data age hand   8, arm   6 ms | since the stop 2 mm
+    5.6 s    to goal  407 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   1 ms | since the stop 1 mm
+    5.8 s    to goal  407 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   4 ms | since the stop 1 mm
+    6.1 s    to goal  408 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   4 ms | since the stop 1 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.95 m/s at 0.8 s, oldest data  10 ms
+  arm: top speed 0.36 m/s at 1.4 s, oldest data   9 ms
+  farthest from the goal while following: 351 mm
+  target stopped at 4.5 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       1 mm (x +1, y +0, z +0), at most 4 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> s R5
+[R7_lateral_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > 
+>>> r
+[R5_slow_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+Follow at 30% speed, orientation hold, offset 10 cm, anticipation v1, meet-hand on, release off, R5_slow_reach seed 1
+the hand moves
+    0.0 s  OUTSIDE_WORKSPACE
+    0.0 s    to goal  546 mm | speed hand  -- , arm  --  m/s | data age hand   7, arm   3 ms
+    0.3 s    to goal  546 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   7 ms
+    0.5 s    to goal  531 mm | speed hand 0.06, arm 0.00 m/s | data age hand   8, arm   2 ms
+    0.8 s    to goal  485 mm | speed hand 0.23, arm 0.00 m/s | data age hand   1, arm   3 ms
+    1.1 s    to goal  376 mm | speed hand 0.34, arm 0.00 m/s | data age hand   5, arm   5 ms
+    1.3 s    to goal  290 mm | speed hand 0.34, arm 0.00 m/s | data age hand   9, arm   5 ms
+    1.2 s  TRACKING
+    1.6 s    to goal  203 mm | speed hand 0.25, arm 0.17 m/s | data age hand   4, arm   1 ms
+    1.9 s    to goal  131 mm | speed hand 0.13, arm 0.25 m/s | data age hand   9, arm   5 ms
+    2.1 s    to goal   42 mm | speed hand 0.03, arm 0.20 m/s | data age hand   5, arm   8 ms
+    2.4 s    to goal   17 mm | speed hand 0.00, arm 0.05 m/s | data age hand   9, arm   5 ms
+    2.7 s    to goal    9 mm | speed hand 0.00, arm 0.03 m/s | data age hand   4, arm   3 ms
+    2.9 s    to goal    5 mm | speed hand 0.00, arm 0.01 m/s | data age hand   6, arm   4 ms
+    3.2 s    to goal    2 mm | speed hand 0.00, arm 0.01 m/s | data age hand   1, arm   5 ms
+    3.5 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   4 ms
+    3.7 s    to goal    1 mm | speed hand 0.00, arm 0.00 m/s | data age hand   9, arm   3 ms
+    4.0 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   1 ms
+    4.3 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   2 ms
+    4.5 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   5, arm   5 ms
+    4.8 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   6 ms
+    5.0 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   6, arm   2 ms
+    5.3 s    to goal    0 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   6 ms
+    5.6 s    to goal    0 mm | speed hand 0.57, arm 0.01 m/s | data age hand   7, arm   6 ms | since the stop 1 mm
+    5.7 s  OUTSIDE_WORKSPACE
+    5.8 s    to goal  262 mm | speed hand 0.82, arm 0.00 m/s | data age hand   3, arm   6 ms | since the stop 7 mm
+    6.1 s    to goal  388 mm | speed hand 0.07, arm 0.01 m/s | data age hand   7, arm   2 ms | since the stop 3 mm
+    6.4 s    to goal  388 mm | speed hand 0.00, arm 0.00 m/s | data age hand   1, arm   2 ms | since the stop 2 mm
+    6.6 s    to goal  389 mm | speed hand 0.00, arm 0.00 m/s | data age hand   7, arm   5 ms | since the stop 1 mm
+    6.9 s    to goal  389 mm | speed hand 0.00, arm 0.00 m/s | data age hand   2, arm   4 ms | since the stop 1 mm
+  closest to the goal: 0 mm
+  hand: top speed 0.91 m/s at 5.8 s, oldest data  10 ms
+  arm: top speed 0.26 m/s at 1.8 s, oldest data   9 ms
+  farthest from the goal while following: 322 mm
+  target stopped at 5.5 s (hand pulling away). From where the arm was then (x away from the robot, y left, z up):
+    goal it stopped at   0 mm (x +0, y +0, z -0)
+    arm at the end       1 mm (x +1, y +0, z +0), at most 8 mm on the way
+Follow: CANCELLED (cancelled by the client)
+control loop overruns in this run: 0
+
+>>> h
+[R5_slow_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > home at 10% speed ...
+home: OK
+>>> q
+
+[R5_slow_reach seed 1, v1, meet-hand on, speed 0.3, hold, offset 0.1, release off, debug] > stopping the robot programs ...
+
+all runs done

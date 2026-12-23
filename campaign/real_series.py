@@ -96,6 +96,14 @@ BLOCKS = [
         ('cmd', 's W2'), ('run', 'W2', 3, False),
         ('cmd', 's C5'), ('run', 'C5', 3, False),
     ]),
+    # Speed 0.3, the scenarios block 6 leaves out.
+    (8, ['--scenario', 'W2'], [
+        ('cmd', 'speed 0.3'), ('run', 'W2_v03', 3, False),
+        ('cmd', 's C5'), ('run', 'C5_v03', 3, False),
+        ('cmd', 's R6'), ('run', 'R6_v03', 3, False),
+        ('cmd', 's R7'), ('run', 'R7_v03', 2, False),
+        ('cmd', 's R5'), ('run', 'R5_v03', 1, False),
+    ]),
 ]
 
 RUN_END = re.compile(r'control loop overruns in this run: (\d+)')
