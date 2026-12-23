@@ -23,3 +23,9 @@ time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm
 20:55:59,5,T_L1_02,True,,0.2,6,1,0,10,0,CANCELLED,T_L1_02.npz
 20:56:16,5,T_C9_01,True,,0.24,4,2,1,14,0,CANCELLED,T_C9_01.npz
 20:56:35,5,T_C9_02,True,,0.251,4,2,2,11,0,CANCELLED,T_C9_02.npz
+21:28:13,6,T_N4_v03_01,True,,0.28,6,1,0,9,0,CANCELLED,T_N4_v03_01.npz
+21:28:35,6,T_N4_v03_02,True,,0.27,6,1,1,12,0,CANCELLED,T_N4_v03_02.npz
+21:28:58,6,T_N4_v03_03,True,,0.29,7,1,0,26,0,CANCELLED,T_N4_v03_03.npz
+21:29:11,6,T_W1_v03_01,True,,0.14,60,60,38,9,0,CANCELLED,T_W1_v03_01.npz
+21:29:27,6,T_W1_v03_02,True,,0.15,60,60,36,8,0,CANCELLED,T_W1_v03_02.npz
+21:29:42,6,T_W1_v03_03,True,,0.14,60,60,35,8,0,CANCELLED,T_W1_v03_03.npz

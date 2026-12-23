@@ -1,0 +1,10 @@
+time,block,name,clean,note,stop_to_release_s,at_most_mm,at_end_mm,closest_mm,arm_age_max_ms,overruns,outcome,recording
+21:23:36,4,T_udp_N4_hold_01,True,,0.28,6,1,0,9,0,CANCELLED,T_udp_N4_hold_01.npz
+21:23:59,4,T_udp_N4_hold_02,True,,0.27,6,1,1,9,0,CANCELLED,T_udp_N4_hold_02.npz
+21:24:23,4,T_udp_N4_hold_03,True,,0.28,5,1,0,10,0,CANCELLED,T_udp_N4_hold_03.npz
+21:24:36,4,T_udp_W1_on_01,True,,0.15,45,44,23,9,0,CANCELLED,T_udp_W1_on_01.npz
+21:24:51,4,T_udp_W1_on_02,True,,0.15,42,41,24,8,0,CANCELLED,T_udp_W1_on_02.npz
+21:25:06,4,T_udp_W1_on_03,True,,0.15,43,41,23,8,0,CANCELLED,T_udp_W1_on_03.npz
+21:25:23,4,T_udp_C5_01,True,,0.24,5,2,2,8,0,CANCELLED,T_udp_C5_01.npz
+21:25:42,4,T_udp_C5_02,True,,0.26,4,2,2,10,0,CANCELLED,T_udp_C5_02.npz
+21:26:00,4,T_udp_C5_03,True,,0.26,5,2,2,9,0,CANCELLED,T_udp_C5_03.npz
